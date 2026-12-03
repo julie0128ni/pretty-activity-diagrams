@@ -1,0 +1,14 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261203T182411Z-P02-6c5c",
+  "event_type": "question",
+  "group_id": "I",
+  "person_id": "P02",
+  "created_at": "2026-12-03T18:24:11Z",
+  "related_events": [
+    "E-20261203T182357Z-P02-465c"
+  ],
+  "question_id": "Q-1",
+  "text": "Please confirm with the instructor how 0, ◉, C, and © map to termination and continuation before the group adopts shared expectations for both candidates. P02 currently maps 0 to flow final, ◉ to activity final and C to continuation, and rejects ©.",
+  "blocking": false
+}
