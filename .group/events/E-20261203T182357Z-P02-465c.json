@@ -1,0 +1,68 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261203T182357Z-P02-465c",
+  "event_type": "change_published",
+  "group_id": "I",
+  "person_id": "P02",
+  "created_at": "2026-12-03T18:23:57Z",
+  "related_events": [],
+  "change_id": "C-1",
+  "branch": "people/P02/version-b",
+  "commit": "af77c142786098f33089283cb69c39cd021fdaed",
+  "summary": "Publish P02 V3.5 modular activity diagram renderer with repeatable browser tests for comparison.",
+  "files_changed": [
+    "candidates/P02/activity-diagram-renderer/README.md",
+    "candidates/P02/activity-diagram-renderer/examples/accept.json",
+    "candidates/P02/activity-diagram-renderer/examples/alternative.json",
+    "candidates/P02/activity-diagram-renderer/examples/examples.js",
+    "candidates/P02/activity-diagram-renderer/examples/exceptions.json",
+    "candidates/P02/activity-diagram-renderer/examples/fork-join.json",
+    "candidates/P02/activity-diagram-renderer/examples/interrupt.json",
+    "candidates/P02/activity-diagram-renderer/examples/loop.json",
+    "candidates/P02/activity-diagram-renderer/examples/named-object-swimlanes.json",
+    "candidates/P02/activity-diagram-renderer/examples/object-flow.json",
+    "candidates/P02/activity-diagram-renderer/examples/parallel.json",
+    "candidates/P02/activity-diagram-renderer/examples/sequence.json",
+    "candidates/P02/activity-diagram-renderer/examples/special-actions.json",
+    "candidates/P02/activity-diagram-renderer/examples/swimlanes.json",
+    "candidates/P02/activity-diagram-renderer/examples/sync-examples.cjs",
+    "candidates/P02/activity-diagram-renderer/index.html",
+    "candidates/P02/activity-diagram-renderer/main.js",
+    "candidates/P02/activity-diagram-renderer/src/ast.js",
+    "candidates/P02/activity-diagram-renderer/src/diagramBuilder.js",
+    "candidates/P02/activity-diagram-renderer/src/geometry.js",
+    "candidates/P02/activity-diagram-renderer/src/layout.js",
+    "candidates/P02/activity-diagram-renderer/src/parser.js",
+    "candidates/P02/activity-diagram-renderer/src/renderer.js",
+    "candidates/P02/activity-diagram-renderer/src/symbols.js",
+    "candidates/P02/activity-diagram-renderer/src/tokenizer.js",
+    "candidates/P02/activity-diagram-renderer/style.css",
+    "candidates/P02/activity-diagram-renderer/tests/.gitignore",
+    "candidates/P02/activity-diagram-renderer/tests/browser_smoke.py",
+    "candidates/P02/activity-diagram-renderer/tests/builder.test.js",
+    "candidates/P02/activity-diagram-renderer/tests/index.html",
+    "candidates/P02/activity-diagram-renderer/tests/parser.test.js",
+    "candidates/P02/activity-diagram-renderer/tests/renderer.test.js",
+    "candidates/P02/activity-diagram-renderer/tests/smoke.html"
+  ],
+  "interface_changes": [
+    "Browser globals: new Parser(source).parse(), new Builder(interactionDefinitions).finish(ast), renderGraph(diagram) returns SVG and invokes layout internally. Diagram nodes use center x/y and w/h; region coordinates are top-left. See candidate README."
+  ],
+  "tests_run": [
+    "python candidates/P02/activity-diagram-renderer/tests/browser_smoke.py"
+  ],
+  "known_issues": [
+    "Termination mapping is provisional: 0 is flow final, ◉ is activity final, C is continuation, and © is rejected pending teacher clarification.",
+    "Browser automation checks DOM and behavior; full UML semantic conformance and visual readability remain to be reviewed."
+  ],
+  "proposed_for_integration": true,
+  "base_commit": "dcdf91190bfed2c39d2e1af82b3739385a497f92",
+  "test_run": {
+    "commit": "af77c142786098f33089283cb69c39cd021fdaed",
+    "commands": [
+      "python candidates/P02/activity-diagram-renderer/tests/browser_smoke.py"
+    ],
+    "automated_result": "pass",
+    "ran_at": "2026-12-03T18:23:27Z"
+  }
+}
