@@ -1,0 +1,21 @@
+'use strict';
+function renderGraph(raw){const f=prepare(raw),svg=el('svg',{xmlns:NS,role:'img','aria-label':'UML Activity Diagram','font-family':'Arial, Noto Sans TC, sans-serif'}),map=new Map(f.nodes.map(n=>[n.id,n]));// Place join specifications below the bar, to one side of the outgoing edge(s).
+ for(const n of f.nodes){if(n.type!=='join'||!n.joinCondition)continue;
+  const text='{joinSpec = '+n.joinCondition+'}',tw=Math.ceil(measure(text))+4;
+  const ports=f.edges.filter(e=>e.source===n.id).map(e=>{const b=map.get(e.target);return e.routeX!=null?(e.routeX<n.x?n.x-n.w/2:n.x+n.w/2):Math.max(n.x-n.w/2+8,Math.min(n.x+n.w/2-8,b?.x??n.x))});
+  const l=Math.min(...(ports.length?ports:[n.x]))-12,r=Math.max(...(ports.length?ports:[n.x]))+12;
+  const leftRoom=l-(n.x-n.w/2),rightRoom=n.x+n.w/2-r;
+  const useLeft=leftRoom>=tw||leftRoom>=rightRoom;
+  const x=useLeft?l:r;n.joinLabel={text,x,y:n.y+n.h/2+16,anchor:useLeft?'end':'start',left:useLeft?x-tw:x,right:useLeft?x:x+tw};
+ }
+ const minX=Math.min(0,...f.nodes.map(n=>Math.min(n.x-n.w/2-pinSpace(n,'inputs'),n.joinLabel?.left??Infinity)),...f.regions.map(r=>r.x))-S.pad,maxX=Math.max(f.w,...f.nodes.map(n=>Math.max(n.x+n.w/2+pinSpace(n,'outputs'),n.joinLabel?.right??-Infinity)),...f.regions.map(r=>r.x+r.w))+S.pad,minY=Math.min(0,...f.regions.map(r=>r.y))-S.pad,maxY=Math.max(f.h,...f.regions.map(r=>r.y+r.h),...f.nodes.map(n=>n.joinLabel?n.joinLabel.y+9:0))+S.pad;const width=Math.ceil(maxX-minX),height=Math.ceil(maxY-minY);svg.setAttribute('viewBox',`${minX} ${minY} ${width} ${height}`);svg.setAttribute('width',width);svg.setAttribute('height',height);el('rect',{x:minX,y:minY,width,height,fill:'#fff'},svg);const defs=el('defs',{},svg);const marker=el('marker',{id:'arrow',markerWidth:10,markerHeight:10,refX:8.5,refY:5,orient:'auto',markerUnits:'userSpaceOnUse'},defs);el('path',{d:'M1 1 L8.5 5 L1 9',...lineStyle},marker);
+ const regionMap=new Map(f.regions.map(r=>[r.id,r]));const pg=el('g',{'data-layer':'partitions'},svg);for(const p of f.partitions||[]){el('rect',{x:p.x,y:p.y,width:p.w,height:p.h,...lineStyle},pg);el('path',{d:`M${p.x} ${p.y+(p.headerH||32)}H${p.x+p.w}`,...lineStyle},pg);label(pg,p.x+p.w/2,p.y+(p.headerH||32)/2,p.name,{'font-weight':600})}if(f.laneGroup)label(pg,f.w/2,-15,f.laneGroup,{'font-weight':600});
+ const rg=el('g',{'data-layer':'regions'},svg);for(const r of f.regions){el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,rx:14,...lineStyle,'stroke-dasharray':r.type==='structured'?'6 3':'7 5','data-region-type':r.type},rg);if(r.label)label(rg,r.type==='structured'?r.x+10:r.x+r.w/2,r.y+16,r.label,r.type==='structured'?{'text-anchor':'start','font-size':12}:{});if(r.exceptionInput)el('rect',{x:r.x-12,y:r.y+Math.min(55,r.h/2)-6,width:12,height:12,...lineStyle,fill:'#fff','data-exception-input':'true'},rg)}
+ const eg=el('g',{'data-layer':'edges'},svg),ng=el('g',{'data-layer':'nodes'},svg),lg=el('g',{'data-layer':'labels'},svg);
+ // Distribute bar connection points by the actual branch positions.
+ for(const e of f.edges){const a=map.get(e.source),b=map.get(e.target);if(!a||!b)throw Error('連線引用不存在的節點');const {p,q,clean}=routeEdge(e,a,b,regionMap);const object=isObjectNode;
+el('path',{d:clean.map((p,i)=>(i?'L':'M')+p.join(' ')).join(' '),...lineStyle,'marker-end':'url(#arrow)','data-flow':e.kind||(object(a)||object(b)?'object':'control'),'data-source':e.source,'data-target':e.target,'data-source-pin':e.sourcePin,'data-target-pin':e.targetPin},eg);
+ if(e.label&&e.kind==='exception'){label(lg,(clean[clean.length-2][0]+q[0])/2,q[1]-17,e.label,{'font-size':12,'text-anchor':'middle','paint-order':'stroke',stroke:'white','stroke-width':4,'stroke-linejoin':'round'});}
+ else if(e.loopGuard&&e.label){label(lg,p[0]+10,p[1]+22,e.label,{'font-size':12,'text-anchor':'start'});if(a.loopBounds)label(lg,p[0]-10,p[1]+22,a.loopBounds,{'font-size':12,'text-anchor':'end'});}
+ else if(e.label){const mid=a.type==='decision'&&e.routeX==null&&Math.abs(b.x-a.x)>30?[(p[0]+q[0])/2,p[1]]:clean.length>2?clean[1]:[(p[0]+q[0])/2,(p[1]+q[1])/2];const shiftX=e.routeX!=null?(e.routeX>a.x?-9:9):q[0]<p[0]?-10:10;label(lg,mid[0]+shiftX,mid[1]-11,e.label,{'font-size':12,'text-anchor':shiftX<0?'end':'start','paint-order':'stroke',stroke:'white','stroke-width':5,'stroke-linejoin':'round'})}}
+ for(const n of f.nodes)drawNode(ng,n);return svg}

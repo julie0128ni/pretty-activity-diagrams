@@ -1,0 +1,9 @@
+{
+  "name": "10 · Exception handler",
+  "pa": "([catch[\"Invalid order\": i2 . 0]]: i1 . C) >> (i3 . ◉)",
+  "defs": {
+    "i1": "Validate order",
+    "i2": "Record failure",
+    "i3": "Confirm order"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "09 · Accept event",
+  "pa": "([accept[i2: i3 . 0]]: i1 . ◉)",
+  "defs": {
+    "i1": "Monitor process",
+    "i2": "Update received",
+    "i3": "Record update"
+  }
+}

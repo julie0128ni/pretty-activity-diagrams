@@ -1,0 +1,9 @@
+{
+  "name": "05 · Swimlanes",
+  "pa": "([swimlanes[\"Customer\",\"Sales\",\"Warehouse\"]]:\n ([inlane[\"Customer\"]]: i1 . C) >>\n ([inlane[\"Sales\"]]: i2 . C) >>\n ([inlane[\"Warehouse\"]]: i3 . ◉)\n)",
+  "defs": {
+    "i1": "Submit order",
+    "i2": "Verify order",
+    "i3": "Ship order"
+  }
+}

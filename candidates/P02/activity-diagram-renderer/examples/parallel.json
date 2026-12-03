@@ -1,0 +1,10 @@
+{
+  "name": "03 · 平行與同步",
+  "pa": "i1 . (((i2 . C) par (i3 . C)) >> (i4 . ◉))",
+  "defs": {
+    "i1": "Receive order",
+    "i2": "Verify payment",
+    "i3": "Prepare package",
+    "i4": "Dispatch order"
+  }
+}

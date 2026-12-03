@@ -1,0 +1,11 @@
+{
+  "name": "04 · Fork / Join 條件",
+  "pa": "i1 . (fork(i2 . C, i3 . C, i4 . C) >> join[allReady] >> (i5 . ◉))",
+  "defs": {
+    "i1": "Start processing",
+    "i2": "Check stock",
+    "i3": "Check address",
+    "i4": "Check payment",
+    "i5": "Confirm order"
+  }
+}

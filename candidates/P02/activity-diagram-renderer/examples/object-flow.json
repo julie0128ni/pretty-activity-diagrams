@@ -1,0 +1,22 @@
+{
+  "name": "07 · Object node / Pins",
+  "pa": "i1 . i2 . i3 . ◉",
+  "defs": {
+    "i1": {
+      "label": "Create order",
+      "outputs": [
+        "Order"
+      ]
+    },
+    "i2": {
+      "kind": "object",
+      "label": "Order"
+    },
+    "i3": {
+      "label": "Validate order",
+      "inputs": [
+        "Order"
+      ]
+    }
+  }
+}

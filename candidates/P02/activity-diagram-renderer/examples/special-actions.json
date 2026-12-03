@@ -1,0 +1,14 @@
+{
+  "name": "11 · 特殊 Action / Flow Final",
+  "pa": "i1 . (ref VerifyOrder >> (i2 . 0))",
+  "defs": {
+    "i1": {
+      "kind": "accept",
+      "label": "Order received"
+    },
+    "i2": {
+      "kind": "send",
+      "label": "Send confirmation"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Process Algebra · UML Activity Diagram</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header><div class="eyebrow">SBC · Behavioral Modeling</div><h1>UML Activity Diagram Renderer <small style="font-size:13px;color:#666">V3.5</small></h1><p>程序代數 → 抽象語法樹 → 活動圖結構 → 靜態 SVG</p></header><main><section class="panel input"><h2>01 / Process Algebra</h2><label for="example">測試範例</label><select id="example"></select><label for="source">程序代數</label><textarea id="source" rows="10" spellcheck="false"></textarea><label for="metadata">Interaction definitions（JSON）</label><textarea id="metadata" rows="10" spellcheck="false"></textarea><div class="small">支援字串名稱，或含 label、kind、lane、guard、inputs、outputs 的物件。物件節點與動作相鄰時，須提供唯一同名 Pin 才能自動建立資料流。</div><button class="primary" id="generate">生成活動圖</button><div id="message" role="status" aria-live="polite"></div><details><summary>支援語法與語意假設</summary><p class="small">支援 .、strict、&gt;&gt;、alt、par、fork、join、loop、ref、raise、swimlanes、inlane、notinlane、interrupt、accept、catch、activityFinal。不同 chain 運算子須以括號分組。0 → Flow Final；◉ → Activity Final；C → 外層延續；© 未確認，拒絕轉換。頂層 C 不繪製假終止節點。par 預設全部正常完成才同步；fork 不自動同步，請使用 join。seq 及其他 SD/SMD 語法拒絕。catch 使用例外輸入小矩形與例外名稱連線；支援多個 handler、結構化受保護／處理區域及泳道混用；例外與終止語意仍沿用專案暫定映射。具名巢狀泳道以階層欄位表示，同層多組以組合欄位表示，並非 UML 正交多維排版。這些為暫定映射，需與老師確認。</p></details><details><summary>AST / Diagram JSON（除錯）</summary><pre id="debug"></pre></details></section><section class="panel"><div class="head"><div><h2>02 / Static Activity Diagram</h2><div id="stats"></div></div><div class="buttons"><button id="gallery">符號圖鑑</button><button id="download" disabled>匯出 SVG</button><button id="print" disabled>列印</button></div></div><div id="canvas" aria-label="UML 活動圖"></div></section></main><footer>本機執行 · 不需伺服器 · 不提供拖曳編輯或行為模擬 · 版面採固定間距的結構化配置</footer>
+<script src="src/tokenizer.js"></script>
+<script src="src/ast.js"></script>
+<script src="src/parser.js"></script>
+<script src="src/layout.js"></script>
+<script src="src/diagramBuilder.js"></script>
+<script src="src/geometry.js"></script>
+<script src="src/symbols.js"></script>
+<script src="src/renderer.js"></script>
+<script src="examples/examples.js"></script>
+<script src="main.js"></script>
+</body></html>
