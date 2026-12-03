@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Activity diagram browser smoke test</title>
+<pre id="out">Running</pre>
+<script>
+async function loadPage(path) {
+  const frame = document.createElement('iframe');
+  const loaded = new Promise(resolve => frame.addEventListener('load', resolve, {once: true}));
+  frame.src = path;
+  document.body.append(frame);
+  await loaded;
+  return frame.contentWindow;
+}
+
+function requireCondition(condition, description) {
+  if (!condition) throw new Error(description);
+}
+
+async function test() {
+  const suite = await loadPage('index.html');
+  const checks = suite.testResults;
+  requireCondition(checks?.length === 85, 'Expected 85 parser, builder and renderer checks');
+  const failures = checks.filter(check => !check.ok);
+  requireCondition(failures.length === 0, JSON.stringify(failures));
+
+  const app = await loadPage('../index.html');
+  const byId = id => app.document.getElementById(id);
+  const picker = byId('example');
+  const canvas = byId('canvas');
+  requireCondition(picker.options.length === 12, 'Expected 12 examples in the selector');
+  for (const option of picker.options) {
+    picker.value = option.value;
+    picker.dispatchEvent(new app.Event('change'));
+    const svg = canvas.querySelector('svg');
+    requireCondition(svg?.querySelector('[data-id]') && !byId('download').disabled,
+      'Example did not render: ' + option.textContent);
+  }
+
+  byId('source').value = 'fork(i1 . C, i2 . C';
+  byId('generate').click();
+  requireCondition(!canvas.querySelector('svg') && byId('message').classList.contains('error') &&
+    byId('message').textContent.trim() && byId('download').disabled, 'Invalid input was not reported');
+  byId('metadata').value = '{"i1":"Start","i2":"Review","i3":"Finish"}';
+  byId('source').value = 'i1 . i2 . i3 . ◉';
+  byId('generate').click();
+  const sequence = canvas.querySelector('svg');
+  requireCondition(sequence && ['Start', 'Review', 'Finish'].every(label => sequence.textContent.includes(label)) &&
+    sequence.querySelectorAll('[data-source][data-target]').length === 4, 'Sequence did not render');
+  byId('gallery').click();
+  requireCondition(canvas.querySelectorAll('svg [data-id]').length === 16, 'Symbol gallery did not render');
+
+  document.documentElement.dataset.result = 'pass';
+  document.getElementById('out').textContent =
+    '85/85 checks passed. All 12 examples, invalid input, sequential flow and symbol gallery passed.';
+}
+
+test().catch(error => {
+  document.documentElement.dataset.result = 'fail';
+  document.getElementById('out').textContent = String(error);
+});
+</script>
+</html>

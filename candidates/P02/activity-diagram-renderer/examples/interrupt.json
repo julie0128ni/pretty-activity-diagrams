@@ -1,0 +1,10 @@
+{
+  "name": "08 · Interruptible region",
+  "pa": "([interrupt[i3: i4 . 0]]: i1 . i2 . ◉)",
+  "defs": {
+    "i1": "Process order",
+    "i2": "Pack order",
+    "i3": "Cancel request",
+    "i4": "Cancel order"
+  }
+}

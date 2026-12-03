@@ -1,0 +1,3 @@
+'use strict';
+function tokenize(src){const re=/\s+|"(?:\\.|[^"\\])*"|>>|[◉©]|[A-Za-z_][\w]*|\d+|[^\s]/gu;return Array.from(src.matchAll(re),m=>({v:m[0],p:m.index})).filter(t=>!/^\s+$/.test(t.v));}
+function splitTop(s){let out=[],start=0,depth=0,quote=false,escaped=false;for(let i=0;i<s.length;i++){const c=s[i];if(quote){if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c==='"')quote=false;continue}if(c==='"')quote=true;else if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth--;else if(c===','&&depth===0){out.push(s.slice(start,i).trim());start=i+1}}out.push(s.slice(start).trim());return out}

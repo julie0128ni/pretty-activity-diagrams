@@ -1,0 +1,9 @@
+{
+  "name": "01 · 循序與活動終止",
+  "pa": "i1 . i2 . i3 . ◉",
+  "defs": {
+    "i1": "Receive order",
+    "i2": "Validate payment",
+    "i3": "Ship product"
+  }
+}

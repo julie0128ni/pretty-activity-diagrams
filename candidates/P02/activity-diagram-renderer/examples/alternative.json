@@ -1,0 +1,10 @@
+{
+  "name": "02 · Decision / Merge",
+  "pa": "i1 . (((i2 . C) alt [valid, invalid] (i3 . C)) >> (i4 . ◉))",
+  "defs": {
+    "i1": "Check order",
+    "i2": "Approve order",
+    "i3": "Reject order",
+    "i4": "Notify customer"
+  }
+}

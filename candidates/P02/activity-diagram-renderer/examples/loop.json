@@ -1,0 +1,10 @@
+{
+  "name": "06 · Loop",
+  "pa": "i1 . ((loop[retryNeeded]: i2 . i3 . C) >> (i4 . ◉))",
+  "defs": {
+    "i1": "Start verification",
+    "i2": "Request update",
+    "i3": "Verify result",
+    "i4": "Finish"
+  }
+}

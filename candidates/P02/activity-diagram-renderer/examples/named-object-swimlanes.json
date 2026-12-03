@@ -1,0 +1,14 @@
+{
+  "name": "12 · Named object swimlanes",
+  "pa": "([swimlanes[\"Roles\":object]]: i1 . i2 . ◉)",
+  "defs": {
+    "i1": {
+      "label": "Place request",
+      "lane": "Client"
+    },
+    "i2": {
+      "label": "Fulfil request",
+      "lane": "Service"
+    }
+  }
+}
