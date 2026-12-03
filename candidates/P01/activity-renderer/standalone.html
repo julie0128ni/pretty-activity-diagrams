@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activity Diagram Renderer V13</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#171717;background:#f5f5f5}header{padding:24px 32px;background:white;border-bottom:1px solid #ddd}header small{letter-spacing:2px;font-weight:600}h1{margin:5px 0;font-size:26px}header p{margin:0;color:#666}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;padding:20px;align-items:start}aside,section{background:white;border:1px solid #ddd;border-radius:8px;min-width:0}aside{padding:18px}label{display:block;font-weight:600;margin:12px 0 5px}textarea,select{width:100%;border:1px solid #bbb;border-radius:5px;padding:9px;background:white;color:#111}textarea{font:13px/1.5 monospace;resize:vertical}button{padding:10px 14px;border:1px solid #222;border-radius:5px;background:#222;color:white;cursor:pointer;margin:10px 5px 0 0}button+button{background:white;color:#222}.toolbar{padding:14px 18px;border-bottom:1px solid #ddd;font-size:12px;letter-spacing:1px;font-weight:600}.toolbar span{float:right;color:#777;letter-spacing:0;font-weight:400}#canvas{overflow:auto;min-height:540px;padding:16px;background:white}#canvas svg{display:block;margin:auto;max-width:none}#status{overflow-wrap:anywhere;font-size:13px}details{font-size:13px;color:#555}@media(max-width:800px){main{grid-template-columns:1fr;padding:10px}}
+
+#status{white-space:pre-wrap;padding:9px;border-left:3px solid #aaa}#status[data-state=error]{color:#a00;background:#fff4f4;border-color:#a00}#status[data-state=warning]{color:#765200;background:#fff9eb;border-color:#a87500}#status[data-state=success]{color:#176239;border-color:#176239}textarea[aria-invalid=true]{border-color:#b00020;outline:1px solid #b00020}button:disabled{opacity:.45;cursor:not-allowed}
+
+.version{font-size:13px;letter-spacing:0;vertical-align:middle;background:#eee;padding:4px 8px;border-radius:4px}#status{margin-top:14px;border:1px solid #ccc;border-left:5px solid #aaa;border-radius:6px;padding:12px;font-size:14px}#status[data-state=error]{border-color:#b42318;background:#fff1f0;color:#8c1710}#diagnostic{margin:20px;padding:20px;border:2px solid #b42318;border-left-width:6px;border-radius:8px;background:#fff1f0;color:#8c1710;overflow-wrap:anywhere}#diagnostic h2{margin:0 0 8px;font-size:20px}#diagnostic p{margin:8px 0;white-space:pre-wrap}#diagnostic code{display:block;white-space:pre-wrap;background:white;padding:10px;border-radius:4px;color:#222}#diagnostic button{background:white;color:#8c1710;border-color:#b42318}#canvas:empty{min-height:220px}#canvas:empty:after{content:'尚無活動圖 / No diagram to display';display:block;text-align:center;color:#777;padding:64px 12px}textarea[aria-invalid=true]{border:2px solid #b42318;outline:2px solid #ffd1cc}#status[data-state=pending]{background:#f4f6f8}#status[data-state=warning]{background:#fff9eb}#diagnostic[hidden]{display:none}
+</style><header><small>SBC / UML · BEHAVIORAL MODELING</small><h1>Activity Diagram Renderer <small class="version">V13</small></h1><p>Process algebra → static UML activity diagram</p></header><main><aside><label for="example">Examples</label><select id="example"></select><label for="source">Process algebra</label><textarea id="source" rows="8" spellcheck="false"></textarea><label for="metadata">Interaction definitions (JSON)</label><textarea id="metadata" rows="12" spellcheck="false"></textarea><button id="render">Render diagram</button><button id="download">Export SVG</button><button id="reset" type="button">Reset example</button><div id="status" role="status" aria-live="polite"></div><details><summary>Syntax notes</summary><p>Use i1 . C for an action; >> for sequence, alt for choice, par for concurrency. Parenthesize mixed operators. Use JSON to supply labels, pins and lanes. Exception example: ([catch[&quot;Error&quot;: i2 . C]]: i1 . raise[&quot;Error&quot;]) &gt;&gt; i3 . C.</p></details></aside><section><div class="toolbar">UML ACTIVITY DIAGRAM <span>Static preview</span></div><div id="diagnostic" aria-live="polite" hidden></div><div id="canvas"></div></section></main><script type="module">// Recursive descent parser for the activity-oriented subset.
+function parse(source){
+ const re=/\s*("(?:\\.|[^"\\])*"|>>|[◉©]|[A-Za-z_][\w-]*|\d+|[^\s])/gy;let t=[],m;while((m=re.exec(source)))t.push(m[1]);let p=0;
+ const peek=()=>t[p], take=()=>t[p++], accept=x=>peek()===x?(p++,true):false, expect=x=>{if(!accept(x))throw Error(`Expected ${x}, got ${peek()??'end'}`)}, name=()=>{let x=take();if(!x?.startsWith('"'))throw Error('Expected quoted name');return JSON.parse(x)};
+ function bracket(){expect('[');let a=[],depth=1;while(p<t.length&&depth){let x=take();if(x==='[')depth++;if(x===']')depth--;if(depth)a.push(x)}if(depth)throw Error('Unclosed bracket');return a.join(' ')}
+ function attrs(){expect('[');let a=[];while(peek()!==']'){let k=take();if(!k)throw Error('Unclosed attributes');if(k.startsWith('"'))a.push({kind:'name',value:JSON.parse(k)});else if(k==='activityFinal')a.push({kind:k});else if(['swimlanes','inlane','notinlane'].includes(k)){let v=bracket();a.push({kind:k,value:v})}else if(['interrupt','accept','catch'].includes(k)){expect('[');let handlers=[];do{let event=take();if(!event)throw Error('Missing handler');if(k==='catch'&&!event.startsWith('"'))throw Error('catch 例外名稱必須使用雙引號');expect(':');handlers.push({event:event.startsWith('"')?JSON.parse(event):event,body:expr()})}while(accept(','));expect(']');a.push({kind:k,handlers})}else throw Error('Unsupported AD attribute: '+k);if(!accept(','))break}expect(']');expect(':');return a}
+ function expr(){let first=s(),op=peek();if(!['>>','alt','par'].includes(op))return first;let items=[first],guards=[];while(accept(op)){if(op==='alt'&&peek()==='['){if(items.length!==1)throw Error('alt 條件只能放在第一個 alt 後');guards=bracket().split(',').map(x=>x.trim());if(guards.length!==2||guards.some(g=>!g))throw Error('alt Guard 必須有兩個非空條件，例如 [approved,rejected]');}items.push(s())}if(['>>','alt','par'].includes(peek()))throw Error('Parenthesize mixed operators');return {kind:op,items,guards}}
+ function s(){let x=take();if(!x)throw Error('Expected process');if(['0','◉','C','©'].includes(x))return {kind:'end',value:x};if(x==='('){if(peek()==='['){let attributes=attrs(),body=expr();expect(')');return {kind:'group',attributes,body}}if(accept('loop')){let bounds='';if(accept('(')){while(peek()&&peek()!==')')bounds+=take();expect(')')}let cond=peek()==='['?bracket():'';expect(':');let body=expr();expect(')');return {kind:'loop',bounds,cond,body}}let body=expr();expect(')');return body}if(x==='fork'){expect('(');let items=[expr()];while(accept(','))items.push(expr());expect(')');if(items.length<2)throw Error('fork requires two branches');return {kind:'fork',items}}if(x==='join')return {kind:'join',cond:peek()==='['?bracket():''};if(x==='raise'){expect('[');let value=name();if(!value.trim())throw Error('raise 例外名稱不可空白');expect(']');return {kind:'raise',value}}if(x==='ref'){let value=take();if(!value)throw Error('Missing reference');return {kind:'ref',value}}if(/^[A-Za-z_]\w*$/.test(x)){if(peek()==='seq')throw Error('Weak sequencing is not part of this AD subset');if(!accept('.')&&!accept('strict'))throw Error('Expected . or strict after interaction '+x);return {kind:'action',value:x,next:s()}}throw Error('Unsupported token '+x)}
+ let tree=expr();if(p!==t.length)throw Error('Unexpected '+peek());return tree;
+}
+
+function build(tree,meta={},fragment=false){
+ const nodes=[],edges=[],regions=[],lanes=[],blocks=[];const raised=new Set();let serial=0,mayThrowUnknown=false;
+ const node=(type,label='',ctx={},extra={})=>{let n={id:'n'+(++serial),type,label,lane:ctx.lane||'',scope:ctx.scope||'',...extra};nodes.push(n);return n.id};
+ const edge=(a,b,label='',type='control',extra={})=>{if(a&&b)edges.push({from:a,to:b,label,type,...extra})};
+ const connect=(incoming,b)=>incoming.forEach(a=>typeof a==='object'?edge(a.from,b,a.label,'control',Object.fromEntries(Object.entries(a).filter(([k])=>k!=='from'&&k!=='label'))):edge(a,b));
+ const action=(id,ctx,type='action')=>{let d=meta.interactions?.[id]??meta[id]??{};if(typeof d==='string')d={label:d};return node(d.type||type,d.label||id,{...ctx,lane:d.lane||ctx.lane},{inputs:d.inputs||[],outputs:d.outputs||[]})};
+ function walk(t,ins,ctx={}){switch(t.kind){
+ case 'end': if(t.value==='C'||t.value==='©')return ins;connect(ins,node(ctx.activityFinal?'activityFinal':'flowFinal','',ctx));return [];
+ case 'action':{mayThrowUnknown=true;let n=action(t.value,ctx);connect(ins,n);return walk(t.next,[n],ctx)}
+ case 'ref':{mayThrowUnknown=true;let n=node('call',t.value,ctx);connect(ins,n);return [n]}
+ case 'raise':{raised.add(t.value);let n=node('raise','raise '+t.value,ctx,{exceptionName:t.value,exceptionValue:Object.hasOwn(meta.exceptionValues||{},t.value)?meta.exceptionValues[t.value]:`exception(${JSON.stringify(t.value)})`});connect(ins,n);return []}
+ case '>>':return t.items.reduce((a,b)=>{if(!a.length)throw Error('不可達流程：終止節點之後不能繼續執行');return walk(b,a,ctx)},ins);
+ case 'join':{let n=node('join',t.cond?'{joinSpec = '+t.cond+'}':'',ctx);connect(ins,n);return [n]}
+ case 'alt':case 'par':case 'fork':{
+  const alt=t.kind==='alt',n=node(alt?'decision':'fork','',ctx);connect(ins,n);
+  const block={id:n,scope:ctx.scope||'',kind:t.kind,branches:[]};blocks.push(block);
+  let out=[];t.items.forEach((b,i)=>{const scope=n+'/'+i;block.branches.push(scope);let before=edges.length;let r=walk(b,[n],{...ctx,scope});if(alt&&t.guards?.[i]){let e=edges.slice(before).find(e=>e.from===n);if(e)e.label='['+t.guards[i]+']';else r=r.map(v=>v===n?{from:n,label:'['+t.guards[i]+']'}:v)}out.push(...r)});
+  if(t.kind==='fork')return out;if(!out.length)return [];if(out.length===1)return out;
+  const j=node(alt?'merge':'join','',ctx);connect(out,j);return [j];}
+ case 'loop':{
+  const bounded=!!t.bounds;let incoming=ins,count='',min=0,max='*';
+  if(bounded){const parts=t.bounds.split(',');min=parts.length===2?Number(parts[0]):0;max=parts.at(-1);if(!Number.isInteger(min)||min<0||!(max==='*'||(/^\d+$/.test(max)&&Number(max)>=min)))throw Error('Invalid loop bounds');count='count'+(serial+1);const init=node('action',count+' := 0',ctx);connect(incoming,init);incoming=[init]}
+  const m=node('merge','',ctx);connect(incoming,m);const d=node('decision','',ctx);nodes.find(n=>n.id===m).combinedDecision=d;edge(m,d);
+  const scope=m+'/body',block={id:m,scope:ctx.scope||'',kind:'loop',branches:[scope]};blocks.push(block);
+  const bodyCtx={...ctx,scope};let before=edges.length;let r=walk(t.body,[d],bodyCtx);
+  let guard=t.cond||'true';
+  if(bounded){const limit=max==='*'?'':count+' < '+max;const mandatory=min?count+' < '+min:'';
+   if(!t.cond||min===Number(max))guard=limit||'true';
+   else if(limit&&mandatory)guard=limit+' and ('+mandatory+' or ('+t.cond+'))';
+   else if(limit)guard=limit+' and ('+t.cond+')';else if(mandatory)guard=mandatory+' or ('+t.cond+')';
+   if(r.length){const inc=node('action',count+' := '+count+' + 1',bodyCtx);connect(r,inc);r=[inc]}}
+  const first=edges.slice(before).find(e=>e.from===d);if(first){first.label='['+guard+']';first.loopEnter=m;}
+  if(r.length){for(const v of r){const a=typeof v==='object'?v:{from:v};edge(a.from,m,a.label||(!first?'['+guard+']':''),'control',{...a,from:a.from,to:m,backLoop:m});}}
+  else {delete nodes.find(n=>n.id===m).combinedDecision; // no normal return: remove redundant merge
+   const j=nodes.findIndex(n=>n.id===m);nodes.splice(j,1);for(const e of edges)if(e.to===m)e.to=d;const k=edges.findIndex(e=>e.from===m&&e.to===d);if(k>=0)edges.splice(k,1);block.id=d;for(const e of edges)if(e.loopEnter===m)e.loopEnter=d;}
+  return [{from:d,label:'[else]',exitLoop:block.id}];}
+ case 'group':{let c={...ctx};let attrs=t.attributes;for(let a of attrs){if(a.kind==='activityFinal')c.activityFinal=true;if(a.kind==='swimlanes'){let names=[...a.value.matchAll(/"((?:\\.|[^"\\])*)"/g)].map(m=>JSON.parse('"'+m[1]+'"'));if(a.value.includes(':'))names.shift();for(let l of names)if(!lanes.includes(l))lanes.push(l)}if(a.kind==='inlane'){let names=[...a.value.matchAll(/"([^" ]+(?: [^"]*)?)"/g)].map(m=>m[1]);c.lane=names.at(-1)||'';if(c.lane&&!lanes.includes(c.lane))lanes.push(c.lane)}if(a.kind==='notinlane'){let excluded=[...a.value.matchAll(/"([^"]+)"/g)].map(m=>m[1]);if(a.value.includes(':'))excluded.shift();c.lane=lanes.find(l=>!excluded.includes(l))||''}}
+ const catches=attrs.filter(a=>a.kind==='catch').flatMap(a=>a.handlers);
+ if(catches.length){
+  if(attrs.some(a=>['interrupt','accept','swimlanes','activityFinal'].includes(a.kind)))throw Error('catch 與 interrupt、accept、swimlanes 或 activityFinal 同層混用尚不支援；請使用獨立巢狀區塊');
+  if(new Set(catches.map(h=>h.event)).size!==catches.length||catches.some(h=>!h.event.trim()))throw Error('catch 例外名稱不可重複或空白');
+  const submeta={interactions:meta.interactions||{},exceptionValues:meta.exceptionValues||{}};
+  const part=body=>{const raw=build(body,submeta,true);return {graph:raw,canComplete:raw.canComplete};};
+  const protectedPart=part(t.body),handlers=catches.map(h=>({exception:h.event,...part(h.body)}));
+  // The language has names, not a classifier hierarchy. Explicit raises match exact names;
+  // ordinary interactions may throw an unspecified exception.
+  const possible=handlers.filter(h=>protectedPart.graph.mayThrowUnknown||protectedPart.graph.raised.includes(h.exception));
+  for(const name of protectedPart.graph.raised)if(!handlers.some(h=>h.exception===name))raised.add(name);
+  mayThrowUnknown ||= protectedPart.graph.mayThrowUnknown;
+  for(const h of possible){for(const name of h.graph.raised)raised.add(name);mayThrowUnknown ||= h.graph.mayThrowUnknown;}
+  const n=node('exceptionGroup','',c,{protectedPart,handlers});connect(ins,n);
+  return protectedPart.canComplete||possible.some(h=>h.canComplete)?[n]:[];
+ }
+ const interrupts=attrs.filter(a=>a.kind==='interrupt').flatMap(a=>a.handlers);
+ if(interrupts.length){
+  const id='region'+(serial+1),bodyScope=id+'/body',handlerScopes=interrupts.map((_,i)=>id+'/handler'+i);
+  blocks.push({id,scope:c.scope||'',kind:'interrupt',branches:[bodyScope,...handlerScopes]});
+  const start=nodes.length;let out=walk(t.body,ins,{...c,scope:bodyScope});
+  const region={type:'interrupt',nodes:nodes.slice(start).map(n=>n.id),label:'«interruptible»',entry:ins.map(a=>typeof a==='object'?a.from:a),handlers:[]};regions.push(region);
+  for(const [i,h] of interrupts.entries()){
+   const hc={...c,scope:handlerScopes[i]},n=action(h.event,hc,'accept');nodes.find(v=>v.id===n).type='accept';region.nodes.push(n);
+   const before=edges.length;const result=walk(h.body,[n],hc);const first=edges.slice(before).filter(e=>e.from===n);if(first.length!==1)throw Error('中斷處理必須有單一入口');first[0].type='interrupt';region.handlers.push({event:n,target:first[0].to});out.push(...result);
+  }
+  if(out.length>1){const m=node('merge','',c);connect(out,m);out=[m];}return out;
+ }
+ let out=walk(t.body,ins,c);for(const a of attrs.filter(a=>a.kind==='accept'))for(const h of a.handlers){const n=action(h.event,c,'accept');out.push(...walk(h.body,[n],c));}return out}
+
+ default:throw Error('Unsupported AST '+t.kind)}}
+ const initial=node('initial');let out=walk(tree,[initial]);const canComplete=out.length>0;if(out.length)connect(out,node(fragment?'flowFinal':'activityFinal','',{}, {implicitCompletion:true}));for(let l of meta.lanes||[])if(!lanes.includes(l))lanes.push(l);for(let n of nodes)if(n.lane&&!lanes.includes(n.lane))lanes.push(n.lane);
+ // Explicit presentation metadata for object nodes and object flows.
+ for(let o of meta.objects||[]){let id=node(o.type||'object',o.label||o.id,{lane:o.lane});nodes.at(-1).externalId=o.id;if(o.lane&&!lanes.includes(o.lane))lanes.push(o.lane)}
+ for(let e of meta.objectFlows||[]){const find=x=>nodes.find(n=>n.id===x||n.externalId===x||n.label===x)?.id;let a=find(e.from),b=find(e.to);if(!a||!b)throw Error('Unknown object flow endpoint');if(e.replaceControl) {const k=edges.findIndex(f=>f.from===a&&f.to===b&&f.type==='control');if(k>=0)edges.splice(k,1)}edge(a,b,e.label||'','object');Object.assign(edges.at(-1),{fromPin:e.fromPin,toPin:e.toPin})}
+ for(const pair of meta.removeControlFlows||[]){const k=edges.findIndex(e=>e.type==='control'&&nodes.find(n=>n.id===e.from)?.label===pair[0]&&nodes.find(n=>n.id===e.to)?.label===pair[1]);if(k>=0)edges.splice(k,1)}
+ for(const [i,r] of (meta.regionMembers||[]).entries()){if(!regions[i]||r.some(id=>!nodes.some(n=>n.id===id)))throw Error("Invalid region membership");regions[i].nodes=r;}
+ for(const r of meta.routes||[]){const e=edges.find(e=>e.from===r.from&&e.to===r.to&&(!r.type||r.type===e.type));if(!e)throw Error('Unknown route '+r.from+' → '+r.to);e.points=r.points;e.labelPosition=r.labelPosition;}
+ return {nodes,edges,regions,lanes,blocks,canComplete,raised:[...raised],mayThrowUnknown};
+}
+// An exception handler is a relationship, not an ordinary ActivityEdge.
+// Bundle is a presentation container only; protected/handler bodies are nested graphs.
+function prepareException(n){
+ const view=part=>{const v=layout(part.graph);const omit=new Set(v.nodes.filter(x=>x.implicitCompletion).map(x=>x.id));
+ // Keep a completion marker when a guarded exit would otherwise be invisible.
+ for(const e of v.edges)if(omit.has(e.to)&&e.label)omit.delete(e.to);
+ const nodes=v.nodes.filter(x=>!omit.has(x.id));const edges=v.edges.filter(e=>!omit.has(e.from)&&!omit.has(e.to));
+ if(!nodes.length)throw Error('catch 的受保護或處理流程不可為空');
+ const pts=edges.flatMap(e=>e.points||[]),regions=v.regions.map(r=>r.bounds).filter(Boolean);
+ const leftOf=x=>x.type==='exceptionGroup'?x.x-x.exceptionLayout.pw/2:x.x-x.w/2;
+ const rightOf=x=>x.type==='exceptionGroup'?x.x+x.exceptionLayout.pw/2+x.exceptionLayout.gap+x.exceptionLayout.hw:x.x+x.w/2;
+ const l=Math.min(...nodes.map(leftOf),...pts.map(p=>p[0]),...regions.map(r=>r.x))-30;
+ const r=Math.max(...nodes.map(rightOf),...pts.map(p=>p[0]),...regions.map(r=>r.x+r.w))+30;
+ const t=Math.min(...nodes.map(x=>x.y-x.h/2),...pts.map(p=>p[1]),...regions.map(r=>r.y))-28;
+ const b=Math.max(...nodes.map(x=>x.y+x.h/2),...pts.map(p=>p[1]),...regions.map(r=>r.y+r.h))+28;
+ return {...v,nodes,edges,crop:[l,t,r-l,b-t],displayW:r-l,displayH:b-t};};
+ n.protectedView=view(n.protectedPart);n.handlerViews=n.handlers.map(h=>({...h,view:view(h)}));
+ const pw=n.protectedView.displayW+20,ph=n.protectedView.displayH+48;
+ const hw=Math.max(...n.handlerViews.map(h=>h.view.displayW+20));
+ const gap=Math.max(130,...n.handlers.map(h=>h.exception.length*8+40));
+ const stack=n.handlerViews.reduce((a,h)=>a+h.view.displayH+48,0)+30*(n.handlerViews.length-1);
+ n.w=pw+2*(gap+hw+20);n.h=Math.max(ph,stack);n.exceptionLayout={pw,hw,gap,stack};
+}
+// Deliberately simple rank layout; manual coordinates can override it.
+function rankLayout(g,positions={}){
+ // UML 2.4.1 §12.3.36: one symbol may represent an adjacent merge/decision pair.
+ // Preserve the semantic graph; collapse only the presentation copy.
+ const pairs=new Map(g.nodes.filter(n=>n.combinedDecision).map(n=>[n.combinedDecision,n.id]));
+ g={...g,nodes:g.nodes.filter(n=>!pairs.has(n.id)).map(n=>({...n,type:n.combinedDecision?'mergeDecision':n.type})),edges:g.edges.filter(e=>pairs.get(e.to)!==e.from).map(e=>({...e,from:pairs.get(e.from)||e.from,to:pairs.get(e.to)||e.to})),regions:g.regions.map(r=>({...r,nodes:[...new Set(r.nodes.map(id=>pairs.get(id)||id))],entry:(r.entry||[]).map(id=>pairs.get(id)||id),handlers:(r.handlers||[]).map(h=>({event:pairs.get(h.event)||h.event,target:pairs.get(h.target)||h.target}))}))};
+ let ranks=new Map(g.nodes.map(n=>[n.id,0]));for(let n of g.nodes){for(let e of g.edges.filter(e=>e.to===n.id)){if(g.nodes.findIndex(x=>x.id===e.from)<g.nodes.indexOf(n))ranks.set(n.id,Math.max(ranks.get(n.id),ranks.get(e.from)+1))}}let buckets=new Map();for(let n of g.nodes){let r=ranks.get(n.id),l=g.lanes.length?Math.max(0,g.lanes.indexOf(n.lane)):0,k=r+':'+l;let a=buckets.get(k)||[];a.push(n);buckets.set(k,a)}let maxCols=Math.max(1,...[...buckets.values()].map(a=>a.length)),laneW=Math.max(260,maxCols*210+40),width=Math.max(420,laneW*Math.max(1,g.lanes.length));for(let [k,a] of buckets){let [r,l]=k.split(':').map(Number);a.forEach((n,i)=>{let w=['action','call','accept','send','object','buffer','datastore','raise'].includes(n.type)?180:['fork','join'].includes(n.type)?116:['decision','merge','mergeDecision'].includes(n.type)?32:24;let h=w===180?Math.max(58,28+Math.ceil(n.label.length/22)*16):['fork','join'].includes(n.type)?8:w;Object.assign(n,{x:g.lanes.length?l*laneW+laneW/2+(i-(a.length-1)/2)*210:width/2+(i-(a.length-1)/2)*210,y:90+r*120,w,h},positions[n.id]||{})})}for(const n of g.nodes.filter(n=>['fork','join'].includes(n.type)&&!positions[n.id]?.w)){const peers=g.edges.filter(e=>n.type==='fork'?e.from===n.id:e.to===n.id).map(e=>g.nodes.find(p=>p.id===(n.type==='fork'?e.to:e.from)));if(peers.length>1)n.w=Math.max(n.w,2*Math.max(...peers.map(p=>Math.abs(p.x-n.x)))+24)}return {...g,width:Math.max(width,...g.nodes.map(n=>n.x+n.w/2+45)),height:Math.max(220,...g.nodes.map(n=>n.y+n.h/2+70)),laneW}}
+
+// Structured, deterministic layout. Each branch owns a disjoint horizontal scope.
+// Loop return and exit edges reserve separate gutters; no sample-specific routes.
+function layout(g,positions={}){
+ if(g.nodes.some(n=>n.type==='exceptionGroup')&&(Object.keys(positions||{}).length||g.lanes.length))throw Error('catch 暫不支援與手動座標或泳道混用');
+ if(Object.keys(positions||{}).length||g.lanes.length)return rankLayout(g,positions||{});
+ const pairs=new Map(g.nodes.filter(n=>n.combinedDecision).map(n=>[n.combinedDecision,n.id]));
+ const nodes=g.nodes.filter(n=>!pairs.has(n.id)).map(n=>({...n,type:n.combinedDecision?'mergeDecision':n.type}));
+ const edges=g.edges.filter(e=>pairs.get(e.to)!==e.from).map(e=>({...e,from:pairs.get(e.from)||e.from,to:pairs.get(e.to)||e.to}));
+ const regions=g.regions.map(r=>({...r,nodes:[...new Set(r.nodes.map(id=>pairs.get(id)||id))],entry:(r.entry||[]).map(id=>pairs.get(id)||id),handlers:(r.handlers||[]).map(h=>({event:pairs.get(h.event)||h.event,target:pairs.get(h.target)||h.target}))}));
+ const blocks=g.blocks||[],byId=new Map(nodes.map(n=>[n.id,n])),scopeBox=new Map(),blockBox=new Map();
+ const actionTypes=['action','call','accept','send','object','buffer','datastore','raise'];
+ for(const n of nodes){if(n.type==='exceptionGroup'){prepareException(n);continue;}n.w=actionTypes.includes(n.type)?Math.max(180,Math.min(300,Math.max(0,...n.label.split(/\s+/).map(w=>w.length))*8+32)):['fork','join'].includes(n.type)?116:['decision','merge','mergeDecision'].includes(n.type)?32:24;n.h=actionTypes.includes(n.type)?Math.max(58,28+Math.ceil(n.label.length/Math.max(12,(n.w-20)/7))*16):['fork','join'].includes(n.type)?8:n.w;if(n.type==='raise'){n.w=Math.max(n.w,220);n.h=Math.max(n.h,44+Math.ceil(('Raise '+n.exceptionName).length/Math.floor((n.w-20)/7))*16);n.w=Math.max(n.w,Math.min(460,n.exceptionValue.length*7+35));}}
+ const gap=72,localBlocks=s=>blocks.filter(b=>b.scope===s),widths=new Map();
+ function measure(s){if(widths.has(s))return widths.get(s);let w=Math.max(240,...nodes.filter(n=>n.scope===s).map(n=>n.w+60));for(const b of localBlocks(s)){const sizes=b.branches.map(measure);const guardWidth=Math.max(0,...edges.filter(e=>e.from===b.id).map(e=>e.label.length*6));const bw=b.kind==='loop'?Math.max(sizes[0]+220,2*(Math.min(35,Math.ceil(guardWidth/6))*7+38)):sizes.reduce((a,c)=>a+c,0)+gap*(sizes.length-1);w=Math.max(w,bw)}widths.set(s,w);return w;}
+ function place(s,left){const w=measure(s),cx=left+w/2;scopeBox.set(s,{left,right:left+w,cx});for(const n of nodes.filter(n=>n.scope===s))n.x=cx;for(const b of localBlocks(s)){const sizes=b.branches.map(measure),total=b.kind==='loop'?sizes[0]:sizes.reduce((a,c)=>a+c,0)+gap*(sizes.length-1);let x=cx-total/2;blockBox.set(b.id,{left:b.kind==='loop'?left:x,right:b.kind==='loop'?left+w:x+total,cx,bodyScope:b.branches[0]});b.branches.forEach((child,i)=>{place(child,x);x+=sizes[i]+gap})}}
+ const rootWidth=measure('');place('',50);
+ // Rank DAG using real forward edges and ordering constraints for loop exits.
+ const rank=new Map(nodes.map(n=>[n.id,0]));const constraints=edges.filter(e=>!e.backLoop&&e.from!==e.to).map(e=>[e.from,e.to]);
+ for(const r of regions){for(const h of r.handlers||[]){for(const id of r.entry||[])constraints.push([id,h.event]);for(const id of r.nodes)if(id!==h.target)constraints.push([id,h.target]);}}
+ function descendant(s,base){if(s===base)return true;let b=blocks.find(b=>b.branches.includes(s));return !!b&&descendant(b.scope,base)}
+ for(const e of edges.filter(e=>e.exitLoop&&!e.backLoop)){const b=blocks.find(b=>b.id===e.exitLoop);if(b)for(const n of nodes.filter(n=>descendant(n.scope,b.branches[0])))if(n.id!==e.to)constraints.push([n.id,e.to]);}
+ for(let pass=0;pass<nodes.length;pass++){let changed=false;for(const [a,b] of constraints){if(rank.get(b)<rank.get(a)+1){rank.set(b,rank.get(a)+1);changed=true}}if(!changed)break;if(pass===nodes.length-1)throw Error('Cannot lay out cyclic forward graph');}
+ // Variable row heights leave enough room for multiline action labels.
+ let y=75;const maxRank=Math.max(0,...rank.values());for(let r=0;r<=maxRank;r++){const row=nodes.filter(n=>rank.get(n.id)===r);const h=Math.max(24,...row.map(n=>n.h));for(const n of row)n.y=y+h/2;y+=h+78;}
+ // A synchronization bar spans its own immediate branch anchors only.
+ for(const n of nodes.filter(n=>['fork','join'].includes(n.type))){const peers=edges.filter(e=>n.type==='fork'?e.from===n.id:e.to===n.id).map(e=>byId.get(n.type==='fork'?e.to:e.from));if(peers.length>1){const lo=Math.min(...peers.map(p=>p.x)),hi=Math.max(...peers.map(p=>p.x));n.x=(lo+hi)/2;n.w=Math.max(116,hi-lo+28)}}
+ // Route loop exit around the right of its body and return around the left.
+ for(const e of edges){const a=byId.get(e.from),b=byId.get(e.to);if(e.points)continue;
+  if(e.backLoop){const box=blockBox.get(e.backLoop);if(!box)continue;const left=box.left+18;const startY=a.y+a.h/2;let bottom=startY+26;let points=[[a.x,startY],[a.x,bottom],[left,bottom],[left,b.y],[b.x-b.w/2,b.y]];
+   if(a.id===b.id){points=[[a.x,a.y+a.h/2],[a.x,a.y+55],[left,a.y+55],[left,b.y],[b.x-b.w/2,b.y]];e.labelPosition=[(left+a.x)/2,a.y+48];}
+   if(e.exitLoop&&a.id!==b.id){const inner=blockBox.get(e.exitLoop);const body=blocks.find(v=>v.id===e.exitLoop);const members=nodes.filter(n=>body&&descendant(n.scope,body.branches[0]));bottom=Math.max(startY,...members.map(n=>n.y+n.h/2))+42;const right=inner.right-18;points=[[a.x+a.w/2,a.y],[right,a.y],[right,bottom],[left,bottom],[left,b.y],[b.x-b.w/2,b.y]];e.labelPosition=[(a.x+a.w/2+right)/2,a.y-10];}
+   e.points=points;
+  }else if(e.exitLoop){const box=blockBox.get(e.exitLoop);if(!box)continue;const right=box.right-18;const endY=b.y-b.h/2;let bend=endY-25;const endX=b.type==='join'?Math.max(b.x-b.w/2+5,Math.min(b.x+b.w/2-5,a.x)):b.x;if(b.type==='merge'&&Math.abs(a.x-b.x)>1){const port=b.x+Math.sign(a.x-b.x)*b.w/2;const approach=a.x<b.x?Math.min(right,port-18):Math.max(right,port+18);e.points=[[a.x+a.w/2,a.y],[right,a.y],[right,bend],[approach,bend],[approach,b.y],[port,b.y]];}else e.points=[[a.x+a.w/2,a.y],[right,a.y],[right,bend],[endX,bend],[endX,endY]];e.labelPosition=[(a.x+a.w/2+right)/2,a.y-12];
+  }else if(b.type==='mergeDecision' && !e.loopEnter){const startY=a.y+a.h/2,endY=b.y-b.h/2;const startX=a.type==='fork'?Math.max(a.x-a.w/2+5,Math.min(a.x+a.w/2-5,b.x)):a.x;const mid=(startY+endY)/2;e.points=[[startX,startY],[startX,mid],[b.x,mid],[b.x,endY]];
+  }else if(e.loopEnter){const endY=b.y-b.h/2;const startY=a.y+a.h/2;e.points=[[a.x,startY],[a.x,(startY+endY)/2],[b.x,(startY+endY)/2],[b.x,endY]];e.labelPosition=[a.x+12,(startY+endY)/2-8];e.labelAnchor='start';}
+ }
+ for(const r of regions){
+  const members=new Set(r.nodes),ns=r.nodes.map(id=>byId.get(id));
+  const pts=edges.filter(e=>members.has(e.from)&&members.has(e.to)).flatMap(e=>e.points||[]);
+  const left=Math.min(...ns.map(n=>n.x-n.w/2),...pts.map(p=>p[0]))-24;
+  const top=Math.min(...ns.map(n=>n.y-n.h/2),...pts.map(p=>p[1]))-24;
+  const right=Math.max(...ns.map(n=>n.x+n.w/2),...pts.map(p=>p[0]))+24;
+  const bottom=Math.max(...ns.map(n=>n.y+n.h/2),...pts.map(p=>p[1]))+24;
+  r.bounds={x:left,y:top,w:right-left,h:bottom-top};
+  for(const e of edges.filter(e=>e.type==='interrupt'&&members.has(e.from))){const a=byId.get(e.from),b=byId.get(e.to);const end=b.y-b.h/2; if(end<=bottom+14)throw Error('中斷處理節點空間不足');e.points=[[a.x,a.y+a.h/2],[a.x,bottom-14],[a.x+10,bottom+3],[a.x-10,bottom-3],[a.x,bottom+14],[a.x,end-10],[b.x,end-10],[b.x,end]];}
+ }
+ return {...g,nodes,edges,regions,width:Math.max(420,rootWidth+100,...nodes.map(n=>n.x+n.w/2+55)),height:Math.max(220,y),laneW:0};
+}
+
+const NS='http://www.w3.org/2000/svg';
+// Route each control edge independently at diamond vertices.  The graph topology
+// remains unchanged; shared stems must not visually impersonate a control node.
+function diamondRoute(a,b){
+ const decision=['decision','mergeDecision'].includes(a.type), merge=['merge','mergeDecision'].includes(b.type);
+ if(!decision&&!merge)return null;
+ const dx=b.x-a.x, dy=b.y-a.y;
+ if(Math.abs(dx)<1)return null; // aligned edges use top/bottom vertices
+ const dir=Math.sign(dx);
+ const x=decision?a.x+dir*a.w/2:a.x;
+ const y=decision?a.y:a.y+(dy>0?a.h/2:-a.h/2);
+ const X=merge?b.x-dir*b.w/2:b.x;
+ const Y=merge?b.y:b.y+(dy>0?-b.h/2:b.h/2);
+ let d, lx, ly, anchor;
+ if(decision&&merge){const mid=(x+X)/2;d=`M${x},${y} H${mid} V${Y} H${X}`;lx=(x+mid)/2;ly=y-9;anchor='middle';}
+ else if(decision){d=`M${x},${y} H${X} V${Y}`;lx=(x+X)/2;ly=y-9;anchor='middle';}
+ else {d=`M${x},${y} V${Y} H${X}`;lx=(x+X)/2;ly=Y-9;anchor='middle';}
+ return {d,lx,ly,anchor};
+}
+let renderSerial=0;
+function render(g){const markerId='arrow-'+(++renderSerial);const el=(tag,attrs={},parent)=>{let e=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.append(e);return e};const svg=el('svg',{xmlns:NS,width:g.width,height:g.height,viewBox:`0 0 ${g.width} ${g.height}`,role:'img','aria-label':'UML activity diagram','font-family':'Arial, sans-serif','font-size':13,stroke:'#000','stroke-width':1.5,fill:'white'});let defs=el('defs',{},svg);let marker=el('marker',{id:markerId,markerWidth:14,markerHeight:10,refX:13,refY:5,orient:'auto',markerUnits:'userSpaceOnUse'},defs);el('path',{d:'M1 1 L13 5 L1 9',fill:'none',stroke:'black'},marker);el('rect',{width:g.width,height:g.height,stroke:'none'},svg);let text=(x,y,str,extra={})=>{let e=el('text',{x,y,'text-anchor':'middle',fill:'black',stroke:'none',...extra},svg);e.textContent=str;return e};let rect=(x,y,w,h,extra={})=>el('rect',{x,y,width:w,height:h,...extra},svg);let line=(x1,y1,x2,y2,extra={})=>el('line',{x1,y1,x2,y2,...extra},svg);if(g.lanes.length){rect(1,1,g.lanes.length*g.laneW-2,g.height-2,{fill:'none'});line(1,35,g.lanes.length*g.laneW-1,35);g.lanes.forEach((l,i)=>{if(i)line(i*g.laneW,1,i*g.laneW,g.height-1);text((i+.5)*g.laneW,23,l,{'font-weight':'bold'})})}let map=new Map(g.nodes.map(n=>[n.id,n]));for(let r of g.regions){let ns=r.nodes.map(id=>map.get(id));if(!ns.length)continue;let x=Math.min(...ns.map(n=>n.x-n.w/2))-14,y=Math.min(...ns.map(n=>n.y-n.h/2))-20,w=Math.max(...ns.map(n=>n.x+n.w/2))-x+14,h=Math.max(...ns.map(n=>n.y+n.h/2))-y+15;if(r.bounds)({x,y,w,h}=r.bounds);rect(x,y,w,h,{rx:12,'stroke-dasharray':'6 4',fill:'none','data-region':'interrupt'});if(r.label)text(x+7,y+13,r.label,{'text-anchor':'start','font-size':11})}
+ for(let [i,e] of g.edges.entries()){let a=map.get(e.from),b=map.get(e.to);let x=a.x,y=a.y+a.h/2+(e.fromPin?12:0),X=b.x,Y=b.y-b.h/2-(e.toPin?12:0),d;if(a.type==='fork'){const peers=g.edges.filter(f=>f.from===a.id).sort((u,v)=>map.get(u.to).x-map.get(v.to).x);x=Math.max(a.x-a.w/2+5,Math.min(a.x+a.w/2-5,b.x));if(peers.filter(f=>map.get(f.to).x===b.x).length>1)x=a.x+(peers.indexOf(e)/(peers.length-1)-.5)*(a.w-12)}if(b.type==='join'){const peers=g.edges.filter(f=>f.to===b.id).sort((u,v)=>map.get(u.from).x-map.get(v.from).x);X=Math.max(b.x-b.w/2+5,Math.min(b.x+b.w/2-5,a.x));if(peers.filter(f=>map.get(f.from).x===a.x).length>1)X=b.x+(peers.indexOf(e)/(peers.length-1)-.5)*(b.w-12)}if(e.fromPin){const pins=a.outputs||[],j=pins.findIndex(p=>(typeof p==='string'?p:p.label)===e.fromPin);if(j<0)throw Error('Unknown output pin: '+e.fromPin);x=a.x+(j-(pins.length-1)/2)*28}if(e.toPin){const pins=b.inputs||[],j=pins.findIndex(p=>(typeof p==='string'?p:p.label)===e.toPin);if(j<0)throw Error('Unknown input pin: '+e.toPin);X=b.x+(j-(pins.length-1)/2)*28}let lx,ly,anchor='start';if(b.y<=a.y){let side=Math.min(g.width-12,Math.max(a.x+a.w/2,b.x+b.w/2)+27+(i%3)*8);x=a.x+a.w/2;y=a.y;X=b.x+b.w/2;Y=b.y;d=`M${x},${y} H${side} V${Y} H${X}`;lx=side-4;ly=(y+Y)/2}else{let mid=(y+Y)/2;d=`M${x},${y} V${mid} H${X} V${Y}`;lx=(x+X)/2+9;ly=mid-6}const diamond=e.type==='control'?diamondRoute(a,b):null;if(diamond){({d,lx,ly,anchor}=diamond)}else if(['decision','mergeDecision'].includes(a.type)&&e.label&&a.x===b.x){lx=a.x+10;ly=(y+Y)/2;anchor='start'}if(b.type==='activityFinal'&&g.edges.filter(f=>f.to===b.id).length>1&&a.x!==b.x){let end=b.x+(a.x<b.x?-12:12);d=`M${x},${y} V${b.y} H${end}`}if(e.type==='control'&&g.edges.some(f=>f.type==='object'&&f.from===e.from)&&g.edges.some(f=>f.type==='object'&&f.to===e.to)){let side=Math.max(a.x+a.w/2,b.x+b.w/2)+45;d=`M${a.x+a.w/2},${a.y} H${side} V${b.y} H${b.x+b.w/2}`}if(e.type==='interrupt'||e.type==='exception'){let mid=(y+Y)/2;let region=g.regions.find(r=>r.nodes.includes(a.id));if(region)mid=Math.max(...region.nodes.map(id=>{let n=map.get(id);return n.y+n.h/2}))+15;d=`M${x},${y} V${mid-15} l9,18 l-18,-6 l9,18 V${Y-12} H${X} V${Y}`}// Loop entry must use the top vertex even when rank layout has no explicit route.
+if(b.type==='mergeDecision'&&!e.backLoop&&!e.exitLoop&&!e.points){const top=b.y-b.h/2;const mid=(y+top)/2;d=`M${x},${y} V${mid} H${b.x} V${top}`;}
+if(e.points?.length>=2){d=e.points.map((p,i)=>(i?'L':'M')+p.join(',')).join(' ');if(e.labelPosition){[lx,ly]=e.labelPosition;anchor=e.labelAnchor||'middle'}}el('path',{d,fill:'none','marker-end':'url(#'+markerId+')','data-from':e.from,'data-to':e.to,'data-role':e.backLoop?'loop-return':e.exitLoop?'loop-exit':e.loopEnter?'loop-body':b.type==='mergeDecision'?'loop-entry':'flow'},svg);if(e.label){let lines=e.label.length>30&&e.label.includes(' and ')?e.label.replace(' and ',' and\n').split('\n'):[e.label];if(e.loopEnter)lines=lines.flatMap(l=>l.match(/.{1,35}(?:\s|$)|.{1,35}/g)||[l]);lines.forEach((l,j)=>text(lx,ly-(lines.length-1-j)*15,l.trim(),{'text-anchor':anchor,'font-size':12}))}}
+ for(let n of g.nodes){let {x,y,w,h,type,label}=n,L=x-w/2,T=y-h/2,R=x+w/2,B=y+h/2;let circle=(r,extra={})=>el('circle',{cx:x,cy:y,r,...extra},svg);if(type==='exceptionGroup'){
+  const {pw,hw,gap,stack}=n.exceptionLayout,px=x-pw/2,py=T;
+  // Same nesting level: protected node and handler bodies are sibling structured nodes.
+  const body=(view,bx,by,bw,bh,label)=>{rect(bx,by,bw,bh,{rx:12,'stroke-dasharray':'6 4','data-structured':label});text(bx+bw/2,by+17,'«structured»',{'font-size':11});text(bx+bw/2,by+32,label,{'font-size':12});const sub=render(view);sub.setAttribute('x',bx+(bw-view.displayW)/2);sub.setAttribute('y',by+40+(bh-48-view.displayH)/2);sub.setAttribute('width',view.displayW);sub.setAttribute('height',view.displayH);sub.setAttribute('viewBox',view.crop.join(' '));svg.append(sub);};
+  body(n.protectedView,px,py,pw,h,'Protected node');
+  let hy=T+(h-stack)/2;
+  for(const [j,handler] of n.handlerViews.entries()){
+   const hh=handler.view.displayH+48,hx=x+pw/2+gap,cy=hy+hh/2;
+   body(handler.view,hx,hy,hw,hh,'Handler body');
+   const start=x+pw/2,end=hx-12,mid=(start+end)/2;
+   el('path',{d:`M${start},${cy} H${mid+8} l-15,12 l23,-12 H${end}`,fill:'none','marker-end':'url(#'+markerId+')','data-role':'exception-handler','data-exception':handler.exception},svg);
+   text((start+end)/2,cy-12,handler.exception,{'font-size':12});const pin=rect(hx-12,cy-6,12,12,{'data-role':'exception-input','data-exception-type':handler.exception});el('title',{},pin).textContent='exception : '+handler.exception;
+   hy+=hh+30;
+  }
+ }else if(type==='initial')circle(12,{fill:'black'});else if(type==='activityFinal'){circle(12);circle(8,{fill:'black'})}else if(type==='flowFinal'){circle(12);line(x-8.4,y-8.4,x+8.4,y+8.4);line(x-8.4,y+8.4,x+8.4,y-8.4)}else if(['decision','merge','mergeDecision'].includes(type)){el('polygon',{points:`${x},${T} ${R},${y} ${x},${B} ${L},${y}`},svg);if(label)text(R+8,y,label,{'text-anchor':'start'})}else if(['fork','join'].includes(type)){rect(L,T,w,h,{fill:'black'});if(label)text(R+8,y-9,label,{'text-anchor':'end','font-size':11,'paint-order':'stroke',stroke:'white','stroke-width':3})}else{if(type==='accept')el('polygon',{points:`${L},${T} ${R},${T} ${R},${B} ${L},${B} ${L+20},${y}`},svg);else if(type==='send')el('polygon',{points:`${L},${T} ${R-20},${T} ${R},${y} ${R-20},${B} ${L},${B}`},svg);else rect(L,T,w,h,{rx:['object','buffer','datastore'].includes(type)?0:Math.min(20,h/2)});let limit=Math.max(7,Math.floor((w-20)/7));let words=label.match(new RegExp('.{1,'+limit+'}(?:\\s|$)|.{1,'+limit+'}','g'))||[''];let prefix=type==='buffer'?'«centralBuffer»':type==='datastore'?'«datastore»':'';if(prefix)words.unshift(prefix);if(type==='raise')words=('Raise '+n.exceptionName).match(new RegExp('.{1,'+limit+'}(?:\\s|$)|.{1,'+limit+'}','g'))||['Raise'];words.forEach((s,i)=>text(x+(type==='accept'?10:type==='send'?-10:0),y+(i-(words.length-1)/2)*16+4,s.trim()));if(type==='raise'){const value=n.exceptionValue;const pinX=L+12;rect(pinX,B,12,12,{'data-role':'raise-exception-input','data-pin-kind':'value','data-exception-type':n.exceptionName});const chunks=value.match(/.{1,55}/g)||[''];chunks.forEach((chunk,j)=>text(pinX+17,B+11+j*13,chunk,{'text-anchor':'start','font-size':11,'data-role':'exception-value'}));}if(type==='call'){line(R-20,B-19,R-20,B-8);line(R-27,B-8,R-13,B-8);line(R-27,B-8,R-27,B-3);line(R-20,B-8,R-20,B-3);line(R-13,B-8,R-13,B-3)}for(let [side,pins] of [['in',n.inputs||[]],['out',n.outputs||[]]])pins.forEach((p,i)=>{let px=x+(i-(pins.length-1)/2)*28-6,py=side==='in'?T-12:B;rect(px,py,12,12);text(px+16,py+10,typeof p==='string'?p:p.label,{'text-anchor':'start','font-size':11})})}}
+ // Trim the unused symmetric reservation around exception bundles at the root.
+ if(g.nodes.some(n=>n.type==='exceptionGroup')&&!g.lanes.length){
+  const pts=g.edges.flatMap(e=>e.points||[]);
+  const l=Math.max(0,Math.min(...g.nodes.map(n=>n.x-(n.type==='exceptionGroup'?n.exceptionLayout.pw:n.w)/2),...pts.map(p=>p[0]),...g.regions.filter(r=>r.bounds).map(r=>r.bounds.x))-45);
+  const r=Math.min(g.width,Math.max(...g.nodes.map(n=>n.type==='exceptionGroup'?n.x+n.exceptionLayout.pw/2+n.exceptionLayout.gap+n.exceptionLayout.hw:n.x+n.w/2),...pts.map(p=>p[0]),...g.regions.filter(r=>r.bounds).map(r=>r.bounds.x+r.bounds.w))+45);
+  svg.setAttribute('viewBox',`${l} 0 ${r-l} ${g.height}`);svg.setAttribute('width',r-l);
+ }
+ return svg}
+
+const examples=[
+{name:'01 · Sequential workflow',source:'i1 . i2 . i3 . C',metadata:{interactions:{i1:'Receive order',i2:'Validate payment',i3:'Ship product'}}},
+{name:'02 · Guarded alternatives',source:'i1 . ((i2 . C) alt [approved, rejected] (i3 . C)) >> i4 . C',metadata:{interactions:{i1:'Review application',i2:'Approve request',i3:'Reject request',i4:'Notify applicant'}}},
+{name:'03 · Fork and join',source:'i1 . C >> fork(i2 . C, i3 . C) >> join >> i4 . C',metadata:{interactions:{i1:'Receive order',i2:'Prepare invoice',i3:'Pack items',i4:'Dispatch order'}}},
+{name:'04 · Swimlanes',source:'([swimlanes["Customer", "Warehouse"]]: (([inlane["Customer"]]: i1 . C) >> ([inlane["Warehouse"]]: i2 . C) >> ([inlane["Customer"]]: i3 . C)))',metadata:{interactions:{i1:'Submit order',i2:'Fulfill order',i3:'Receive package'}}},
+{name:'05 · Loop',source:'i1 . C >> (loop(1,3)[retry]: i2 . C) >> i3 . C',metadata:{interactions:{i1:'Start request',i2:'Retry connection',i3:'Close request'}}},
+{name:'06 · Signals and calls',source:'i1 . C >> ref VerifyOrder >> i3 . i2 . C',metadata:{interactions:{i1:{label:'Receive order',type:'accept'},i2:'Archive order',i3:{label:'Order ready',type:'send'}}}},
+{name:'07 · Data and pins',source:'i1 . i2 . C',metadata:{interactions:{i1:{label:'Produce report',outputs:['report']},i2:{label:'Review report',inputs:['report']}},objects:[{id:'report',label:'Report : Document',type:'object'}],removeControlFlows:[['Produce report','Review report']],objectFlows:[{from:'Produce report',fromPin:'report',to:'report'},{from:'report',to:'Review report',toPin:'report'}],positions:{n1:{x:220,y:55},n2:{x:220,y:150},n5:{x:220,y:275},n3:{x:220,y:400},n4:{x:220,y:505}}}},
+{name:'08 · Interruptible region',source:'([interrupt[i3: i4 . C]]: i1 . i2 . C)',metadata:{interactions:{i1:'Process order',i2:'Complete order',i3:'Cancel request',i4:'Rollback changes'}}},
+{name:'09 · Flow and activity finals',source:'fork(i1 . 0, ([activityFinal]: i2 . ◉))',metadata:{interactions:{i1:'Finish local flow',i2:'Stop entire activity'}}}
+];
+
+// Validation for the supported AD subset; never evaluate guard expressions.
+const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const fail=m=>{throw new Error(m)};
+function validate(tree,meta){
+ if(!object(meta))fail('JSON 必須是物件，例如 {"interactions": {}}');
+ const defs=meta.interactions??{};if(!object(defs))fail('interactions 必須是 JSON 物件');
+ const used=new Set(),warnings=[];
+ if(meta.exceptionValues!==undefined){if(!object(meta.exceptionValues))fail('exceptionValues 必須是 JSON 物件');for(const [name,value] of Object.entries(meta.exceptionValues)){if(!name.trim()||typeof value!=='string'||!value.trim()||value.length>55)fail('exceptionValues 必須是 1–55 字元的非空值表達式');}}
+
+ for(const [id,d] of Object.entries(defs)){
+  if(typeof d==='string'){if(!d.trim())fail(id+' 的名稱不可空白');continue;}
+  if(!object(d))fail(id+' 的定義必須是文字或物件');
+  if(d.label!==undefined&&(typeof d.label!=='string'||!d.label.trim()))fail(id+' 的 label 必須是非空文字');
+  if(d.type!==undefined&&!['action','accept','send','call','object','buffer','datastore'].includes(d.type))fail(id+' 的 type 不支援：'+d.type+'（傳送訊號請使用 send）');
+  if(d.lane!==undefined&&typeof d.lane!=='string')fail(id+' 的 lane 必須是文字');
+  for(const k of ['inputs','outputs'])if(d[k]!==undefined){if(!Array.isArray(d[k]))fail(id+' 的 '+k+' 必須是陣列');const names=d[k].map(p=>typeof p==='string'?p:p?.label);if(names.some(p=>typeof p!=='string'||!p.trim())||new Set(names).size!==names.length)fail(id+' 的 '+k+' 含空白或重複 Pin 名稱');}
+ }
+ for(const k of ['objects','objectFlows','removeControlFlows','routes','regionMembers','lanes'])if(meta[k]!==undefined&&!Array.isArray(meta[k]))fail(k+' 必須是陣列');
+ if(meta.positions!==undefined){if(!object(meta.positions))fail('positions 必須是物件');for(const [id,p] of Object.entries(meta.positions)){if(!object(p)||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0)fail(id+' 座標必須是非負有限數字');for(const k of ['w','h'])if(p[k]!==undefined&&(!Number.isFinite(p[k])||p[k]<=0))fail(id+' 尺寸必須大於 0');}}
+ for(const r of meta.routes||[])if(!object(r)||!Array.isArray(r.points)||r.points.length<2||r.points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))fail('routes 必須包含至少兩個有效座標');
+ let count=0;function visit(t,depth=0){if(++count>1500||depth>120)fail('語法過於複雜，請拆成較小活動');if(t.kind==='action')used.add(t.value);if(t.kind==='raise'&&!Object.hasOwn(meta.exceptionValues||{},t.value))warnings.push('例外 '+t.value+' 使用符號化 ValuePin；可用 exceptionValues 指定實際例外物件表達式');if(t.kind==='alt'&&t.guards.length&& (t.guards.length!==2||t.guards.some(g=>!g.trim())))fail('alt 的條件必須為兩個非空條件，例如 [approved,rejected]');if(t.kind==='loop'&&t.bounds&&!/^(?:\d+,)?(?:\d+|\*)$/.test(t.bounds))fail('loop 次數格式錯誤，例如 loop(1,3)');if(t.kind==='group')for(const a of t.attributes)for(const h of a.handlers||[]){if(a.kind!=='catch')used.add(h.event);visit(h.body,depth+1)}if(t.next)visit(t.next,depth+1);if(t.body)visit(t.body,depth+1);for(const c of t.items||[])visit(c,depth+1);}
+ visit(tree);const missing=[...used].filter(id=>!Object.hasOwn(defs,id)&&!Object.hasOwn(meta,id));const unused=Object.keys(defs).filter(id=>!used.has(id));if(missing.length)warnings.push('未定義的動作將顯示 ID：'+missing.join(', '));if(unused.length)warnings.push('未使用的 Interaction Definitions：'+unused.join(', '));return warnings;
+}
+function checkGraph(g){const ids=new Set(g.nodes.map(n=>n.id));for(const e of g.edges)if(!ids.has(e.from)||!ids.has(e.to))fail('連線指向不存在的節點');for(const n of g.nodes){if(n.type==='exceptionGroup'){checkGraph(n.protectedPart.graph);for(const h of n.handlers)checkGraph(h.graph);}const i=g.edges.filter(e=>e.to===n.id).length,o=g.edges.filter(e=>e.from===n.id).length;const ok=({initial:i===0,activityFinal:o===0,flowFinal:o===0,raise:o===0,decision:i===1&&o>=2,merge:i>=2&&o===1,fork:i===1&&o>=2,join:i>=1&&o===1})[n.type];if(ok===false)fail('UML 節點連線數量不正確：'+n.type+' ('+i+' 入 / '+o+' 出)');}return g;}
+function prepareMetadata(meta,example,source){const warnings=[];if(example&&object(meta)&&source.trim()!==example.source.trim()){for(const k of ['positions','routes','regionMembers','objects','objectFlows','removeControlFlows'])if(meta[k]!==undefined&&JSON.stringify(meta[k])===JSON.stringify(example.metadata[k])){delete meta[k];warnings.push('已忽略舊範例專用設定：'+k);}}return warnings;}
+
+// Reject overlapping nodes and invalid containment before displaying SVG.
+function checkGeometry(g){
+ const overlap=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2-0.1&&Math.abs(a.y-b.y)<(a.h+b.h)/2-0.1;
+ for(const [i,a] of g.nodes.entries()){
+  if(a.type==='exceptionGroup'){checkGeometry(a.protectedView);for(const h of a.handlerViews)checkGeometry(h.view);}
+  if(![a.x,a.y,a.w,a.h].every(Number.isFinite)||a.x-a.w/2<0||a.y-a.h/2<0||a.x+a.w/2>g.width||a.y+a.h/2>g.height)fail('繪圖驗證：節點超出畫布 '+(a.label||a.id));
+  for(const b of g.nodes.slice(i+1))if(overlap(a,b))fail('繪圖驗證：節點重疊 '+(a.label||a.id)+' / '+(b.label||b.id));
+ }
+ for(const e of g.edges)for(const [x,y] of e.points||[])if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x>g.width||y>g.height)fail('繪圖驗證：連線超出畫布 '+e.from+' → '+e.to);
+ for(const r of g.regions){if(!r.bounds)continue;const {x,y,w,h}=r.bounds;const inside=n=>n.x-n.w/2>=x&&n.x+n.w/2<=x+w&&n.y-n.h/2>=y&&n.y+n.h/2<=y+h;
+  for(const n of g.nodes.filter(n=>r.nodes.includes(n.id)))if(!inside(n))fail('繪圖驗證：區域成員超出邊界');
+  for(const e of g.edges.filter(e=>e.type==='interrupt'&&r.nodes.includes(e.from)))if(inside(g.nodes.find(n=>n.id===e.to)))fail('繪圖驗證：中斷處理必須位於區域外');
+ }
+ return g;
+}
+
+
+const $=id=>document.getElementById(id);let current=null,lastInput=null;const snapshot=()=>JSON.stringify([$('source').value,$('metadata').value]);
+examples.forEach((e,i)=>{let o=document.createElement('option');o.value=i;o.textContent=e.name;$('example').append(o)});
+function status(message,state){$('status').textContent=message;$('status').dataset.state=state;}
+function clear(){current=null;lastInput=null;$('canvas').replaceChildren();$('download').disabled=true;}
+function resetDiagnostic(){for(const id of ['source','metadata'])$(id).removeAttribute('aria-invalid');$('diagnostic').replaceChildren();$('diagnostic').hidden=true;}
+function dirty(){clear();resetDiagnostic();status('等待重新繪圖｜輸入已變更，請按 Render diagram。','pending');}
+function showError(error,field,stage){clear();resetDiagnostic();$(field).setAttribute('aria-invalid','true');const message=error.message||String(error);status('✕ 繪圖失敗｜'+stage+'\n'+message+'\n請修正紅框欄位，再重新繪圖。','error');const panel=$('diagnostic');panel.hidden=false;const add=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;panel.append(n);return n};add('h2','✕ 無法產生活動圖');add('p','錯誤階段：'+stage+'\n檢查欄位：'+(field==='source'?'Process Algebra':'Interaction Definitions (JSON)'));add('p',message);if(/alt|Guard/i.test(message))add('code','正確範例：(i1 . C) alt [approved,rejected] (i2 . C)');else if(/loop/i.test(message))add('code','正確範例：(loop(1,3)[retry]: i1 . C) >> i2 . C');else if(/fork/i.test(message))add('code','正確範例：fork(i1 . C, i2 . C) >> join');else if(/catch|raise|例外/i.test(message))add('code','正確範例：([catch["DataError": i2 . C]]: i1 . raise["DataError"]) >> i3 . C');else if(field==='metadata')add('code','JSON 範例：{"interactions":{"i1":"Action 1"}}');else add('p','請檢查括號、運算子及 continuation 是否完整。');add('p','舊圖已清除，SVG 匯出已停用。');const button=add('button','前往修正欄位');button.type='button';button.onclick=()=>{$(field).focus();$(field).scrollIntoView({block:'center'});};}
+function draw(){clear();resetDiagnostic();let field='source',stage='語法解析';try{const source=$('source').value;if(!source.trim())throw Error('請輸入 Process Algebra');if(source.length>20000)throw Error('Process Algebra 過長');const tree=parse(source);field='metadata';stage='JSON 與資料驗證';if($('metadata').value.length>100000)throw Error('JSON 過長');let meta;try{meta=JSON.parse($('metadata').value.trim()||'{}')}catch(e){throw Error('JSON 格式錯誤：'+e.message)}const warnings=prepareMetadata(meta,examples[Number($('example').value)],source);warnings.push(...validate(tree,meta));field='source';stage='UML 結構與排版';const semantic=checkGraph(build(tree,meta));if(semantic.raised.length)warnings.push('可能向外傳遞的具名例外：'+semantic.raised.join(', '));const graph=checkGeometry(layout(semantic,meta.positions));stage='SVG 繪圖';const next=render(graph);$('canvas').replaceChildren(next);current=next;lastInput=snapshot();$('download').disabled=false;status(`✓ 繪圖成功：${graph.nodes.length} 個節點、${graph.edges.length} 條連線。`+(warnings.length?'\n提醒（不影響繪圖）：'+warnings.join('\n'):''),warnings.length?'warning':'success');}catch(e){showError(e,field,stage);}}
+function load(){const e=examples[Number($('example').value)];$('source').value=e.source;$('metadata').value=JSON.stringify(e.metadata,null,2);draw()}
+$('example').addEventListener('change',load);$('reset').addEventListener('click',load);$('render').addEventListener('click',draw);for(const id of ['source','metadata']){$(id).addEventListener('input',dirty);$(id).addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();draw()}})}
+$('download').addEventListener('click',()=>{if(!current||lastInput!==snapshot()){dirty();return;}let u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(current)],{type:'image/svg+xml'}));let a=document.createElement('a');a.href=u;a.download='activity-diagram.svg';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});load();
+</script></html>
