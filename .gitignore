@@ -1,0 +1,11 @@
+# groupctl local-only state
+.group/local/*
+!.group/local/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+.env
+.env.*
+!.env.example
