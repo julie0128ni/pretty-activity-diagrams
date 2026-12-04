@@ -42,7 +42,7 @@
 
 - **獨立的 Diagram Model。** builder 只負責語意，layout 只負責座標，renderer 只負責畫圖。別組可以直接給 model 和座標，也可以附上繞線點。
 - Note／註解、多 pin 物件流（`objectFlows`）、巢狀泳道與具名群組、`swimlanes[object]`。
-- 完整符號圖鑑、32 個範例（含老師的 T1–T15）、100 項 Node 自動測試（含「箭頭端點落在目標外框上」等幾何檢查），以及瀏覽器截圖測試。
+- 完整符號圖鑑、32 個範例（含老師的 T1–T15）、104 項 Node 自動測試（含「箭頭端點落在目標外框上」等幾何檢查），以及瀏覽器截圖測試。
 
 程式以可讀格式重寫，沒有直接複製壓縮成一行的原始碼；各模組的來源在 [`final-app/README.md`](../final-app/README.md) 的 Architecture 一節。
 

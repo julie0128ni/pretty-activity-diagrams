@@ -166,7 +166,7 @@ fork(i1 . C, i2 . C) >> join[ready] >> (i3 . ◉)
 ## Testing
 
 ```
-node final-app/tests/run-tests.js                 # 100 checks, no dependencies
+node final-app/tests/run-tests.js                 # 104 checks, no dependencies
 python final-app/tests/screenshot_examples.py      # real Chrome: every example + gallery, PNGs in tests/screenshots/
 ```
 
