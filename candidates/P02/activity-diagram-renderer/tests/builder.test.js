@@ -24,4 +24,8 @@ check('Builder','notinlane 分區',()=>{const f=buildCase(regressionCases[3]);co
 check('Builder','Loop 保留兩菱形',()=>{const f=buildCase(examples[5]);assert(f.nodes.filter(n=>['merge','decision'].includes(n.type)).length===2,'Loop 控制節點數量不正確')});
 check('Builder','錯誤 pins 格式',()=>rejects(()=>buildCase({pa:'i1 . ◉',defs:{i1:{inputs:'Order'}}})));
 check('Builder','不匹配 pins',()=>rejects(()=>buildCase({pa:'i1 . i2 . ◉',defs:{i1:{outputs:['Invoice']},i2:{kind:'object',label:'Order'}}})));
-check('Builder','© 未定義語意',()=>rejects(()=>buildCase({pa:'i1 . ©',defs:{}})));
+// Q-1 answered from the instructor's table: © is a continuation (like C) and ◉ ends only the current flow.
+// The former check "© is rejected" encoded the provisional assumption that this answer superseded.
+check('Builder','© 為延續（Q-1）',()=>{const a=buildCase({pa:'(i1 . ©) alt (i2 . C)',defs:{}}),b=buildCase({pa:'(i1 . C) alt (i2 . C)',defs:{}});assert(JSON.stringify(a.nodes.map(n=>n.type))===JSON.stringify(b.nodes.map(n=>n.type)),'© 應與 C 相同')});
+check('Builder','◉ 為 Flow Final（Q-1）',()=>{const f=buildCase({pa:'i1 . ◉',defs:{}});assert(f.nodes.some(n=>n.type==='flowFinal')&&!f.nodes.some(n=>n.type==='activityFinal'),'◉ 應為 Flow Final')});
+check('Builder','activityFinal 屬性（Q-1）',()=>{const f=buildCase({pa:'([activityFinal]: i1 . ◉)',defs:{}});assert(f.nodes.some(n=>n.type==='activityFinal')&&!f.nodes.some(n=>n.type==='flowFinal'),'activityFinal 範圍內應為 Activity Final')});

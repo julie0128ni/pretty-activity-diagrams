@@ -1,0 +1,197 @@
+{
+  "p01": [
+    {
+      "id": "T1-basic",
+      "category": "1 Basic actions",
+      "rendered": true,
+      "status": "✓ 繪圖成功：5 個節點、4 條連線。",
+      "screenshot": "screenshots/p01/T1-basic.png"
+    },
+    {
+      "id": "T2-decision-loop",
+      "category": "2 Decisions and loops",
+      "rendered": true,
+      "status": "✓ 繪圖成功：12 個節點、13 條連線。",
+      "screenshot": "screenshots/p01/T2-decision-loop.png"
+    },
+    {
+      "id": "T3-concurrency",
+      "category": "3 Concurrency",
+      "rendered": true,
+      "status": "✓ 繪圖成功：9 個節點、10 條連線。",
+      "screenshot": "screenshots/p01/T3-concurrency.png"
+    },
+    {
+      "id": "T4-swimlanes",
+      "category": "4 Swimlanes",
+      "rendered": true,
+      "status": "✓ 繪圖成功：6 個節點、5 條連線。",
+      "screenshot": "screenshots/p01/T4-swimlanes.png"
+    },
+    {
+      "id": "T5-object-flow",
+      "category": "5 Object flows",
+      "rendered": true,
+      "status": "✓ 繪圖成功：5 個節點、4 條連線。",
+      "screenshot": "screenshots/p01/T5-object-flow.png"
+    },
+    {
+      "id": "T6-special-actions",
+      "category": "6 Special actions",
+      "rendered": true,
+      "status": "✓ 繪圖成功：6 個節點、5 條連線。",
+      "screenshot": "screenshots/p01/T6-special-actions.png"
+    },
+    {
+      "id": "T7a-interrupt",
+      "category": "7 Advanced regions",
+      "rendered": true,
+      "status": "✓ 繪圖成功：7 個節點、6 條連線。",
+      "screenshot": "screenshots/p01/T7a-interrupt.png"
+    },
+    {
+      "id": "T7b-exception",
+      "category": "7 Advanced regions",
+      "rendered": true,
+      "status": "✓ 繪圖成功：4 個節點、3 條連線。",
+      "screenshot": "screenshots/p01/T7b-exception.png"
+    },
+    {
+      "id": "T8-terminals",
+      "category": "Q-1 terminal mapping",
+      "rendered": true,
+      "status": "✓ 繪圖成功：8 個節點、7 條連線。",
+      "screenshot": "screenshots/p01/T8-terminals.png"
+    }
+  ],
+  "p02": [
+    {
+      "id": "T1-basic",
+      "category": "1 Basic actions",
+      "rendered": true,
+      "status": "已生成靜態活動圖。",
+      "screenshot": "screenshots/p02/T1-basic.png"
+    },
+    {
+      "id": "T2-decision-loop",
+      "category": "2 Decisions and loops",
+      "rendered": true,
+      "status": "已生成。注意：\nloop 次數上下限以標籤呈現，未展開計數器或驗證完整執行語意。\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T2-decision-loop.png"
+    },
+    {
+      "id": "T3-concurrency",
+      "category": "3 Concurrency",
+      "rendered": true,
+      "status": "已生成。注意：\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T3-concurrency.png"
+    },
+    {
+      "id": "T4-swimlanes",
+      "category": "4 Swimlanes",
+      "rendered": true,
+      "status": "已生成。注意：\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T4-swimlanes.png"
+    },
+    {
+      "id": "T5-object-flow",
+      "category": "5 Object flows",
+      "rendered": true,
+      "status": "已生成。注意：\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T5-object-flow.png"
+    },
+    {
+      "id": "T6-special-actions",
+      "category": "6 Special actions",
+      "rendered": true,
+      "status": "已生成。注意：\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T6-special-actions.png"
+    },
+    {
+      "id": "T7a-interrupt",
+      "category": "7 Advanced regions",
+      "rendered": true,
+      "status": "已生成。注意：\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T7a-interrupt.png"
+    },
+    {
+      "id": "T7b-exception",
+      "category": "7 Advanced regions",
+      "rendered": true,
+      "status": "已生成。注意：\ncatch 採專案暫定 continuation／終止映射；結構化區域表示範圍，內部控制流仍採展開式示意，非完整 UML 執行語意驗證。\n頂層有正常延續出口 C；未自動新增終止節點。",
+      "screenshot": "screenshots/p02/T7b-exception.png"
+    },
+    {
+      "id": "T8-terminals",
+      "category": "Q-1 terminal mapping",
+      "rendered": true,
+      "status": "已生成靜態活動圖。",
+      "screenshot": "screenshots/p02/T8-terminals.png"
+    }
+  ],
+  "final": [
+    {
+      "id": "T1-basic",
+      "category": "1 Basic actions",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T1-basic.png"
+    },
+    {
+      "id": "T2-decision-loop",
+      "category": "2 Decisions and loops",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T2-decision-loop.png"
+    },
+    {
+      "id": "T3-concurrency",
+      "category": "3 Concurrency",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T3-concurrency.png"
+    },
+    {
+      "id": "T4-swimlanes",
+      "category": "4 Swimlanes",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T4-swimlanes.png"
+    },
+    {
+      "id": "T5-object-flow",
+      "category": "5 Object flows",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T5-object-flow.png"
+    },
+    {
+      "id": "T6-special-actions",
+      "category": "6 Special actions",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T6-special-actions.png"
+    },
+    {
+      "id": "T7a-interrupt",
+      "category": "7 Advanced regions",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T7a-interrupt.png"
+    },
+    {
+      "id": "T7b-exception",
+      "category": "7 Advanced regions",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T7b-exception.png"
+    },
+    {
+      "id": "T8-terminals",
+      "category": "Q-1 terminal mapping",
+      "rendered": true,
+      "status": "✓ Drawn.",
+      "screenshot": "screenshots/final/T8-terminals.png"
+    }
+  ]
+}

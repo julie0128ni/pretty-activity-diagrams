@@ -20,7 +20,7 @@ function requireCondition(condition, description) {
 async function test() {
   const suite = await loadPage('index.html');
   const checks = suite.testResults;
-  requireCondition(checks?.length === 85, 'Expected 85 parser, builder and renderer checks');
+  requireCondition(checks?.length === 87, 'Expected 87 parser, builder and renderer checks');
   const failures = checks.filter(check => !check.ok);
   requireCondition(failures.length === 0, JSON.stringify(failures));
 
@@ -52,7 +52,7 @@ async function test() {
 
   document.documentElement.dataset.result = 'pass';
   document.getElementById('out').textContent =
-    '85/85 checks passed. All 12 examples, invalid input, sequential flow and symbol gallery passed.';
+    '87/87 checks passed. All 12 examples, invalid input, sequential flow and symbol gallery passed.';
 }
 
 test().catch(error => {
