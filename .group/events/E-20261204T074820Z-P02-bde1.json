@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T074820Z-P02-bde1",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P02",
+  "created_at": "2026-12-04T07:48:20Z",
+  "related_events": [
+    "E-20261204T074636Z-P03-4d7e"
+  ],
+  "change_id": "C-5",
+  "verdict": "accept_with_changes",
+  "summary": "The scoped suites passed where dependencies were available. Fix dimension scoping and name handling before integration.",
+  "issues": [
+    "builder.js declares dimensions before resolving same-group inlane attributes, capturing a null parent. With an outer swimlane named Outer containing A and B, a nested group that selects Outer:A and declares Role:R and Phase:P places Role:R at the diagram root instead of inside A.",
+    "builder.js uses plain objects keyed by arbitrary dimension names. Declaring one dimension named constructor and another named Phase, each with one lane, throws a TypeError from dimExcluded.includes. Use dictionaries without inherited keys or Maps."
+  ],
+  "tests_run": [
+    "Scoped groupctl C-5 run: no conflict markers; python tests/run_all.py passed final-app Node 123/123, P01 Node and P02 browser 87/87. Final-app browser examples skipped locally because Python Playwright is unavailable.",
+    "git diff --check from published base to C-5 passed. Node public render API probes confirmed the misplaced nested dimensions, constructor name TypeError and last-selection-wins behavior.",
+    "python tests/run_all.py [change:C-5 @ c3f940c: pass, 0 passed, 0 failed]"
+  ],
+  "reviewed_commit": "c3f940c447d16d01b269db6b97d60c1172c33fbe",
+  "risks": [
+    "Two inlane attributes in the same group selecting different lanes of the same dimension silently choose the last value. A manual Role:A then Role:B probe selected B; consider diagnosing the conflicting selection."
+  ]
+}
