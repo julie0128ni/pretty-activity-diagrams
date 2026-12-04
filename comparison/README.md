@@ -15,7 +15,7 @@
 | 案例 | 類別 | P01 | P02 | final-app |
 |---|---|---|---|---|
 | T1 `i1 . i2 . i3 . ◉` | 1 基本 | ✅ 正確（◉→Flow Final） | ⚠️ ◉ 畫成 Activity Final（與老師表格不符） | ✅ |
-| T2 alt + loop(1,3) | 2 分支/迴圈 | ✅，但 loop 自己發明 `count7 := 0` 等計數器 action，不在 algebra 中 | ✅ 繞線清楚；頂層 C 沒有終止節點，圖「懸空」 | ✅ merge→decision、回邊、[else] 出口、`{min,max}` 約束 |
+| T2 alt + loop(1,3) | 2 分支/迴圈 | ✅，但 loop 自己發明 `count7 := 0` 等計數器 action，不在 algebra 中 | ✅ 繞線清楚；頂層 C 的流程直接結束在最後一個節點，看不出是「延續」 | ✅ merge→decision、回邊、[else] 出口、`{min,max}` 約束；頂層 C 畫成標示 `C` 的 connector |
 | T3 fork×3 + join[cond] | 3 並行 | ✅ joinSpec 壓在 join 右端分支線上 | ✅ joinSpec 位置佳 | ✅ |
 | T4 3 條泳道 | 4 泳道 | ✅ | ✅ | ✅ |
 | T5 物件節點 + pins | 5 物件流 | ✅ pin 上下排列、直線，最乾淨 | ⚠️ pin 在左右兩側，物件流要繞一圈 | ✅（採 P01 的上下 pin 擺法） |
@@ -36,7 +36,7 @@
 
 ## 3. 決策
 
-**以 P02 的模組化架構為骨架**，移植 P01 的優點：Q-1 對應、catch 語意、interrupt 閃電位置、上下 pin 的物件流、錯誤面板與防呆、頂層 C 接 Activity Final。
+**以 P02 的模組化架構為骨架**，移植 P01 的優點：Q-1 對應、catch 語意、interrupt 閃電位置、上下 pin 的物件流、錯誤面板與防呆。頂層 C 原本也照 P01 畫成 Activity Final，但這違反作業說明「C 不應自動畫成 final node」，C-2 審查後改成 connector（見 §6）。
 
 在 final-app 裡新增：
 
@@ -61,4 +61,11 @@
 ## 5. 尚待人工確認
 
 1. 請在 `final-app/index.html` 逐一切換範例，依 `final-app/tests/index.html` 頁首列出的 6 項具體檢查確認畫面。
-2. 頂層 `C` 畫成 Activity Final、loop 採先判斷再執行的形式，這兩點都是本組的解讀，需要向老師確認（見 final-app README 的 Assumptions）。
+2. 頂層 `C` 用 connector 圓圈表示、loop 採先判斷再執行的形式，這兩點的畫法是本組的選擇，需要向老師確認（見 final-app README 的 Assumptions）。
+
+## 6. C-2 審查後的修正（C-2 的後續版本）
+
+- P01 審查：頂層 `C`／`©` 被畫成 Activity Final，違反作業說明第 118 行「It should not automatically be drawn as a final node」。已改為 UML activity-edge connector（標示 `C` 的小圓圈），不再產生 final node。
+- P02 審查：catch 的受保護區和所有 handler 都以 `0` 結束時，仍產生正常出口，後面的 action 會被錯誤地連到。已修正為沒有出口，後續 action 會被回報為無法到達。
+- 兩點都已補上回歸測試（`final-app/tests/run-tests.js`）。
+- `tests/run_all.py`：沒有安裝 Python Playwright 時，瀏覽器步驟改為明確標示 SKIPPED 並說明原因，不再讓整支測試失敗。

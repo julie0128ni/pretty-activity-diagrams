@@ -50,7 +50,7 @@ This is the activity-diagram subset of the instructor's grammar (`../assignment.
 | `ref A` | reference | CallBehaviorAction (rake symbol). Never expanded, so recursion is safe |
 | `raise["E"]` | raise exception | action "raise E" with an exception input pin, no normal successor |
 | `0`, `◉` | end this flow | Flow Final |
-| `C`, `©` | continue in the enclosing process | no node; top level: Activity Final (activity completes) |
+| `C`, `©` | continue in the enclosing process | no node; top level: a connector circle labelled `C` (never a final node) |
 | `([activityFinal]: …)` | | `0` / `◉` inside become Activity Final |
 | `([swimlanes["A","B"]]: …)`, `swimlanes["G": "A","B"]`, `swimlanes[object]` | partitions, named group, object partitions | Swimlanes with headers; nesting inside `inlane` gives nested partitions |
 | `inlane["A"]`, `inlane["G": "A"]`, `notinlane["A"]` | placement | node placed in that partition (constraints are not drawn as nodes) |
@@ -62,7 +62,7 @@ Different chain operators must be separated by parentheses: `(i1 . C) >> ((i2 . 
 
 ## Supported UML elements
 
-Action, CallBehaviorAction, AcceptEventAction, accept time event (hourglass), SendSignalAction, raise-exception action, Object node (`name : Type`, `[state]`), Central buffer «centralBuffer», Data store «datastore», input/output pins (named, typed, on any side), Initial, Activity Final, Flow Final, Decision, Merge, Fork and Join (horizontal or vertical, with join specification), control flow, object flow, interrupting edge, exception-handler edge, interruptible region, structured activity node «structured», partitions (swimlanes), named partition groups, nested partitions, notes with dashed anchors, guards, loop constraints.
+Action, CallBehaviorAction, AcceptEventAction, accept time event (hourglass), SendSignalAction, raise-exception action, Object node (`name : Type`, `[state]`), Central buffer «centralBuffer», Data store «datastore», input/output pins (named, typed, on any side), Initial, Activity Final, Flow Final, continuation connector, Decision, Merge, Fork and Join (horizontal or vertical, with join specification), control flow, object flow, interrupting edge, exception-handler edge, interruptible region, structured activity node «structured», partitions (swimlanes), named partition groups, nested partitions, notes with dashed anchors, guards, loop constraints.
 
 ## Interaction definitions (JSON)
 
@@ -182,10 +182,10 @@ The screenshot script needs Python Playwright and Chrome. It fails when an examp
 ## Assumptions (need instructor confirmation)
 
 1. `0` and `◉` → Flow Final; `C` and `©` → continuation; `activityFinal` turns `0`/`◉` in its scope into Activity Final. This follows the instructor's table, recorded as groupctl Q-1.
-2. A continuation at the **top level** (nothing encloses it) means the activity completes, so it is drawn as an Activity Final.
+2. A continuation at the **top level** continues into the enclosing process, which is outside the diagram. The assignment says `C` must not be drawn as a final node, so the open flow ends in a UML activity-edge connector (a small circle labelled `C`). The choice of the connector symbol is ours. (Earlier versions drew an Activity Final; changed after the C-2 reviews.)
 3. `par` adds a Join after its branches. If a `par` branch ends with `0`/`◉`, only the continuing branches meet at the join, and a warning is shown.
 4. A loop is drawn test-first: Merge → Decision `[cond]` → body → back to the Merge, with `[else]` leaving. Bounds appear as the constraint `{min, max}`, and no counter actions are invented. When no condition is given, the guard reads `[repeat]`.
-5. `catch`: the handler's completion replaces the protected node's completion (UML ExceptionHandler semantics), so no edge leaves the handler and the flow continues from the protected node. A multi-action protected body becomes a «structured» node.
+5. `catch`: the handler's completion replaces the protected node's completion (UML ExceptionHandler semantics), so no edge leaves the handler and the flow continues from the protected node. A multi-action protected body becomes a «structured» node. If the protected body and every handler end in `0`/`◉`, the catch has no normal exit, and anything sequenced after it is reported as unreachable.
 6. `raise["E"]` is an action labelled "raise E" with an exception input pin. UML defines no special shape for RaiseExceptionAction, so none is invented.
 7. `accept[i: e]` (without interrupt) is drawn as an AcceptEventAction with no incoming edge, followed by `e`, and merged with the main flow.
 8. `swimlanes[object]` takes its partitions from the `lane` values in the definitions.

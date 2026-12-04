@@ -26,7 +26,7 @@
  *   0, ◉          -> Flow Final (ends only that flow)
  *   C, ©          -> continuation into the enclosing process (no node)
  *   activityFinal -> 0 / ◉ inside that group become Activity Final
- *   top-level C   -> the activity completes: Activity Final
+ *   top-level C   -> continues into the enclosing process: connector circle "C" (not a final node)
  *   alt           -> Decision ... Merge        par -> Fork ... Join
  *   fork(...)     -> Fork only; a later join[cond] synchronises
  *   loop          -> Merge -> Decision [cond] -> body -> back to Merge; [else] leaves
@@ -473,11 +473,15 @@
           tree = { t: 'region', region: r.id, body: f.tree };
         }
         this.addEdge(protectedRef, target, { kind: 'exception', label: h.event, targetPin: pin.id });
-        handlers.push({ tree, target });
+        handlers.push({ tree, target, continues: f.exits.length > 0 });
       }
+      // The protected node completes normally if its body continues, or if a handler finishes
+      // (UML: the handler's completion stands in for the protected node). When the body and
+      // every handler terminate, nothing can follow the catch.
+      const continues = body.exits.length > 0 || handlers.some((h) => h.continues);
       return {
         tree: { t: 'catch', protected: protectedTree, protectedRef, handlers },
-        entry: protectedRef, exits: [{ ref: protectedRef }], pending: false, nodes, regions
+        entry: protectedRef, exits: continues ? [{ ref: protectedRef }] : [], pending: false, nodes, regions
       };
     }
 
@@ -491,8 +495,10 @@
         fail('The diagram ends with unsynchronised fork branches. Add ">> join" or end every branch with 0.');
       }
       if (whole.exits.length) {
-        // Top-level continuation: the activity completes normally.
-        whole = this.seq(whole, this.single(this.addNode('activityFinal', '', { completion: true }, null)));
+        // Top-level continuation (C / ©) continues into the enclosing process. The assignment
+        // says it must not be drawn as a final node, so the open flow ends in a labelled
+        // UML connector instead of an Activity Final.
+        whole = this.seq(whole, this.single(this.addNode('connector', 'C', { continuation: true }, null)));
       }
       this.model.layoutTree = whole.tree;
       this.resolveInlineObjectFlows();
