@@ -24,6 +24,7 @@
     ['Initial node', 'Solid black circle', model([n('i', 'initial', '')])],
     ['Activity final', 'Bullseye: ends the whole activity', model([n('f', 'activityFinal', '')])],
     ['Flow final', 'Circle with X: ends only this flow', model([n('f', 'flowFinal', '')])],
+    ['Connector (top-level C)', 'Flow continues in the enclosing process', model([n('c', 'connector', 'C')])],
     ['Decision node', 'Diamond with guarded outgoing flows', model([n('d', 'decision', ''), n('a', 'action', 'Ship'), n('b', 'action', 'Refund')],
       [e('e1', 'd', 'a', { guard: '[in stock]' }), e('e2', 'd', 'b', { guard: '[else]' })])],
     ['Merge node', 'Diamond combining alternative flows', model([n('a', 'action', 'Pay by Card'), n('b', 'action', 'Pay Cash'), n('m', 'merge', '')],

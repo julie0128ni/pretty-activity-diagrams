@@ -64,10 +64,21 @@ test('activityFinal attribute turns ◉ into an activity final (assignment T12)'
 test('C and © are continuations, not final nodes', () => {
   const m = build('(i1 . C) alt (i2 . ©)');
   assert(count(m, 'merge') === 1, 'both branches continue into a merge');
-  const inner = m.nodes.filter((n) => n.kind === 'activityFinal');
-  assert(inner.length === 1 && inner[0].completion, 'only the top-level completion is final');
+  assert(count(m, 'activityFinal') === 0 && count(m, 'flowFinal') === 0, 'C never creates a final node');
 });
-test('top-level C completes the activity', () => assert(build('i1 . C').nodes.some((n) => n.kind === 'activityFinal' && n.completion)));
+// Assignment: "C indicates that execution continues into an enclosing process. It should not
+// automatically be drawn as a final node." (review of C-2 by P01)
+test('top-level C is a continuation connector, not an Activity Final', () => {
+  const m = build('i1 . C');
+  assert(count(m, 'activityFinal') === 0 && count(m, 'flowFinal') === 0, 'no final node');
+  const c = m.nodes.find((n) => n.kind === 'connector');
+  assert(c && c.continuation && c.label === 'C', 'continuation connector');
+  const a = m.nodes.find((n) => n.interaction === 'i1');
+  assert(m.edges.some((e) => e.source === a.id && e.target === c.id), 'i1 flows into the connector');
+});
+test('top-level ◉ / 0 still end without a continuation connector', () => {
+  assert(count(build('i1 . ◉'), 'connector') === 0 && count(build('i1 . 0'), 'connector') === 0);
+});
 test('alt -> decision + merge with guards', () => {
   const m = build('(i1 . C) alt [approved, rejected] (i2 . C)');
   assert(count(m, 'decision') === 1 && count(m, 'merge') === 1);
@@ -140,6 +151,16 @@ test('catch -> exception edge into the handler exception pin; handler has no out
   assert(!m.edges.some((e) => e.source === handler.id), 'handler completion is implicit');
   const raise = m.nodes.find((n) => n.kind === 'raise');
   assert(!m.edges.some((e) => e.source === raise.id), 'raise has no normal successor');
+});
+// Review of C-2 by P02: a catch whose protected body and handlers all terminate has no normal exit.
+test('catch: protected body and handler both terminate -> nothing can follow', () => {
+  throwsMatching(() => build('([catch["E": i3 . 0]]: i1 . 0) >> i2 . C'), /unreachable|never reached|cannot be reached/i);
+  const m = build('([catch["E": i3 . 0]]: i1 . 0)');
+  assert(count(m, 'connector') === 0, 'no continuation after a fully terminating catch');
+});
+test('catch: protected body terminates but the handler continues -> successor is reachable', () => {
+  const m = build('([catch["E": i3 . C]]: i1 . 0) >> i2 . C');
+  assert(m.nodes.some((n) => n.interaction === 'i2'));
 });
 test('inline object node uses the matching pins', () => {
   const m = build('i1 . o1 . i2 . C', { interactions: { i1: { outputs: ['doc'] }, o1: { label: 'doc', kind: 'object' }, i2: { inputs: ['doc'] } } });

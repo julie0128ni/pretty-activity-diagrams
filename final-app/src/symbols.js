@@ -245,6 +245,15 @@
       `<circle ${attrs({ cx: n.x, cy: n.y, r: n.w / 2 - 5, fill: '#000' })}/>`
   });
 
+  // UML activity-edge connector: a small labelled circle meaning "this flow continues elsewhere".
+  // Used for a top-level C / ©, which continues into the enclosing process and is not a final node.
+  register('connector', {
+    shape: 'circle',
+    measure: (n) => { const w = Math.max(24, textWidth(n.label || '', STYLE.labelSize) + 12); return { w, h: w, lines: [] }; },
+    draw: (n) => `<circle ${attrs({ cx: n.x, cy: n.y, r: n.w / 2, ...outline })}/>` +
+      (n.label ? text(n.x, n.y, n.label, { size: STYLE.labelSize }) : '')
+  });
+
   register('flowFinal', {
     shape: 'circle',
     measure: () => ({ w: 24, h: 24, lines: [] }),

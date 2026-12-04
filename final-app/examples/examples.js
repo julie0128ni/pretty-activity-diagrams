@@ -12,7 +12,7 @@
   AD.examples = [
     // ---- 1 Basic actions ----
     { category: '1 · Basic actions', name: 'T1 Basic sequential flow', pa: 'i1 . i2 . i3 . ◉', context: { interactions: orders } },
-    { category: '1 · Basic actions', name: 'Sequence completing the activity (C)', pa: 'i1 . i2 . i3 . C', context: { interactions: { i1: 'Receive Order', i2: 'Validate Payment of the Customer Order with the Bank', i3: 'Ship Product' } } },
+    { category: '1 · Basic actions', name: 'Sequence continuing into the enclosing process (C)', pa: 'i1 . i2 . i3 . C', context: { interactions: { i1: 'Receive Order', i2: 'Validate Payment of the Customer Order with the Bank', i3: 'Ship Product' } } },
 
     // ---- 2 Decisions and loops ----
     { category: '2 · Decisions and loops', name: 'T2 Alternative branches', pa: 'i1 . (\n  ((i2 . C) alt (i3 . C))\n  >>\n  (i4 . ◉)\n)', context: { interactions: { i1: 'Check Stock', i2: 'Reserve Items', i3: 'Back-order Items', i4: 'Confirm Order' } } },
