@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T075145Z-P01-efff",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T07:51:45Z",
+  "related_events": [
+    "E-20261204T074636Z-P03-4d7e"
+  ],
+  "change_id": "C-5",
+  "verdict": "accept_with_changes",
+  "summary": "C-5 adds valuable multi-dimensional swimlanes and frankgdi positioned-model interop, and the published code is covered by passing Node/P01/P02 checks. However, the actual builder implementation still has two integration-blocking correctness defects identified in the scoped review and confirmed by reading the C-5 diff: dimension declaration captures scope.lane before resolving same-group inlane attributes, so dimensions nested under an outer partition are attached at the diagram root; and dimension-selection/exclusion state uses plain objects keyed by user-controlled dimension names, so names such as constructor can collide with inherited properties and produce a TypeError. The public behavior also silently lets the last same-dimension inlane selection win. Do not integrate until the two defects are fixed; diagnose conflicting selections as a follow-up.",
+  "issues": [
+    "In final-app/src/builder.js, resolve the enclosing inlane scope before creating the dimension set, so dimensions declared inside an outer partition retain that outer partition as their parent.",
+    "In final-app/src/builder.js, replace plain-object maps for dimension selection/exclusion with null-prototype dictionaries or Maps; arbitrary user dimension names such as constructor must not collide with Object.prototype."
+  ],
+  "tests_run": [
+    "python tools/groupctl.py test run --scope C-5: repository integrity passed, but no group test_commands are configured (automated result not_available)",
+    "node final-app/tests/run-tests.js at C-5 detached commit: PASS, All 104 tests passed (published summary claims 123/123, which is not reproduced by the executable)",
+    "python tests/run_all.py at C-5 detached commit: PASS; P01 PASS; P02 87/87 PASS; final-app browser examples SKIPPED because Python Playwright is unavailable"
+  ],
+  "reviewed_commit": "c3f940c447d16d01b269db6b97d60c1172c33fbe",
+  "risks": [
+    "Two inlane attributes selecting different lanes in the same dimension silently use the last selection; report the conflict instead of accepting ambiguous placement."
+  ]
+}
