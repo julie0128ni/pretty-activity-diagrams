@@ -1,0 +1,32 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T070737Z-P01-1e20",
+  "event_type": "integration_result",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T07:07:37Z",
+  "related_events": [
+    "E-20261204T070046Z-P03-4969"
+  ],
+  "change_id": "C-4",
+  "target_branch": "main",
+  "result": "success",
+  "merge_commit": null,
+  "conflicts": [],
+  "conflict_resolution_summary": "",
+  "verification": {
+    "build": "not_applicable",
+    "tests": "pass",
+    "semantic_review": "pass",
+    "test_run": {
+      "commit": "df6165dd16e3d26fde20f196819593068aac4b75",
+      "commands": [
+        "node final-app/tests/run-tests.js",
+        "python tests/run_all.py"
+      ],
+      "ran_at": "2026-12-04T07:07:19Z"
+    }
+  },
+  "summary": "C-4 is integrated into main. After integration, the stale 100-check documentation was corrected to 104 in commit df6165d. Incorporation and conflict-marker checks passed. The exact final commit passed the configured group test run: Node 104/104, P01 tests, and P02 87/87; final-app browser examples were explicitly skipped because Python Playwright is not installed. Semantic review passed: connector classification, regression coverage, P02 test gating, and refreshed comparison captures are compatible with the existing C-2/C-3 integration.",
+  "verified_commit": "df6165dd16e3d26fde20f196819593068aac4b75"
+}
