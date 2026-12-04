@@ -1,0 +1,21 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T064304Z-P01-7211",
+  "event_type": "test_result",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T06:43:04Z",
+  "related_events": [],
+  "scope": "current_branch",
+  "commit": "b584552738b5cda8aedd522bec94719373659917",
+  "commands": [],
+  "automated_result": "not_available",
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "human_checks_required": [
+    "1. Check that the canonical application entry point and candidate renderer open in Chrome. 2. Render the seven assignment categories and confirm the required UML symbols, labels, arrows, partitions, and regions are visible. 3. Verify flow-final versus activity-final and continuation behavior against the instructor's assignment table. 4. Confirm invalid input produces a visible diagnostic."
+  ],
+  "summary": "Canonical main has no configured automated test commands, so groupctl test run produced no result. C-1's published browser evidence remains author-reported; C-2 is not canonical. Finalization must treat automated canonical coverage as unknown.",
+  "command_results": []
+}
