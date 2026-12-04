@@ -1,0 +1,22 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T064434Z-P01-0d7e",
+  "event_type": "final_candidate",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T06:44:34Z",
+  "related_events": [],
+  "canonical_branch": "main",
+  "canonical_commit": "75299911572942095c13a57bfb685bd9c18e62cb",
+  "candidate_report_path": ".group/final/candidate.md",
+  "test_evidence": [],
+  "evidence_considered": [],
+  "known_issues": [
+    "C-1: Termination mapping is provisional: 0 is flow final, ◉ is activity final, C is continuation, and © is rejected pending teacher clarification.",
+    "C-1: Browser automation checks DOM and behavior; full UML semantic conformance and visual readability remain to be reviewed."
+  ],
+  "unresolved_concerns": [
+    "Change C-2 by P03 (Potato) is not in canonical. It was integrated locally but recorded needs_human because of unresolved continuation/catch semantics and incomplete browser-test dependencies; the local merge was not pushed."
+  ],
+  "report_sha256": "d70a2c4ecf89be644d67267233d7f83fecf148e027abfdff2bc2610f34b70093"
+}

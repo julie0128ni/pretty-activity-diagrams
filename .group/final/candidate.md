@@ -23,16 +23,16 @@ Automated tests on the canonical code:
 - C-1's published browser evidence is author-reported and was not independently reproduced in this environment.
 
 Reviews:
-- Open the canonical renderer in Chrome and render the seven assignment categories.
-- Confirm UML symbol shapes, labels, arrow endpoints, swimlanes, regions, and visual readability.
-- Verify termination and continuation behavior against the assignment table.
-- Confirm malformed input produces a visible diagnostic.
+- (none)
 
 Integrations:
 - (none)
 
 Human checks still required:
-- (none)
+- Open the canonical renderer in Chrome and render the seven assignment categories.
+- Confirm UML symbol shapes, labels, arrow endpoints, swimlanes, regions, and visual readability.
+- Verify termination and continuation behavior against the assignment table.
+- Confirm malformed input produces a visible diagnostic.
 
 ## Known Limitations
 - C-1: Termination mapping is provisional: 0 is flow final, ◉ is activity final, C is continuation, and © is rejected pending teacher clarification.
