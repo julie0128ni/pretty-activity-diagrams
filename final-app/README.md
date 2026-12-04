@@ -189,6 +189,7 @@ The screenshot script needs Python Playwright and Chrome. It fails when an examp
 6. `raise["E"]` is an action labelled "raise E" with an exception input pin. UML defines no special shape for RaiseExceptionAction, so none is invented.
 7. `accept[i: e]` (without interrupt) is drawn as an AcceptEventAction with no incoming edge, followed by `e`, and merged with the main flow.
 8. `swimlanes[object]` takes its partitions from the `lane` values in the definitions.
+9. `activityFinal` changes only the termination symbols (`0`, `◉`) inside its scope. A `C` inside the scope is still a continuation, so `([activityFinal]: i1 . C) >> i2 . C` flows from `i1` to `i2` (instructor's table: C = successful continuation). P02's candidate instead ends the activity at such a group; Q-2 asks the group to confirm.
 
 ## Known limitations
 

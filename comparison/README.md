@@ -68,4 +68,6 @@
 - P01 審查：頂層 `C`／`©` 被畫成 Activity Final，違反作業說明第 118 行「It should not automatically be drawn as a final node」。已改為 UML activity-edge connector（標示 `C` 的小圓圈），不再產生 final node。
 - P02 審查：catch 的受保護區和所有 handler 都以 `0` 結束時，仍產生正常出口，後面的 action 會被錯誤地連到。已修正為沒有出口，後續 action 會被回報為無法到達。
 - 兩點都已補上回歸測試（`final-app/tests/run-tests.js`）。
-- `tests/run_all.py`：沒有安裝 Python Playwright 時，瀏覽器步驟改為明確標示 SKIPPED 並說明原因，不再讓整支測試失敗。
+- `tests/run_all.py`：沒有安裝 Python Playwright 時，final-app 的瀏覽器步驟標示 SKIPPED 並說明原因；P02 的 smoke test 只需要 Chrome／Edge，照常執行（C-3 審查後修正）。
+- `screenshots/final/` 已用 connector 版本重新截圖（C-3 審查指出原本的截圖還是 C-2 的畫面）；`screenshots/p01`、`screenshots/p02` 維持原始候選版本的畫面。
+- `AD.kinds.CONTROL_KINDS` 補上 `connector`，並新增測試確認每個符號種類都有分類（C-3 審查）。

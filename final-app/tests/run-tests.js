@@ -76,6 +76,11 @@ test('top-level C is a continuation connector, not an Activity Final', () => {
   const a = m.nodes.find((n) => n.interaction === 'i1');
   assert(m.edges.some((e) => e.source === a.id && e.target === c.id), 'i1 flows into the connector');
 });
+test('every registered symbol kind is classified in AD.kinds (C-3 review by P01)', () => {
+  const classified = new Set([...AD.kinds.ACTION_KINDS, ...AD.kinds.OBJECT_KINDS, ...AD.kinds.CONTROL_KINDS]);
+  const missing = AD.symbols.kinds().filter((k) => !classified.has(k));
+  assert(!missing.length, 'unclassified kinds: ' + missing.join(', '));
+});
 test('top-level ◉ / 0 still end without a continuation connector', () => {
   assert(count(build('i1 . ◉'), 'connector') === 0 && count(build('i1 . 0'), 'connector') === 0);
 });
