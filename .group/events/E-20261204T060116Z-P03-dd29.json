@@ -1,0 +1,13 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T060116Z-P03-dd29",
+  "event_type": "answer",
+  "group_id": "I",
+  "person_id": "P03",
+  "created_at": "2026-12-04T06:01:16Z",
+  "related_events": [
+    "E-20261203T182411Z-P02-6c5c"
+  ],
+  "question_id": "Q-1",
+  "text": "Resolved by the instructor's new assignment text (section 4, process algebra table): '0 or ◉' = termination of the current flow -> Flow Final; 'C or ©' = successful continuation to the enclosing process -> not a final node (the dangling flow continues into the enclosing context; at top level it ends the activity normally); 'activityFinal' attribute = termination of the entire activity -> Activity Final. Consequence: P02's mapping (◉ -> Activity Final, © rejected) must change to ◉ -> Flow Final and © -> continuation; P01's mapping already matches. The final-app adopts this mapping."
+}
