@@ -1,0 +1,24 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T064051Z-P01-09a3",
+  "event_type": "integration_result",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T06:40:51Z",
+  "related_events": [
+    "E-20261204T063223Z-P03-e2f2"
+  ],
+  "change_id": "C-2",
+  "target_branch": "main",
+  "result": "needs_human",
+  "merge_commit": "b584552738b5cda8aedd522bec94719373659917",
+  "conflicts": [],
+  "conflict_resolution_summary": "No merge conflicts.",
+  "verification": {
+    "build": "not_applicable",
+    "tests": "not_run",
+    "semantic_review": "fail"
+  },
+  "summary": "Merged cleanly into main as b584552 and verified incorporated, no conflict markers, and bundled Node tests pass (100/100). Full tests/run_all.py cannot complete because Python Playwright is missing; Node, P01, and P02 checks pass. Semantic review remains unresolved: top-level C/© is rendered as Activity Final despite the assignment continuation rule, and catch protected-body continuation behavior is disputed by review evidence versus the existing published regression test. Human decision is required before accepting the integration. Checks: node final-app/tests/run-tests.js PASS; python tests/run_all.py browser step blocked by ModuleNotFoundError for playwright; groupctl check markers PASS; groupctl check incorporated C-2 PASS.",
+  "verified_commit": "b584552738b5cda8aedd522bec94719373659917"
+}
