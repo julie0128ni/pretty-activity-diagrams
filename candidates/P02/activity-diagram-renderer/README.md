@@ -77,7 +77,7 @@ AST 為一般 JavaScript 物件，不需要 class 實例。
 
 支援 .、strict、>>、alt、par、fork、join、loop、ref、raise、swimlanes、inlane、notinlane、interrupt、accept、catch、activityFinal 的既有子集。
 
-- `0` → Flow Final、`◉` → Activity Final、`C` → continuation 是目前暫定映射；`©` 尚未確定，Builder 拒絕轉換。
+- 終止與延續（依老師說明，groupctl Q-1 已回答）：`0`、`◉` → Flow Final；`C`、`©` → continuation；`activityFinal` 屬性範圍內的 `0`、`◉` → Activity Final。
 - `par` 採正常完成後同步；`fork` 不自動同步。部分空分支、終止分支、特殊組合會明確拒絕。
 - `loop` 次數範圍以標籤呈現，未建立完整計數器語意。
 - `catch` 複合範圍採展開式結構化表示；未驗證完整 UML 執行語意。

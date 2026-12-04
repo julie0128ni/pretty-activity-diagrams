@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 
@@ -25,6 +26,8 @@ def find_browser():
 
 
 def main():
+    # The report contains symbols such as ©; keep printing it on non-UTF-8 consoles (e.g. cp950).
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     page = Path(__file__).resolve().with_name("smoke.html")
     with tempfile.TemporaryDirectory() as profile:
         result = subprocess.run(

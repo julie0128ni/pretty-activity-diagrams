@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test report — Pretty Activity Diagrams</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .wrap { max-width: 1800px; margin: 0 auto; padding: 16px; }
+  .summary { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  .summary ol { margin: 6px 0 0; padding-left: 20px; }
+  #cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; margin-top: 14px; }
+  article { background: #fff; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; }
+  article header { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+  article header b { font-size: 13px; }
+  .tag { font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 8px; white-space: nowrap; align-self: center; }
+  .pass { background: #e4f4ea; color: var(--ok); }
+  .fail { background: var(--error-bg); color: var(--error); }
+  pre.src { margin: 0; padding: 8px 14px; font-size: 11.5px; background: #f7f8fa; border-bottom: 1px solid var(--line); white-space: pre-wrap; }
+  .art { padding: 12px; overflow: auto; display: flex; justify-content: center; }
+  .art svg { flex: none; }
+  .msg { padding: 8px 14px 12px; font-size: 12px; color: var(--muted); white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">Group I · Pretty Activity Diagrams</p><h1>Test report: every example, rendered in this browser</h1></div>
+  <nav><a href="../index.html">Renderer</a><a href="../gallery.html">Symbol gallery</a></nav>
+</header>
+<div class="wrap">
+  <section class="summary">
+    <b id="result">Running…</b>
+    <p class="small">Automated checks: <code>node final-app/tests/run-tests.js</code> (parser, semantics, geometry, renderer) and <code>python final-app/tests/screenshot_examples.py</code> (real browser). Human checks for each card below:</p>
+    <ol class="small">
+      <li>Every arrowhead touches the outline of its target — none stops short and none enters the shape.</li>
+      <li>No label is cut off, overlaps a node border, or is crossed by a line.</li>
+      <li>Fork/join are black bars; decision/merge are hollow diamonds; flow final has an X; activity final is a bullseye.</li>
+      <li>In swimlane cards, every action is inside the partition named in its <code>inlane[...]</code>.</li>
+      <li>Interrupting and exception edges show the lightning symbol; the interrupting edge leaves the dashed region.</li>
+      <li>"Invalid input" cards show an explanatory error and no drawing.</li>
+    </ol>
+  </section>
+  <div id="cases"></div>
+</div>
+<script src="../src/text.js"></script>
+<script src="../src/parser.js"></script>
+<script src="../src/symbols.js"></script>
+<script src="../src/model.js"></script>
+<script src="../src/geometry.js"></script>
+<script src="../src/builder.js"></script>
+<script src="../src/layout.js"></script>
+<script src="../src/renderer.js"></script>
+<script src="../src/api.js"></script>
+<script src="../examples/examples.js"></script>
+<script>
+(function () {
+  const AD = window.PrettyAD;
+  let ok = 0;
+  const root = document.getElementById('cases');
+  AD.examples.forEach((ex) => {
+    const expectError = ex.category.startsWith('Invalid');
+    const card = document.createElement('article');
+    const head = document.createElement('header');
+    const title = document.createElement('b');
+    title.textContent = `${ex.category} — ${ex.name}`;
+    const tag = document.createElement('span');
+    head.append(title, tag);
+    const src = document.createElement('pre');
+    src.className = 'src';
+    src.textContent = ex.pa;
+    const art = document.createElement('div');
+    art.className = 'art';
+    const msg = document.createElement('div');
+    msg.className = 'msg';
+    card.append(head, src, art, msg);
+    root.append(card);
+    let passed;
+    try {
+      const r = AD.renderFromProcessAlgebra(ex.pa, ex.context, art);
+      passed = !expectError;
+      msg.textContent = r.warnings.length ? 'Notes: ' + r.warnings.join(' ') : `${r.model.nodes.length} nodes, ${r.model.edges.length} edges`;
+    } catch (err) {
+      passed = expectError;
+      msg.textContent = `${expectError ? 'Expected error' : 'Unexpected error'} (${err.stage}): ${err.message}`;
+    }
+    tag.textContent = passed ? 'as expected' : 'FAILED';
+    tag.className = 'tag ' + (passed ? 'pass' : 'fail');
+    if (passed) ok++;
+  });
+  document.getElementById('result').textContent = `${ok} of ${AD.examples.length} examples behave as expected.`;
+})();
+</script>
+</body>
+</html>

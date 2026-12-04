@@ -1,0 +1,68 @@
+{
+  "_about": "Shared test inputs for the 7 evaluation categories in the assignment (section 8). The process algebra is identical for every candidate; only the metadata format is adapted (p01 = {interactions:{...}}, p02 = definitions object, final = final-app definitions).",
+  "cases": [
+    {
+      "id": "T1-basic",
+      "category": "1 Basic actions",
+      "pa": "i1 . i2 . i3 . ◉",
+      "p01": {"interactions": {"i1": "Receive Order", "i2": "Validate Payment", "i3": "Ship Product"}},
+      "p02": {"i1": "Receive Order", "i2": "Validate Payment", "i3": "Ship Product"}
+    },
+    {
+      "id": "T2-decision-loop",
+      "category": "2 Decisions and loops",
+      "pa": "i1 . ((i2 . C) alt [approved, rejected] (i3 . C)) >> (loop(1,3)[retry]: i4 . C) >> i5 . C",
+      "p01": {"interactions": {"i1": "Review Application", "i2": "Approve Request", "i3": "Reject Request", "i4": "Send Notification", "i5": "Close Case"}},
+      "p02": {"i1": "Review Application", "i2": "Approve Request", "i3": "Reject Request", "i4": "Send Notification", "i5": "Close Case"}
+    },
+    {
+      "id": "T3-concurrency",
+      "category": "3 Concurrency",
+      "pa": "i1 . C >> fork(i2 . C, i3 . C, i4 . C) >> join[i2 and i3] >> i5 . C",
+      "p01": {"interactions": {"i1": "Receive Order", "i2": "Prepare Invoice", "i3": "Pack Items", "i4": "Update Inventory", "i5": "Dispatch Order"}},
+      "p02": {"i1": "Receive Order", "i2": "Prepare Invoice", "i3": "Pack Items", "i4": "Update Inventory", "i5": "Dispatch Order"}
+    },
+    {
+      "id": "T4-swimlanes",
+      "category": "4 Swimlanes",
+      "pa": "([swimlanes[\"Customer\", \"Sales\", \"Warehouse\"]]: (([inlane[\"Customer\"]]: i1 . C) >> ([inlane[\"Sales\"]]: i2 . C) >> ([inlane[\"Warehouse\"]]: i3 . C) >> ([inlane[\"Customer\"]]: i4 . C)))",
+      "p01": {"interactions": {"i1": "Place Order", "i2": "Approve Order", "i3": "Ship Goods", "i4": "Receive Goods"}},
+      "p02": {"i1": "Place Order", "i2": "Approve Order", "i3": "Ship Goods", "i4": "Receive Goods"}
+    },
+    {
+      "id": "T5-object-flow",
+      "category": "5 Object flows",
+      "pa": "i1 . o1 . i2 . C",
+      "p01": {"interactions": {"i1": {"label": "Produce Report", "outputs": ["report"]}, "o1": {"label": "report", "type": "object"}, "i2": {"label": "Review Report", "inputs": ["report"]}}},
+      "p02": {"i1": {"label": "Produce Report", "outputs": ["report"]}, "o1": {"label": "report", "kind": "object"}, "i2": {"label": "Review Report", "inputs": ["report"]}}
+    },
+    {
+      "id": "T6-special-actions",
+      "category": "6 Special actions",
+      "pa": "i1 . C >> ref VerifyOrder >> i2 . i3 . C",
+      "p01": {"interactions": {"i1": {"label": "Order Received", "type": "accept"}, "i2": {"label": "Notify Customer", "type": "send"}, "i3": "Archive Order"}},
+      "p02": {"i1": {"label": "Order Received", "kind": "accept"}, "i2": {"label": "Notify Customer", "kind": "send"}, "i3": "Archive Order"}
+    },
+    {
+      "id": "T7a-interrupt",
+      "category": "7 Advanced regions",
+      "pa": "([interrupt[i3: i4 . C]]: i1 . i2 . C)",
+      "p01": {"interactions": {"i1": "Process Order", "i2": "Complete Order", "i3": "Cancel Request", "i4": "Rollback Changes"}},
+      "p02": {"i1": "Process Order", "i2": "Complete Order", "i3": "Cancel Request", "i4": "Rollback Changes"}
+    },
+    {
+      "id": "T7b-exception",
+      "category": "7 Advanced regions",
+      "pa": "([catch[\"DataError\": i3 . C]]: i1 . i2 . C) >> i4 . C",
+      "p01": {"interactions": {"i1": "Load Data", "i2": "Transform Data", "i3": "Log Error", "i4": "Publish Result"}},
+      "p02": {"i1": "Load Data", "i2": "Transform Data", "i3": "Log Error", "i4": "Publish Result"}
+    },
+    {
+      "id": "T8-terminals",
+      "category": "Q-1 terminal mapping",
+      "pa": "fork(i1 . 0, i2 . ◉, ([activityFinal]: i3 . ◉))",
+      "p01": {"interactions": {"i1": "Log Event", "i2": "Finish Branch", "i3": "Stop Activity"}},
+      "p02": {"i1": "Log Event", "i2": "Finish Branch", "i3": "Stop Activity"}
+    }
+  ]
+}
