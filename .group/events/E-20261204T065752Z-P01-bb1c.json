@@ -1,0 +1,24 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T065752Z-P01-bb1c",
+  "event_type": "integration_result",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T06:57:52Z",
+  "related_events": [
+    "E-20261204T065251Z-P03-a312"
+  ],
+  "change_id": "C-3",
+  "target_branch": "main",
+  "result": "needs_human",
+  "merge_commit": "2c1fbe00a653f8d4a717a1459886cd484283f22f",
+  "conflicts": [],
+  "conflict_resolution_summary": "No merge conflicts. Added connector to the exported control-kind classification list.",
+  "verification": {
+    "build": "not_applicable",
+    "tests": "not_run",
+    "semantic_review": "fail"
+  },
+  "summary": "C-3 merged cleanly as 2c1fbe0 and the integrating fix af870b7 adds connector to AD.kinds.CONTROL_KINDS, aligning the declared public model interface. Conflict-marker check passed; 103 Node tests and all runnable aggregate checks pass. Browser checks are skipped because Python Playwright is unavailable. The committed comparison/screenshots/final captures still show C-2-era output for top-level continuations (for example T2 ends in an Activity Final), while C-3 changes that output to a connector; the captures need regeneration or explicit relabeling before final acceptance.",
+  "verified_commit": "af870b74eadddaea8a66d7deb3e07e5125cc2882"
+}

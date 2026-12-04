@@ -1,0 +1,26 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T070323Z-P01-c9cb",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T07:03:23Z",
+  "related_events": [
+    "E-20261204T070046Z-P03-4969"
+  ],
+  "change_id": "C-4",
+  "verdict": "accept_with_changes",
+  "summary": "C-4 correctly addresses the substantive C-3 review findings: connector is included in CONTROL_KINDS with a regression test covering every registered symbol kind; tests/run_all.py only skips final-app screenshots when Playwright is unavailable and still executes the P02 Chrome/Edge smoke test; the refreshed T2 final capture ends at the labelled C connector. Exact validation passed Node 104/104, P01 tests, and P02 87/87; final-app browser examples were explicitly skipped because Python Playwright is not installed. One documentation correction remains: final-app/README.md still says the Node suite has 100 checks although this commit runs 104. No merge performed.",
+  "issues": [
+    "Update final-app/README.md test-count documentation from 100 checks to the actual 104 checks (and update any other stale count references if intended)."
+  ],
+  "tests_run": [
+    "node final-app/tests/run-tests.js (C-4 detached commit): PASS, All 104 tests passed",
+    "python tests/run_all.py (C-4 detached commit): PASS; P01 PASS; P02 87/87 PASS; final-app browser examples SKIPPED due missing Python Playwright",
+    "python tools/groupctl.py test run --scope C-4: no configured group test commands; repository integrity had no conflict markers"
+  ],
+  "reviewed_commit": "96e3183fe8c5a51ede75e3e62c0d3fd37e077d38",
+  "risks": [
+    "The final-app browser screenshot suite remains unverified in this environment because Python Playwright is not installed; the published test runner reports this as SKIPPED rather than PASS."
+  ]
+}
