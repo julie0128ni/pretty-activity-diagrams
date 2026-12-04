@@ -253,8 +253,8 @@
       const set = { parent: scope.lane || null, dims: lanesAttrs.map((a) => ({ name: a.group, lanes: a.names })), cells: new Map(), made: [] };
       this.dimensionSets.push(set);
       scope.dims = set;
-      scope.dimSelected = {};
-      scope.dimExcluded = {};
+      scope.dimSelected = Object.create(null);
+      scope.dimExcluded = Object.create(null);
     }
 
     /** The dimension an inlane/notinlane name belongs to, or null when it is not a dimension name. */
@@ -274,7 +274,7 @@
 
     dimensionLane(scope, laneName, interactionId) {
       const set = scope.dims;
-      const chosen = { ...scope.dimSelected };
+      const chosen = Object.assign(Object.create(null), scope.dimSelected);
       if (laneName) {
         const hits = set.dims.filter((d) => d.lanes.includes(laneName));
         if (hits.length !== 1) fail(`Interaction ${interactionId}: lane "${laneName}" ${hits.length ? 'is in several dimensions' : 'is not a partition of any dimension'}`);
@@ -431,9 +431,22 @@
 
     // ---------------- attributed groups ----------------
     group(ast, outer) {
-      const scope = { ...outer, groups: [...outer.groups], excludes: [...outer.excludes] };
+      const scope = {
+        ...outer,
+        groups: [...outer.groups],
+        excludes: [...outer.excludes],
+        dimSelected: outer.dimSelected ? Object.assign(Object.create(null), outer.dimSelected) : outer.dimSelected,
+        dimExcluded: outer.dimExcluded ? Object.assign(Object.create(null), outer.dimExcluded) : outer.dimExcluded
+      };
       const lanesAttrs = ast.attrs.filter((a) => a.kind === 'swimlanes');
       if (scope.dims && lanesAttrs.length) fail('swimlanes[...] inside multi-dimensional partitions are not supported; declare every dimension in the same group.');
+      const dimensionNames = new Set(lanesAttrs.map((a) => a.group));
+      // Resolve an enclosing ordinary partition before declaring dimensions, so the
+      // dimension set keeps that partition as its parent.
+      if (lanesAttrs.length > 1) for (const at of ast.attrs.filter((a) => a.kind === 'inlane' && a.group && !dimensionNames.has(a.group))) {
+        if (at.names.length !== 1) fail('inlane[...] with several partitions (multiple membership) is not supported; give one partition.');
+        scope.lane = this.findLane(at.names[0], at.group, scope, 'inlane');
+      }
       if (lanesAttrs.length > 1) this.declareDimensions(lanesAttrs, scope);
       else for (const at of lanesAttrs) {
         let names = at.names;
@@ -450,10 +463,12 @@
       }
       for (const at of ast.attrs.filter((a) => a.kind === 'inlane')) {
         if (at.names.length !== 1) fail('inlane[...] with several partitions (multiple membership) is not supported; give one partition.');
+        if (lanesAttrs.length > 1 && at.group && !dimensionNames.has(at.group)) continue;
         const dim = this.dimensionOf(scope, at.group, at.names[0], 'inlane');
         if (dim) {
           if ((scope.dimExcluded[dim.name] || []).includes(at.names[0])) fail(`inlane and notinlane name the same partition "${at.names[0]}"`);
-          scope.dimSelected = { ...scope.dimSelected, [dim.name]: at.names[0] };
+          if (scope.dimSelected[dim.name] && scope.dimSelected[dim.name] !== at.names[0]) fail(`inlane selects both "${scope.dimSelected[dim.name]}" and "${at.names[0]}" in dimension "${dim.name}"`);
+          scope.dimSelected[dim.name] = at.names[0];
           continue;
         }
         scope.lane = this.findLane(at.names[0], at.group, scope, 'inlane');
@@ -461,7 +476,7 @@
       for (const at of ast.attrs.filter((a) => a.kind === 'notinlane')) {
         const dimNames = at.names.map((name) => this.dimensionOf(scope, at.group, name, 'notinlane'));
         if (dimNames.some(Boolean)) {
-          scope.dimExcluded = { ...scope.dimExcluded };
+          scope.dimExcluded = Object.assign(Object.create(null), scope.dimExcluded);
           at.names.forEach((name, i) => {
             const dim = dimNames[i];
             if (!dim) fail(`notinlane: unknown partition "${name}"`);

@@ -308,6 +308,17 @@ test('dimensions: "lane" in a definition selects the partition of its dimension'
   assert(lane.label === 'Phase: Delivery');
   assert(m.partitions.find((p) => p.id === lane.parent).label === 'Role: Warehouse');
 });
+test('dimensions nested under an outer inlane keep the outer partition as parent', () => {
+  const m = build('([swimlanes["Outer": "A", "B"]]: ([inlane["Outer": "A"]]: ([swimlanes["Role": "R", "S"], swimlanes["Phase": "P", "Q"]]: ([inlane["Role": "R"], inlane["Phase": "P"]]: i1 . C))))');
+  const outer = m.partitions.find((p) => p.label === 'A');
+  const role = m.partitions.find((p) => p.label === 'Role: R');
+  assert(outer && role && role.parent === outer.id, 'dimension root must be inside the selected outer partition');
+});
+test('dimension state accepts arbitrary names without prototype collisions', () => {
+  const m = build('([swimlanes["constructor": "X"], swimlanes["Phase": "P"]]: ([inlane["constructor": "X"], inlane["Phase": "P"]]: i1 . C))');
+  assert(m.nodes.some((n) => n.interaction === 'i1'), 'constructor is a valid dimension name');
+});
+test('conflicting inlane selections in one dimension are rejected', () => throwsMatching(() => build('([swimlanes["Role": "A", "B"], swimlanes["Phase": "P"]]: ([inlane["Role": "A"], inlane["Role": "B"], inlane["Phase": "P"]]: i1 . C))'), /selects both/));
 
 // ---------------- 6. interop: frankgdi/activity-diagram positioned JSON ----------------
 require(path.join(__dirname, '..', 'src', 'interop.js'));
