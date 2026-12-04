@@ -1,0 +1,32 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T075628Z-P01-920a",
+  "event_type": "integration_result",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T07:56:28Z",
+  "related_events": [
+    "E-20261204T074636Z-P03-4d7e"
+  ],
+  "change_id": "C-5",
+  "target_branch": "main",
+  "result": "success",
+  "merge_commit": "6b564f5f36295212ec948783aecf9e10f3735074",
+  "conflicts": [],
+  "conflict_resolution_summary": "No merge conflicts; C-5 incorporated cleanly.",
+  "verification": {
+    "build": "not_applicable",
+    "tests": "pass",
+    "semantic_review": "pass",
+    "test_run": {
+      "commit": "1f04480bb7b193a26a420b434ec21aefdd54be73",
+      "commands": [
+        "node final-app/tests/run-tests.js",
+        "python tests/run_all.py"
+      ],
+      "ran_at": "2026-12-04T07:56:09Z"
+    }
+  },
+  "summary": "C-5 merged cleanly into main as 6b564f5. Integration-side fixes in 1f04480 preserve the outer partition parent for nested dimensions, use null-prototype dictionaries for user-controlled dimension names, and reject conflicting same-dimension inlane selections. Added regression tests; the exact final commit passed groupctl test run: Node 126/126, P01 pass, P02 87/87. Final-app browser examples remain explicitly skipped because Python Playwright is unavailable. Interop API and multi-dimensional swimlane interfaces are preserved.",
+  "verified_commit": "1f04480bb7b193a26a420b434ec21aefdd54be73"
+}
