@@ -1,0 +1,28 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T065540Z-P02-604b",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P02",
+  "created_at": "2026-12-04T06:55:40Z",
+  "related_events": [
+    "E-20261204T065251Z-P03-a312"
+  ],
+  "change_id": "C-3",
+  "verdict": "accept_with_changes",
+  "summary": "C-3 fixes the fully terminating catch and renders top-level continuation as a connector. Correct the browser test gating and update or label the comparison captures before adoption.",
+  "issues": [
+    "tests/run_all.py gates the P02 smoke test on Python Playwright even though that smoke test uses Chrome or Edge directly. It was skipped by the aggregate runner and passed 87/87 when run directly in the same scoped test.",
+    "comparison/README.md describes the C-3 connector in T2, but the tracked final-app comparison PNGs and results.json are byte-identical to C-2. Recapture the final-app examples or label them as pre-connector evidence."
+  ],
+  "tests_run": [
+    "Scoped groupctl C-3 run: no conflict markers; python tests/run_all.py passed final-app Node 103/103 and P01 Node; both browser steps skipped due to missing Playwright. Direct scoped P02 browser smoke passed 87/87. Final-app browser examples remain unverified locally.",
+    "Node public render API probes confirmed fully terminating catch rejects a successor, both continuation tokens render SVG connectors, and an activityFinal group ending in C still reaches the next action. Git comparison of C-2 and C-3 verified the comparison screenshots and results were unchanged.",
+    "python tests/run_all.py [change:C-3 @ 7eb44e1: pass, 0 passed, 0 failed]",
+    "python candidates/P02/activity-diagram-renderer/tests/browser_smoke.py [change:C-3 @ 7eb44e1: pass, 0 passed, 0 failed]"
+  ],
+  "reviewed_commit": "7eb44e1b24cb8b8a2118ccc88cd87846b0ed6a2a",
+  "risks": [
+    "An activityFinal group whose body ends with C still continues to the next action in final-app. P02 ends the activity at that group. Confirm the intended behavior."
+  ]
+}

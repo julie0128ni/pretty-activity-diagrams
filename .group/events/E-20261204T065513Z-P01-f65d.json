@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T065513Z-P01-f65d",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-04T06:55:13Z",
+  "related_events": [
+    "E-20261204T065251Z-P03-a312"
+  ],
+  "change_id": "C-3",
+  "verdict": "accept_with_changes",
+  "summary": "C-3 addresses the two C-2 review concerns: top-level continuations become connector nodes, and a catch with terminating protected body and terminating handlers has no normal exit. The exact published commit passes 103/103 Node tests; the revised aggregate runner passes runnable checks and explicitly skips browser checks when Playwright is unavailable. One interface inconsistency remains: connector is declared as a public Diagram Model kind, but AD.kinds.CONTROL_KINDS does not include connector, so consumers using that exported classification list can reject or misclassify valid top-level continuation nodes.",
+  "issues": [
+    "final-app/src/builder.js exports AD.kinds.CONTROL_KINDS without the newly introduced connector kind, despite C-3's public interface declaring connector as a valid Diagram Model node kind. Add connector to CONTROL_KINDS or remove/update the exported classification contract."
+  ],
+  "tests_run": [
+    "node final-app/tests/run-tests.js at published commit 7eb44e1: PASS, All 103 tests passed",
+    "python tests/run_all.py at published commit: runnable Node/P01 checks PASS; final-app and P02 browser checks SKIPPED because Playwright is unavailable",
+    "python tools/groupctl.py test run --scope C-3: no configured group test commands; automated result not_available",
+    "python tools/groupctl.py check markers: not run for C-3 review; isolated test reported no conflict markers"
+  ],
+  "reviewed_commit": "7eb44e1b24cb8b8a2118ccc88cd87846b0ed6a2a",
+  "risks": [
+    "Browser checks were skipped in this environment because Python Playwright is not installed; visual/browser behavior remains unverified here."
+  ]
+}
