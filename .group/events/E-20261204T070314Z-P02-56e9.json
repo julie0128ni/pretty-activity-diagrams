@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T070314Z-P02-56e9",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P02",
+  "created_at": "2026-12-04T07:03:14Z",
+  "related_events": [
+    "E-20261204T070046Z-P03-4969"
+  ],
+  "change_id": "C-4",
+  "verdict": "accept",
+  "summary": "C-4 resolves both C-3 findings. P02 browser smoke runs without Playwright, the T2 screenshot shows the C connector, and the public control-kind list includes connector. No blocking regressions found in the revision.",
+  "issues": [],
+  "tests_run": [
+    "Scoped groupctl C-4 run of python tests/run_all.py: no conflict markers; final-app Node 104/104, P01 Node passed, P02 browser 87/87 through the shared runner. Final-app browser examples skipped because Playwright is unavailable locally.",
+    "git diff --check from C-3 to C-4 passed. Inspected the published T2 PNG and verified that Close Case flows into a circle labelled C. Compared accepted branch and published base; intervening changes were group events. Checked actual Q-2 text; the referenced P01 integration hash was unavailable locally, and C-4 classification was verified directly.",
+    "python tests/run_all.py [change:C-4 @ 96e3183: pass, 0 passed, 0 failed]"
+  ],
+  "reviewed_commit": "96e3183fe8c5a51ede75e3e62c0d3fd37e077d38",
+  "risks": [
+    "The README points to Q-2 for activityFinal with a C body, but the actual Q-2 text predates C-4 and does not ask that question. The documented P02/final-app behavior difference still needs confirmation."
+  ],
+  "suggestions": [
+    "In the updated T2 capture, the loop exit line crosses the bounds label. Adjust label placement when polishing the layout."
+  ]
+}
