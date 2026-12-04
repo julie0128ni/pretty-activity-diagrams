@@ -47,6 +47,8 @@
       '([swimlanes["Customer", "Shop"]]: ([inlane["Customer"]]: i1 . C) >> ([inlane["Shop"]]: i2 . C))', { i1: 'Place Order', i2: 'Ship Order' }, true],
     ['Nested partitions', 'A named partition divided into sub-partitions',
       '([swimlanes["Company": "Sales", "Shipping"]]: ([inlane["Sales"]]: i1 . C) >> ([inlane["Shipping"]]: i2 . C))', { i1: 'Take Order', i2: 'Send Parcel' }, true],
+    ['Partition dimensions', 'Two named dimensions: stacked headers, only used combinations',
+      '([swimlanes["Role": "Buyer", "Seller"], swimlanes["Phase": "Order", "Pay"]]: ([inlane["Buyer"], inlane["Order"]]: i1 . C) >> ([inlane["Seller"], inlane["Order"]]: i2 . C) >> ([inlane["Seller"], inlane["Pay"]]: i3 . C))', { i1: 'Place Order', i2: 'Confirm', i3: 'Invoice' }, true],
     ['Interruptible region', 'Dashed region, accept event, lightning interrupting edge',
       '([interrupt[i3: i4 . C]]: i1 . i2 . C)', { i1: 'Process Order', i2: 'Complete Order', i3: 'Cancel', i4: 'Roll Back' }, true],
     ['Exception handler', 'Protected node, lightning edge to the handler’s exception input',

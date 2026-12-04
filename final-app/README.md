@@ -54,6 +54,7 @@ This is the activity-diagram subset of the instructor's grammar (`../assignment.
 | `([activityFinal]: …)` | | `0` / `◉` inside become Activity Final |
 | `([swimlanes["A","B"]]: …)`, `swimlanes["G": "A","B"]`, `swimlanes[object]` | partitions, named group, object partitions | Swimlanes with headers; nesting inside `inlane` gives nested partitions |
 | `inlane["A"]`, `inlane["G": "A"]`, `notinlane["A"]` | placement | node placed in that partition (constraints are not drawn as nodes) |
+| `swimlanes["Role": "A","B"], swimlanes["Phase": "P","Q"]` in one group | partition dimensions | each action chooses one partition per dimension (`inlane["Role": "A"], inlane["Phase": "P"]`, or `notinlane` leaving one). Only the combinations used are drawn, as nested partitions with stacked headers "Role: A" › "Phase: P" |
 | `([interrupt[i: e]]: …)` | interruptible region | dashed region, AcceptEventAction `i` inside, lightning interrupting edge to `e` |
 | `([accept[i: e]]: …)` | accept event | AcceptEventAction `i` (no incoming edge) followed by `e` |
 | `([catch["E": e]]: …)` | exception handler | protected node (or «structured» node), lightning exception edge labelled E to the handler's exception input pin |
@@ -62,7 +63,7 @@ Different chain operators must be separated by parentheses: `(i1 . C) >> ((i2 . 
 
 ## Supported UML elements
 
-Action, CallBehaviorAction, AcceptEventAction, accept time event (hourglass), SendSignalAction, raise-exception action, Object node (`name : Type`, `[state]`), Central buffer «centralBuffer», Data store «datastore», input/output pins (named, typed, on any side), Initial, Activity Final, Flow Final, continuation connector, Decision, Merge, Fork and Join (horizontal or vertical, with join specification), control flow, object flow, interrupting edge, exception-handler edge, interruptible region, structured activity node «structured», partitions (swimlanes), named partition groups, nested partitions, notes with dashed anchors, guards, loop constraints.
+Action, CallBehaviorAction, AcceptEventAction, accept time event (hourglass), SendSignalAction, raise-exception action, Object node (`name : Type`, `[state]`), Central buffer «centralBuffer», Data store «datastore», input/output pins (named, typed, on any side), Initial, Activity Final, Flow Final, continuation connector, Decision, Merge, Fork and Join (horizontal or vertical, with join specification), control flow, object flow, interrupting edge, exception-handler edge, interruptible region, structured activity node «structured», partitions (swimlanes), named partition groups, nested partitions, partition dimensions (stacked headers), notes with dashed anchors, guards, loop constraints.
 
 ## Interaction definitions (JSON)
 
@@ -109,6 +110,7 @@ process algebra ─► parser.js ─► AST ─► builder.js ─► semantic Di
 | `src/layout.js` | Structured top-to-bottom layout, swimlane columns, bar sizing, side object nodes, regions, notes, routing |
 | `src/renderer.js` | Draws a positioned model as SVG; completes missing sizes and routes for external models |
 | `src/api.js` | Public functions |
+| `src/interop.js` | Converts positioned JSON from other groups' renderers to our Diagram Model (today: frankgdi/activity-diagram) |
 | `app.js`, `gallery.js` | Pages (UI only) |
 
 Everything lives in one global namespace, `PrettyAD`. The files are plain scripts that also load in Node (`src/node-entry.js`).
@@ -125,6 +127,7 @@ const svg   = PrettyAD.renderActivityDiagram(model, container);    // SVG elemen
 const { model, svg, warnings } = PrettyAD.renderFromProcessAlgebra(source, context, container);
 
 PrettyAD.model.validateModel(model);         // -> [] or a list of problems
+PrettyAD.interop.importModel(json);          // -> { format, model, warnings }; converts frankgdi/activity-diagram JSON
 PrettyAD.symbols.register('myKind', { shape: 'rect', measure, draw });   // extend without touching other modules
 ```
 
@@ -152,7 +155,7 @@ Only `id`, `kind`, `x` and `y` are required for nodes. Sizes, routes and canvas 
 
 ## Example inputs
 
-`examples/examples.js` has 32 examples, grouped by the assignment's seven evaluation categories plus annotations and invalid input. They include every test T1–T15 from `../assignment.md` (Appendix 2). A few:
+`examples/examples.js` has 34 examples, grouped by the assignment's seven evaluation categories plus annotations and invalid input. They include every test T1–T15 from `../assignment.md` (Appendix 2). A few:
 
 ```text
 i1 . i2 . i3 . ◉
@@ -166,7 +169,7 @@ fork(i1 . C, i2 . C) >> join[ready] >> (i3 . ◉)
 ## Testing
 
 ```
-node final-app/tests/run-tests.js                 # 104 checks, no dependencies
+node final-app/tests/run-tests.js                 # 123 checks, no dependencies
 python final-app/tests/screenshot_examples.py      # real Chrome: every example + gallery, PNGs in tests/screenshots/
 ```
 
@@ -176,6 +179,8 @@ python final-app/tests/screenshot_examples.py      # real Chrome: every example 
 - **Semantics:** ◉/©/C/activityFinal, decision vs merge, fork vs join, join specification, loops, references, swimlanes, nested and object partitions, notinlane, interrupt, catch/raise, object flows and pins, notes.
 - **Geometry, for every example:** each arrow tip lies on the target's outline or pin, every segment is horizontal or vertical, no nodes overlap, every node stays inside its partition and region, nothing falls outside the canvas, no NaN.
 - **Renderer:** white background, black lines, escaped labels, external models (with and without supplied points), model validation, registering a new symbol.
+- **Partition dimensions:** nesting and order, required choice per dimension, notinlane, ambiguity, `lane` in definitions.
+- **Interop:** five models exported from frankgdi/activity-diagram (`examples/foreign-models.js`) convert, validate and render with their routes kept; headers, guards, joinSpec, exception pins and interrupts are mapped.
 
 The screenshot script needs Python Playwright and Chrome. It fails when an example does not behave as expected or the page logs an error. Visual quality still needs a person: `tests/index.html` lists concrete checks.
 
@@ -194,16 +199,18 @@ The screenshot script needs Python Playwright and Chrome. It fails when an examp
 ## Known limitations
 
 - The layout is a simple structured layout, not an optimiser (out of scope per the assignment). Very wide diagrams with lanes can have long horizontal edges, and edges can cross other edges. They never cross nodes in the tested examples, but this is not guaranteed in general.
-- Two `swimlanes` attributes in the same group would need multi-dimensional partitions, which are not drawn. Partitions can be nested instead.
+- Partition dimensions are drawn as nested columns (one column per used combination), the same convention as frankgdi/activity-diagram. A two-axis grid (rows × columns) is not drawn.
+- Converted foreign JSON keeps the other group's coordinates. Their layout is drawn with our symbols, so spacing can differ from our own layout.
 - `inlane` with several partitions (multiple membership) is rejected.
 - Expansion regions, parameter sets, pre/postconditions and loop nodes with setup/test/body compartments are not implemented. They are not in the assignment's list.
 - Text width comes from Arial metrics. With a different installed font, the labels can be slightly narrower or wider than the boxes were sized for.
 
 ## Integration instructions
 
-- **Use our whole pipeline:** load the nine files in `src/` in the order `text, parser, symbols, model, geometry, builder, layout, renderer, api`, then call `PrettyAD.renderFromProcessAlgebra(source, context, container)`.
+- **Use our whole pipeline:** load the files in `src/` in the order `text, parser, symbols, model, geometry, builder, layout, renderer, api` (and `interop` to accept other groups' JSON), then call `PrettyAD.renderFromProcessAlgebra(source, context, container)`.
 - **Supply your own structure or layout:** build a Diagram Model and call `PrettyAD.renderActivityDiagram(model, container)`.
   - Give only coordinates, and we route the edges. Give `points` or `waypoints` to fix the routes.
   - Call `PrettyAD.layoutDiagram(model)` first if you have structure but no coordinates.
+- **Already have positioned JSON from frankgdi/activity-diagram?** Paste it into the *Diagram model JSON* tab, or call `PrettyAD.interop.importModel(json).model` and render that.
 - **Node.js:** `const AD = require('./final-app/src/node-entry.js')`. `renderActivityDiagram` then returns SVG markup.
 - Nothing depends on the HTML pages. The renderer only needs the model and, optionally, a container element.
