@@ -1,0 +1,14 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T063232Z-P03-bc6d",
+  "event_type": "question",
+  "group_id": "I",
+  "person_id": "P03",
+  "created_at": "2026-12-04T06:32:32Z",
+  "related_events": [
+    "E-20261204T063223Z-P03-e2f2"
+  ],
+  "question_id": "Q-2",
+  "text": "C-2 final-app makes three semantic choices the instructor's text does not settle. Please confirm or ask the instructor: (1) a continuation C/© at the top level (nothing encloses it) is drawn as an Activity Final because the activity completes; (2) loop(min,max)[cond] is drawn test-first: merge -> decision [cond] -> body -> back to merge, [else] exit, bounds as the constraint {min = a, max = b} (no invented counter actions); (3) catch handler completion replaces the protected node's completion, so no edge leaves the handler and control continues from the protected node.",
+  "blocking": false
+}
