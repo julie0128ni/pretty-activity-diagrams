@@ -37,7 +37,7 @@
 
   const ACTION_KINDS = ['action', 'call', 'accept', 'acceptTime', 'send', 'raise'];
   const OBJECT_KINDS = ['object', 'centralBuffer', 'dataStore'];
-  const CONTROL_KINDS = ['initial', 'activityFinal', 'flowFinal', 'decision', 'merge', 'fork', 'join'];
+  const CONTROL_KINDS = ['initial', 'activityFinal', 'flowFinal', 'connector', 'decision', 'merge', 'fork', 'join'];
   const DEFINABLE_KINDS = ['action', 'call', 'accept', 'acceptTime', 'send', 'object', 'centralBuffer', 'dataStore'];
   const KIND_ALIASES = {
     buffer: 'centralBuffer', centralbuffer: 'centralBuffer', datastore: 'dataStore', timeEvent: 'acceptTime',
