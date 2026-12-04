@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T063642Z-P02-b8dd",
+  "event_type": "review",
+  "group_id": "I",
+  "person_id": "P02",
+  "created_at": "2026-12-04T06:36:42Z",
+  "related_events": [
+    "E-20261204T063223Z-P03-e2f2"
+  ],
+  "change_id": "C-2",
+  "verdict": "accept_with_changes",
+  "summary": "Reviewed 8271265 against the accepted baseline, assignment and Q-1. P02 terminal tokens agree with Q-1. Fix catch continuation before adopting final-app.",
+  "issues": [
+    "final-app builder catches() creates a normal exit from the protected region even if both the protected body and handler end in 0. Appending i2 after that catch creates an invalid reachable action."
+  ],
+  "tests_run": [
+    "Scope C-2 integrity scan passed; no default commands configured.",
+    "Ran python tests/run_all.py via scoped groupctl test. final-app Node 100/100, P01 Node passed, P02 browser 87/87. final-app browser blocked by missing Python Playwright.",
+    "Node model inspection from 8271265: both catch paths ending in 0 still reach i2. An activityFinal group containing i1 . C followed by i2 . C creates i1 to i2.",
+    "python tests/run_all.py [change:C-2 @ 8271265: fail, 0 passed, 0 failed]"
+  ],
+  "reviewed_commit": "827126585bd3a95b04c9737e87678f8b4d34262a",
+  "risks": [
+    "P02 ends the activity at an activityFinal group whose body ends in C. final-app allows the subsequent action. Confirm intended semantics alongside the open Q-2 assumptions."
+  ]
+}
