@@ -143,8 +143,11 @@
       return showError(err, 'model');
     }
     try {
-      const svg = AD.renderActivityDiagram(model, $('canvas'), { title: 'Activity diagram' });
-      show(AD.renderer.complete(model), svg, []);
+      // Positioned JSON from another group's renderer is converted first (src/interop.js).
+      const imported = AD.interop.importModel(model);
+      const notes = imported.format === 'pretty-activity-diagrams' ? [] : ['Converted from ' + imported.format + ' positioned JSON', ...imported.warnings];
+      const svg = AD.renderActivityDiagram(imported.model, $('canvas'), { title: 'Activity diagram' });
+      show(AD.renderer.complete(imported.model), svg, notes);
     } catch (err) {
       showError(err, 'model');
     }
@@ -187,6 +190,18 @@
   }
 
   fillExamples();
+  const foreign = AD.foreignModels || {};
+  if (Object.keys(foreign).length) {
+    const group = document.createElement('optgroup');
+    group.label = 'frankgdi/activity-diagram (converted)';
+    for (const [key, f] of Object.entries(foreign)) group.append(new Option(f.name, key));
+    $('model-sample').append(group);
+  }
+  $('model-sample').addEventListener('change', () => {
+    const key = $('model-sample').value;
+    $('model-json').value = JSON.stringify(key ? foreign[key].model : AD.examples.sampleModel, null, 2);
+    markDirty();
+  });
   $('example').addEventListener('change', loadExample);
   $('reset').addEventListener('click', loadExample);
   $('render').addEventListener('click', render);

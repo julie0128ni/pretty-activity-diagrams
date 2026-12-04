@@ -38,7 +38,11 @@
     </div>
 
     <div id="model-inputs" hidden>
-      <label for="model-json">Diagram model (positioned) — see README › Diagram Model</label>
+      <label for="model-sample">Load a sample model</label>
+      <select id="model-sample">
+        <option value="">Our sample model</option>
+      </select>
+      <label for="model-json">Diagram model (positioned) — our format, or positioned JSON from frankgdi/activity-diagram (converted automatically)</label>
       <textarea id="model-json" rows="22" spellcheck="false" autocomplete="off"></textarea>
       <button type="button" class="link" id="copy-model">Use the model of the current diagram</button>
     </div>
@@ -101,7 +105,9 @@
 <script src="src/layout.js"></script>
 <script src="src/renderer.js"></script>
 <script src="src/api.js"></script>
+<script src="src/interop.js"></script>
 <script src="examples/examples.js"></script>
+<script src="examples/foreign-models.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

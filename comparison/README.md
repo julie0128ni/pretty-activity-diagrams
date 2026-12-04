@@ -1,5 +1,7 @@
 # P01 vs P02 比較紀錄與整合決策（P03）
 
+> 三組（Group I、frankgdi、Alan0920）的比較與合併見 [three-groups.md](three-groups.md)。
+
 日期：2026-12-04　｜　比較者：P03（Potato）＋ Claude Code　｜　比較基礎：main @ 2a47a14（P01 = `candidates/P01/activity-renderer` V13，P02 = C-1 `candidates/P02/activity-diagram-renderer` V3.5）
 
 ## 1. 方法（可重現）

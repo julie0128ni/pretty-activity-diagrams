@@ -9,6 +9,8 @@
  *                   own partition, regions contain their members, no NaN.
  * 4. Renderer     — SVG output, external Diagram Models, model validation,
  *                   registering a new symbol without touching other modules.
+ * 5. Dimensions   — several named swimlanes[...] in one group (partition dimensions).
+ * 6. Interop      — positioned JSON from frankgdi/activity-diagram (src/interop.js).
  */
 'use strict';
 const path = require('path');
@@ -277,6 +279,76 @@ test('every registered UML kind can be drawn', () => {
   const nodes = AD.symbols.kinds().filter((k) => k !== 'testDiamondAction').map((kind, i) => ({ id: 'k' + i, kind, label: kind, x: 120, y: 60 + i * 80 }));
   const svg = AD.renderActivityDiagram({ nodes, edges: [] });
   for (const n of nodes) assert(svg.includes(`data-kind="${n.kind}"`), n.kind);
+});
+
+// ---------------- 5. partition dimensions ----------------
+const DIMS = '([swimlanes["Role": "Customer", "Warehouse"], swimlanes["Phase": "Planning", "Delivery"]]: ';
+test('two named swimlanes in one group become nested partition dimensions', () => {
+  const m = build(DIMS + '([inlane["Role": "Warehouse"], inlane["Phase": "Delivery"]]: i1 . C) >> ([inlane["Role": "Customer"], inlane["Phase": "Planning"]]: i2 . C))');
+  const label = (id) => m.partitions.find((p) => p.id === id).label;
+  const roots = m.partitions.filter((p) => !p.parent).map((p) => p.label);
+  assert(roots.join() === 'Role: Customer,Role: Warehouse', 'declaration order, not first use: ' + roots.join());
+  const leaves = m.partitions.filter((p) => !m.partitions.some((q) => q.parent === p.id));
+  assert(leaves.map((p) => `${label(p.parent)} / ${p.label}`).join() === 'Role: Customer / Phase: Planning,Role: Warehouse / Phase: Delivery', 'only used combinations');
+  const i1 = m.nodes.find((n) => n.interaction === 'i1');
+  assert(label(i1.lane) === 'Phase: Delivery' && label(m.partitions.find((p) => p.id === i1.lane).parent) === 'Role: Warehouse');
+});
+test('dimensions: an action must choose a partition in every dimension', () => throwsMatching(() => build(DIMS + '([inlane["Role": "Customer"]]: i1 . C))'), /dimension "Phase"/));
+test('dimensions: each swimlanes[...] must be named', () => throwsMatching(() => build('([swimlanes["A", "B"], swimlanes["Phase": "P", "Q"]]: i1 . C)'), /name each one/));
+test('dimensions: notinlane leaves exactly one partition', () => {
+  const m = build(DIMS + '([notinlane["Role": "Customer"], inlane["Planning"]]: i1 . C))');
+  const lane = m.partitions.find((p) => p.id === m.nodes.find((n) => n.interaction === 'i1').lane);
+  assert(m.partitions.find((p) => p.id === lane.parent).label === 'Role: Warehouse');
+});
+test('dimensions: inlane and notinlane on the same partition are rejected', () => throwsMatching(() => build(DIMS + '([inlane["Customer"]]: ([notinlane["Customer"], inlane["Planning"]]: i1 . C)))'), /same partition/));
+test('dimensions: a name used in two dimensions must be qualified', () => throwsMatching(() => build('([swimlanes["Team": "A", "B"], swimlanes["Site": "A", "C"]]: ([inlane["A"]]: i1 . C))'), /ambiguous/));
+test('dimensions: "lane" in a definition selects the partition of its dimension', () => {
+  const m = build(DIMS + '([inlane["Phase": "Delivery"]]: i1 . C))', { interactions: { i1: { label: 'Ship', lane: 'Warehouse' } } });
+  const lane = m.partitions.find((p) => p.id === m.nodes.find((n) => n.interaction === 'i1').lane);
+  assert(lane.label === 'Phase: Delivery');
+  assert(m.partitions.find((p) => p.id === lane.parent).label === 'Role: Warehouse');
+});
+
+// ---------------- 6. interop: frankgdi/activity-diagram positioned JSON ----------------
+require(path.join(__dirname, '..', 'src', 'interop.js'));
+require(path.join(__dirname, '..', 'examples', 'foreign-models.js'));
+for (const [key, f] of Object.entries(AD.foreignModels)) {
+  test(`interop ${key} (${f.name}) converts, validates and renders`, () => {
+    const r = AD.interop.importModel(f.model);
+    assert(r.format === 'frankgdi/activity-diagram');
+    const errors = AD.model.validateModel(r.model, { positioned: true });
+    assert(!errors.length, errors.join('; '));
+    assert(r.model.nodes.length === f.model.nodes.length && r.model.edges.length === f.model.edges.length, 'every node and edge kept');
+    for (const e of r.model.edges) {
+      const src = f.model.edges[Number(e.id.slice(1)) - 1];
+      assert(JSON.stringify(e.points) === JSON.stringify(src.points), 'their route is kept');
+    }
+    const svg = AD.renderer.renderSVG(r.model);
+    assert(svg.startsWith('<svg') && !/NaN|undefined/.test(svg));
+  });
+}
+test('interop: named-dimension headers become nested partitions', () => {
+  const m = AD.interop.fromFrankModel(AD.foreignModels.frank15.model).model;
+  const roots = m.partitions.filter((p) => !p.parent);
+  assert(roots.map((p) => p.label).join() === 'Role: Customer,Role: Warehouse');
+  const wh = roots[1];
+  assert(m.partitions.filter((p) => p.parent === wh.id).map((p) => p.label).join() === 'Phase: Planning,Phase: Delivery');
+});
+test('interop: guards, joinSpec, exception pins and interrupt edges are mapped', () => {
+  const m13 = AD.interop.fromFrankModel(AD.foreignModels.frank13.model).model;
+  assert(m13.edges.some((e) => e.guard === '[available]'), 'guard');
+  const m10 = AD.interop.fromFrankModel(AD.foreignModels.frank10.model).model;
+  const ex = m10.edges.find((e) => e.kind === 'exception');
+  assert(ex && ex.targetPin && m10.nodes.find((n) => n.id === ex.target).pins.some((p) => p.id === ex.targetPin && p.role === 'exception'), 'exception pin');
+  assert(m10.nodes.some((n) => n.kind === 'raise' && /^raise /.test(n.label)), 'raise label');
+  const m09 = AD.interop.fromFrankModel(AD.foreignModels.frank09.model).model;
+  assert(m09.edges.some((e) => e.kind === 'interrupt') && m09.regions[0].kind === 'interruptible' && m09.regions[0].members.length === 2);
+});
+test('interop: our own Diagram Model passes through unchanged', () => {
+  const r = AD.interop.importModel(AD.examples.sampleModel);
+  assert(r.format === 'pretty-activity-diagrams' && r.model === AD.examples.sampleModel);
+  assert(!AD.interop.isFrankModel(AD.examples.sampleModel));
+  throwsMatching(() => AD.interop.fromFrankModel({ nodes: [{ id: 'a', type: 'hexagon', x: 1, y: 1 }], edges: [] }), /unknown type/);
 });
 
 // ---------------- report ----------------
