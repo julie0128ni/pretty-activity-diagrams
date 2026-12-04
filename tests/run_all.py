@@ -6,8 +6,8 @@ Runs, from the repository root, without a shell:
   3. P01 candidate tests           node test.js   (in candidates/P01/activity-renderer)
   4. P02 candidate browser tests   python candidates/P02/activity-diagram-renderer/tests/browser_smoke.py
 
-Browser checks need Chrome and Python Playwright. Without Playwright they are reported as
-SKIPPED (not passed) with the reason; the Node checks still run. Exit code is non-zero if any
+Step 2 needs Chrome and Python Playwright; without Playwright it is reported as SKIPPED (not
+passed) with the reason. Step 4 needs only Chrome or Edge. Exit code is non-zero if any
 step that ran failed.
 """
 import importlib.util
@@ -27,7 +27,8 @@ def main():
             ("final-app node tests", ["node", "final-app/tests/run-tests.js"], ROOT, False),
             ("final-app browser examples", [sys.executable, "final-app/tests/screenshot_examples.py", shots], ROOT, True),
             ("P01 candidate tests", ["node", "test.js"], ROOT / "candidates/P01/activity-renderer", False),
-            ("P02 candidate browser tests", [sys.executable, "candidates/P02/activity-diagram-renderer/tests/browser_smoke.py"], ROOT, True),
+            # P02's smoke test drives installed Chrome/Edge directly; it does not need Playwright.
+            ("P02 candidate browser tests", [sys.executable, "candidates/P02/activity-diagram-renderer/tests/browser_smoke.py"], ROOT, False),
         ]
         has_playwright = importlib.util.find_spec("playwright") is not None
         failed, skipped = [], []
