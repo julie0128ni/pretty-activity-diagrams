@@ -214,3 +214,16 @@ The screenshot script needs Python Playwright and Chrome. It fails when an examp
 - **Already have positioned JSON from frankgdi/activity-diagram?** Paste it into the *Diagram model JSON* tab, or call `PrettyAD.interop.importModel(json).model` and render that.
 - **Node.js:** `const AD = require('./final-app/src/node-entry.js')`. `renderActivityDiagram` then returns SVG markup.
 - Nothing depends on the HTML pages. The renderer only needs the model and, optionally, a container element.
+
+### Static diagram label wrapping
+
+Long identifiers without spaces are split in a forward pass using the same
+integer font advances as textWidth. A single character wider than the available
+space occupies its own line. Supplementary CJK code points stay intact.
+This does not guarantee that multi-code-point grapheme clusters stay together.
+
+Run node final-app/tests/run-tests.js from the repository root for 128 checks,
+including a 10,001-character identifier and a narrow supplementary CJK label.
+Run python tests/run_all.py with Python Playwright and Chrome for the full suite.
+There is no compilation step. Optional TypeScript 5 checkJs analysis of the
+application scripts reports existing typing errors and is not a passing check.

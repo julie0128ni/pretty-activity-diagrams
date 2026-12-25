@@ -44,7 +44,7 @@
   function wrapText(text, maxWidth, size) {
     const lines = [];
     for (const paragraph of String(text == null ? '' : text).split('\n')) {
-      const tokens = paragraph.match(/\s+|[⺀-￿]|[^\s⺀-￿]+/g) || [''];
+      const tokens = paragraph.match(/\s+|[⺀-\u{10FFFF}]|[^\s⺀-\u{10FFFF}]+/gu) || [''];
       let current = '';
       let space = false;
       for (const token of tokens) {
@@ -57,12 +57,21 @@
         } else {
           current = candidate;
         }
-        while (textWidth(current, size) > maxWidth && Array.from(current).length > 1) {
-          const chars = Array.from(current);
-          let k = chars.length - 1;
-          while (k > 1 && textWidth(chars.slice(0, k).join(''), size) > maxWidth) k--;
-          lines.push(chars.slice(0, k).join(''));
-          current = chars.slice(k).join('');
+        if (textWidth(current, size) > maxWidth) {
+          // Measure an unbroken identifier once from left to right in font units.
+          const word = current;
+          current = '';
+          let units = 0;
+          for (const ch of word) {
+            const advance = charWidth(ch);
+            if (current && ((units + advance) * size) / 1000 > maxWidth) {
+              lines.push(current);
+              current = '';
+              units = 0;
+            }
+            current += ch;
+            units += advance;
+          }
         }
       }
       lines.push(current);
