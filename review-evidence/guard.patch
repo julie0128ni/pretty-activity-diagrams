@@ -1,0 +1,25 @@
+--- a/public/activity-lib/pad/renderer.js
++++ b/public/activity-lib/pad/renderer.js
+@@ -322,6 +322,22 @@
+           stroke:'#64748b','stroke-dasharray':'3 3','data-annotation-for':e.id})+'/>');
+       }
+       for (const l of edgeLabels(e)) {
++        // A detour can share its first segment with the straight alternative.
++        // Put its guard outside the first separate vertical leg.
++        if (e.guard && l.text === e.guard && e.points.length >= 4) {
++          const [a,b,c,d] = e.points;
++          const side = Math.sign(c[0] - b[0]);
++          if (side && a[0] === b[0] && b[1] === c[1] && c[0] === d[0] &&
++              Math.abs(d[1] - c[1]) >= 30 && m.edges.some(other =>
++                other !== e && other.guard && other.source === e.source &&
++                other.points.length === 2 && other.points[0][0] === a[0] &&
++                other.points[0][1] === a[1] && other.points[1][0] === a[0] &&
++                (other.points[1][1] - a[1]) * (b[1] - a[1]) > 0)) {
++            l.x = c[0] + side * 7;
++            l.y = (c[1] + d[1]) / 2;
++            l.anchor = side > 0 ? 'start' : 'end';
++          }
++        }
+         const label = text(l.x, l.y, l.text, { size: STYLE.labelSize, anchor: l.anchor, halo: true });
+         if (l.selection) labelParts.push('<g '+attrs({'data-selection-edge':e.id})+'>'+label+'</g>');
+         else labelParts.push(l.transformation ? `<g ${attrs({ 'data-transformation-edge': e.id })}>${label}</g>` : label);

@@ -1,0 +1,20 @@
+bce9302
+0 [
+  'i1', '',   'i3',
+  '',   'i2', '',
+  ''
+]
+C [ 'i1', '', 'i3', 'i2', '', '' ]
+["\ud840","\udc00","A"]
+7eb44e1
+0 Unreachable process: something follows a flow that has already terminated (0, ◉ or raise). Use C to continue instead.
+C [ 'i1', '', 'i3', 'i2', '', 'C' ]
+["\ud840","\udc00","A"]
+570edd5
+0 Unreachable process: something follows a flow that has already terminated (0, ◉ or raise). Use C to continue instead.
+C [ 'i1', '', 'i3', 'i2', '', 'C' ]
+["\ud840","\udc00","A"]
+d818545
+0 Unreachable process: something follows a flow that has already terminated (0, ◉ or raise). Use C to continue instead.
+C [ 'i1', '', 'i3', 'i2', '', 'C' ]
+["𠀀","A"]

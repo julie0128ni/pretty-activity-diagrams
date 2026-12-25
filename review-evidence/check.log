@@ -1,0 +1,34 @@
+6813f9f 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 17 ellipsis
+inspect 18 ellipsis
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+f748279 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 13 [['[approved]', '[rejected]']]
+inspect 17 [['[paid]', '[unpaid]']]
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+personal 30 valid, 4 rejected, 14 appendix inputs matched
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed

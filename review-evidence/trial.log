@@ -1,0 +1,68 @@
+
+> uml-behavioral-diagram-stage2@2.0.0 test
+> vitest run tests/activity
+
+
+ RUN  v3.2.7 <SNAPSHOT_ROOT>/trial
+
+ ✓ tests/activity/semanticFoundation.test.js (9 tests) 245ms
+ ✓ tests/activity/actionParameters.test.js (4 tests) 295ms
+ ✓ tests/activity/combinedJoinFork.test.js (10 tests) 428ms
+ ✓ tests/activity/semanticInterrupt.test.js (35 tests) 331ms
+ ✓ tests/activity/ghipScenarios.test.js (5 tests) 482ms
+ ✓ tests/activity/hierarchy.test.js (28 tests) 496ms
+   ✓ maximal regions match exhaustive subset validation on small cyclic mixed-flow graphs  333ms
+ ✓ tests/activity/semanticEditing.test.js (41 tests) 547ms
+ ✓ tests/activity/structuralLinkActions.test.js (11 tests) 438ms
+ ✓ tests/activity/semanticTransformation.test.js (5 tests) 478ms
+ ✓ tests/activity/semanticDecisionInput.test.js (4 tests) 484ms
+ ✓ tests/activity/phase4.test.js (15 tests) 560ms
+ ✓ tests/activity/semanticGuiEditing.test.js (15 tests) 640ms
+ ✓ tests/activity/semanticNestedRegions.test.js (16 tests) 733ms
+ ✓ tests/activity/semanticPersistence.test.js (21 tests) 680ms
+ ✓ tests/activity/semanticFlowRates.test.js (24 tests) 776ms
+ ✓ tests/activity/parallelBranches.test.js (19 tests) 865ms
+ ✓ tests/activity/semanticBranches.test.js (13 tests) 1098ms
+   ✓ C branch identities > round trips supported library examples including bypass and par (smart)  301ms
+ ✓ tests/activity/conditional.test.js (26 tests) 1107ms
+ ✓ tests/activity/semanticData.test.js (27 tests) 1331ms
+ ✓ tests/activity/semanticPartitions.test.js (39 tests) 1600ms
+stdout | tests/activity/semanticIntegration.test.js > D: production regression across all existing PrettyAD examples
+Activity production example routes {"smart":{"semantic":3,"branches":9,"partitions":7,"data":3,"legacy":8},"structured":{"semantic":3,"branches":9,"partitions":7,"data":3,"legacy":8}}
+
+ ✓ tests/activity/semanticIntegration.test.js (97 tests) 1811ms
+ ✓ tests/activity/edgeWeight.test.js (8 tests) 352ms
+ ✓ tests/activity/interruptGeometry.test.js (14 tests) 75ms
+ ✓ tests/activity/phase5.test.js (11 tests) 174ms
+ ✓ tests/activity/strictSequence.test.js (9 tests) 315ms
+ ✓ tests/activity/semanticSelection.test.js (6 tests) 362ms
+ ✓ tests/activity/semanticActions.test.js (7 tests) 271ms
+ ✓ tests/activity/parameterDeclaration.test.js (18 tests) 385ms
+ ✓ tests/activity/continuationBinding.test.js (9 tests) 335ms
+ ✓ tests/activity/explicitFork.test.js (7 tests) 335ms
+ ✓ tests/activity/loopControl.test.js (7 tests) 436ms
+ ✓ tests/activity/objectStore.test.js (6 tests) 352ms
+ ✓ tests/activity/structuredActivity.test.js (11 tests) 667ms
+ ✓ tests/activity/processAlgebra.test.js (38 tests) 349ms
+ ✓ tests/activity/scenarioDataRate.test.js (4 tests) 498ms
+ ✓ tests/activity/expansionCollections.test.js (6 tests) 582ms
+ ✓ tests/activity/phase3Control.test.js (11 tests) 601ms
+   ✓ generates one root and one nested entry, never cloning on fresh projection  322ms
+ ✓ tests/activity/expansionBindings.test.js (6 tests) 577ms
+   ✓ items preserves both bindings and stable flow IDs through model-only regeneration  313ms
+ ✓ tests/activity/decisionBypass.test.js (9 tests) 370ms
+ ✓ tests/activity/phase3Contracts.test.js (11 tests) 889ms
+ ✓ tests/activity/edgeProbability.test.js (11 tests) 191ms
+ ✓ tests/activity/activityParameters.test.js (6 tests) 200ms
+ ✓ tests/activity/acceptEvent.test.js (5 tests) 87ms
+ ✓ tests/activity/i1.test.js (1 test) 26ms
+ ✓ tests/activity/edgeConstraint.test.js (5 tests) 89ms
+ ✓ tests/activity/structuredLoop.test.js (12 tests) 220ms
+ ✓ tests/activity/prettyLayout.test.js (3 tests) 19ms
+ ✓ tests/activity/bcCompatibility.test.js (4 tests) 142ms
+ ✓ tests/activity/wrapperNotes.test.js (2 tests) 72ms
+
+ Test Files  49 passed (49)
+      Tests  711 passed (711)
+   Start at  23:05:23
+   Duration  7.20s (transform 6.07s, setup 0ms, collect 40.93s, tests 24.40s, environment 45ms, prepare 19.76s)

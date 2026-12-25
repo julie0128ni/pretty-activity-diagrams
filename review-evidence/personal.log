@@ -1,0 +1,19 @@
+== final-app node tests: node final-app/tests/run-tests.js
+   All 128 tests passed.
+   -> PASS
+== final-app browser examples: python final-app/tests/screenshot_examples.py <TEMP_SCREENSHOTS>
+   PASS Mixed operators without parentheses: Cannot draw the diagram
+   PASS Sequence-diagram syntax: Cannot draw the diagram
+   PASS Fork without join: Cannot draw the diagram
+   34/34 examples as expected; screenshots in <TEMP_SCREENSHOTS>
+   -> PASS
+== P01 candidate tests: node test.js
+   PASS V12 exception ([catch["Error": i4 . C]]: (i1 . C) alt [ok,error] (i2 . raise["Error"])) >> i3 . C
+   PASS V12 exception i1 . raise["Uncaught"]
+   PASS V12 explicit exception names and propagation
+   PASS V13 structured entry and exception values
+   -> PASS
+== P02 candidate browser tests: python candidates/P02/activity-diagram-renderer/tests/browser_smoke.py
+   87/87 checks passed. All 12 examples, invalid input, sequential flow and symbol gallery passed.
+   -> PASS
+ALL PASSED

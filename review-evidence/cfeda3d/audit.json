@@ -1,0 +1,6679 @@
+[
+ {
+  "name": "T1 Basic sequential flow",
+  "pa": "i1 . i2 . i3 . ◉",
+  "category": "1 · Basic actions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Receive Order",
+     "x": 94.9405,
+     "y": 132,
+     "w": 111.798,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Validate Payment",
+     "x": 94.9405,
+     "y": 212,
+     "w": 129.881,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Ship Product",
+     "x": 94.9405,
+     "y": 292,
+     "w": 102.425,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 94.9405,
+     "y": 364,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "initial",
+     "label": "",
+     "x": 94.9405,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       94.9405,
+       312
+      ],
+      [
+       94.9405,
+       352
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       94.9405,
+       232
+      ],
+      [
+       94.9405,
+       272
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       94.9405,
+       152
+      ],
+      [
+       94.9405,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n5",
+     "target": "n1",
+     "points": [
+      [
+       94.9405,
+       72
+      ],
+      [
+       94.9405,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Receive Order",
+   "Validate Payment",
+   "Ship Product"
+  ]
+ },
+ {
+  "name": "Sequence continuing into the enclosing process (C)",
+  "pa": "i1 . i2 . i3 . C",
+  "category": "1 · Basic actions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Receive Order",
+     "x": 114.798,
+     "y": 132,
+     "w": 111.798,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Validate Payment of the Customer Order with the Bank",
+     "x": 114.798,
+     "y": 226,
+     "w": 169.596,
+     "h": 68,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Ship Product",
+     "x": 114.798,
+     "y": 320,
+     "w": 102.425,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "initial",
+     "label": "",
+     "x": 114.798,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "connector",
+     "label": "C",
+     "x": 114.798,
+     "y": 392,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       114.798,
+       260
+      ],
+      [
+       114.798,
+       300
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       114.798,
+       152
+      ],
+      [
+       114.798,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       114.798,
+       72
+      ],
+      [
+       114.798,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       114.798,
+       340
+      ],
+      [
+       114.798,
+       380
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Receive Order",
+   "Validate Payment of the",
+   "Customer Order with the",
+   "Bank",
+   "Ship Product",
+   "C"
+  ]
+ },
+ {
+  "name": "T2 Alternative branches",
+  "pa": "i1 . (\n  ((i2 . C) alt (i3 . C))\n  >>\n  (i4 . ◉)\n)",
+  "category": "2 · Decisions and loops",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Check Stock",
+     "x": 169.59075,
+     "y": 132,
+     "w": 100.969,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Reserve Items",
+     "x": 85.899,
+     "y": 292,
+     "w": 111.798,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Back-order Items",
+     "x": 253.2825,
+     "y": 292,
+     "w": 126.969,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "decision",
+     "label": "",
+     "x": 169.59075,
+     "y": 206,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "merge",
+     "label": "",
+     "x": 169.59075,
+     "y": 366,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "action",
+     "label": "Confirm Order",
+     "x": 169.59075,
+     "y": 440,
+     "w": 110.342,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 169.59075,
+     "y": 512,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "initial",
+     "label": "",
+     "x": 169.59075,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n4",
+     "target": "n2",
+     "points": [
+      [
+       155.59075,
+       206
+      ],
+      [
+       85.90075000000002,
+       206
+      ],
+      [
+       85.90075000000002,
+       272
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n4",
+     "target": "n3",
+     "points": [
+      [
+       183.59075,
+       206
+      ],
+      [
+       253.28075,
+       206
+      ],
+      [
+       253.28075,
+       272
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n5",
+     "points": [
+      [
+       85.90075000000002,
+       312
+      ],
+      [
+       85.90075000000002,
+       366
+      ],
+      [
+       155.59075,
+       366
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       253.28075,
+       312
+      ],
+      [
+       253.28075,
+       366
+      ],
+      [
+       183.59075,
+       366
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n6",
+     "target": "n7",
+     "points": [
+      [
+       169.59075,
+       460
+      ],
+      [
+       169.59075,
+       500
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n5",
+     "target": "n6",
+     "points": [
+      [
+       169.59075,
+       380
+      ],
+      [
+       169.59075,
+       420
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       169.59075,
+       152
+      ],
+      [
+       169.59075,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n8",
+     "target": "n1",
+     "points": [
+      [
+       169.59075,
+       72
+      ],
+      [
+       169.59075,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Check Stock",
+   "Reserve Items",
+   "Back-order Items",
+   "Confirm Order"
+  ]
+ },
+ {
+  "name": "T3 Guarded alternative",
+  "pa": "(i1 . C) alt [approved, rejected] (i2 . C)",
+  "category": "2 · Decisions and loops",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Approve Request",
+     "x": 94.219,
+     "y": 212,
+     "w": 128.438,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Reject Request",
+     "x": 264.87199999999996,
+     "y": 212,
+     "w": 116.868,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "decision",
+     "label": "",
+     "x": 179.5455,
+     "y": 126,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "merge",
+     "label": "",
+     "x": 179.5455,
+     "y": 286,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "initial",
+     "label": "",
+     "x": 179.5455,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "connector",
+     "label": "C",
+     "x": 179.5455,
+     "y": 352,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n1",
+     "points": [
+      [
+       165.5455,
+       126
+      ],
+      [
+       94.2155,
+       126
+      ],
+      [
+       94.2155,
+       192
+      ]
+     ],
+     "guard": "[approved]"
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n2",
+     "points": [
+      [
+       193.5455,
+       126
+      ],
+      [
+       264.8755,
+       126
+      ],
+      [
+       264.8755,
+       192
+      ]
+     ],
+     "guard": "[rejected]"
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       94.2155,
+       232
+      ],
+      [
+       94.2155,
+       286
+      ],
+      [
+       165.5455,
+       286
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n2",
+     "target": "n4",
+     "points": [
+      [
+       264.8755,
+       232
+      ],
+      [
+       264.8755,
+       286
+      ],
+      [
+       193.5455,
+       286
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n5",
+     "target": "n3",
+     "points": [
+      [
+       179.5455,
+       72
+      ],
+      [
+       179.5455,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n4",
+     "target": "n6",
+     "points": [
+      [
+       179.5455,
+       300
+      ],
+      [
+       179.5455,
+       340
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Approve Request",
+   "Reject Request",
+   "C",
+   "[approved]",
+   "[rejected]"
+  ]
+ },
+ {
+  "name": "Loop with bounds and guard",
+  "pa": "i1 . C >> (loop(1,3)[retry]: i2 . i3 . C) >> i4 . C",
+  "category": "2 · Decisions and loops",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Open Connection",
+     "x": 139.392,
+     "y": 132,
+     "w": 129.166,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Send Request",
+     "x": 139.392,
+     "y": 374,
+     "w": 110.381,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Wait for Reply",
+     "x": 139.392,
+     "y": 454,
+     "w": 109.627,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "merge",
+     "label": "",
+     "x": 139.392,
+     "y": 206,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "decision",
+     "label": "",
+     "x": 139.392,
+     "y": 274,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "action",
+     "label": "Close Connection",
+     "x": 139.392,
+     "y": 552,
+     "w": 130.596,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "initial",
+     "label": "",
+     "x": 139.392,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "connector",
+     "label": "C",
+     "x": 139.392,
+     "y": 624,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       139.392,
+       394
+      ],
+      [
+       139.392,
+       434
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       139.392,
+       220
+      ],
+      [
+       139.392,
+       260
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n5",
+     "target": "n2",
+     "points": [
+      [
+       139.392,
+       288
+      ],
+      [
+       139.392,
+       354
+      ]
+     ],
+     "guard": "[retry]",
+     "constraint": "{min = 1, max = 3}"
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       84.57849999999999,
+       454
+      ],
+      [
+       62.202,
+       454
+      ],
+      [
+       62.202,
+       206
+      ],
+      [
+       125.392,
+       206
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       139.392,
+       152
+      ],
+      [
+       139.392,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n5",
+     "target": "n6",
+     "points": [
+      [
+       153.392,
+       274
+      ],
+      [
+       226.692,
+       274
+      ],
+      [
+       226.692,
+       514
+      ],
+      [
+       139.392,
+       514
+      ],
+      [
+       139.392,
+       532
+      ]
+     ],
+     "guard": "[else]"
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n7",
+     "target": "n1",
+     "points": [
+      [
+       139.392,
+       72
+      ],
+      [
+       139.392,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n6",
+     "target": "n8",
+     "points": [
+      [
+       139.392,
+       572
+      ],
+      [
+       139.392,
+       612
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Open Connection",
+   "Send Request",
+   "Wait for Reply",
+   "Close Connection",
+   "C",
+   "[retry]",
+   "{min = 1, max = 3}",
+   "[else]"
+  ]
+ },
+ {
+  "name": "Decision with an empty branch",
+  "pa": "i1 . ((i2 . C) alt [gift wrap, no wrap] C) >> i3 . C",
+  "category": "2 · Decisions and loops",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Pick Items",
+     "x": 132,
+     "y": 132,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Wrap Gift",
+     "x": 78,
+     "y": 292,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "decision",
+     "label": "",
+     "x": 132,
+     "y": 206,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "merge",
+     "label": "",
+     "x": 132,
+     "y": 366,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Pack Parcel",
+     "x": 132,
+     "y": 440,
+     "w": 97.355,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "initial",
+     "label": "",
+     "x": 132,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "connector",
+     "label": "C",
+     "x": 132,
+     "y": 512,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n2",
+     "points": [
+      [
+       118,
+       206
+      ],
+      [
+       78,
+       206
+      ],
+      [
+       78,
+       272
+      ]
+     ],
+     "guard": "[gift wrap]"
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n2",
+     "target": "n4",
+     "points": [
+      [
+       78,
+       312
+      ],
+      [
+       78,
+       366
+      ],
+      [
+       118,
+       366
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       146,
+       206
+      ],
+      [
+       186,
+       206
+      ],
+      [
+       186,
+       366
+      ],
+      [
+       146,
+       366
+      ]
+     ],
+     "guard": "[no wrap]"
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n1",
+     "target": "n3",
+     "points": [
+      [
+       132,
+       152
+      ],
+      [
+       132,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       132,
+       380
+      ],
+      [
+       132,
+       420
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n6",
+     "target": "n1",
+     "points": [
+      [
+       132,
+       72
+      ],
+      [
+       132,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n5",
+     "target": "n7",
+     "points": [
+      [
+       132,
+       460
+      ],
+      [
+       132,
+       500
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Pick Items",
+   "Wrap Gift",
+   "Pack Parcel",
+   "C",
+   "[gift wrap]",
+   "[no wrap]"
+  ]
+ },
+ {
+  "name": "T4 Parallel execution",
+  "pa": "((i1 . C) par (i2 . C))\n>>\n(i3 . ◉)",
+  "category": "3 · Concurrency",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Prepare Invoice",
+     "x": 89.5195,
+     "y": 178,
+     "w": 119.039,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Pack Items",
+     "x": 245.039,
+     "y": 178,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "fork",
+     "label": "",
+     "x": 167.27925,
+     "y": 115,
+     "w": 203.5195,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "join",
+     "label": "",
+     "x": 167.27925,
+     "y": 241,
+     "w": 203.5195,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Dispatch Order",
+     "x": 167.27925,
+     "y": 304,
+     "w": 115.412,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 167.27925,
+     "y": 376,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "initial",
+     "label": "",
+     "x": 167.27925,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n1",
+     "points": [
+      [
+       89.51925,
+       118
+      ],
+      [
+       89.51925,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n2",
+     "points": [
+      [
+       245.03924999999998,
+       118
+      ],
+      [
+       245.03924999999998,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       89.51925,
+       198
+      ],
+      [
+       89.51925,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n2",
+     "target": "n4",
+     "points": [
+      [
+       245.03924999999998,
+       198
+      ],
+      [
+       245.03924999999998,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n5",
+     "target": "n6",
+     "points": [
+      [
+       167.27925,
+       324
+      ],
+      [
+       167.27925,
+       364
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       167.27925,
+       244
+      ],
+      [
+       167.27925,
+       284
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n7",
+     "target": "n3",
+     "points": [
+      [
+       167.27925,
+       72
+      ],
+      [
+       167.27925,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Prepare Invoice",
+   "Pack Items",
+   "Dispatch Order"
+  ]
+ },
+ {
+  "name": "T5 Fork and join (3 branches)",
+  "pa": "fork(i1 . C, i2 . C, i3 . C)\n>>\njoin\n>>\n(i4 . ◉)",
+  "category": "3 · Concurrency",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Book Flight",
+     "x": 78,
+     "y": 178,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Book Hotel",
+     "x": 222,
+     "y": 178,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Rent Car",
+     "x": 366,
+     "y": 178,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "fork",
+     "label": "",
+     "x": 222,
+     "y": 115,
+     "w": 336,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "join",
+     "label": "",
+     "x": 222,
+     "y": 241,
+     "w": 336,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "action",
+     "label": "Send Itinerary",
+     "x": 222,
+     "y": 304,
+     "w": 108.925,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 222,
+     "y": 376,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "initial",
+     "label": "",
+     "x": 222,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       78,
+       118
+      ],
+      [
+       78,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n4",
+     "target": "n2",
+     "points": [
+      [
+       222,
+       118
+      ],
+      [
+       222,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n3",
+     "points": [
+      [
+       366,
+       118
+      ],
+      [
+       366,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n6",
+     "target": "n7",
+     "points": [
+      [
+       222,
+       324
+      ],
+      [
+       222,
+       364
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n1",
+     "target": "n5",
+     "points": [
+      [
+       78,
+       198
+      ],
+      [
+       78,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n2",
+     "target": "n5",
+     "points": [
+      [
+       222,
+       198
+      ],
+      [
+       222,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       366,
+       198
+      ],
+      [
+       366,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n5",
+     "target": "n6",
+     "points": [
+      [
+       222,
+       244
+      ],
+      [
+       222,
+       284
+      ]
+     ]
+    },
+    {
+     "id": "e9",
+     "kind": "control",
+     "source": "n8",
+     "target": "n4",
+     "points": [
+      [
+       222,
+       72
+      ],
+      [
+       222,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Book Flight",
+   "Book Hotel",
+   "Rent Car",
+   "Send Itinerary"
+  ]
+ },
+ {
+  "name": "T6 Conditional join",
+  "pa": "fork(i1 . C, i2 . C)\n>>\njoin[ready]\n>>\n(i3 . ◉)",
+  "category": "3 · Concurrency",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Warm Up Engine",
+     "x": 93.4845,
+     "y": 178,
+     "w": 126.969,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Load Cargo",
+     "x": 252.969,
+     "y": 178,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "fork",
+     "label": "",
+     "x": 173.22674999999998,
+     "y": 115,
+     "w": 207.4845,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "join",
+     "label": "",
+     "x": 173.22674999999998,
+     "y": 241,
+     "w": 207.4845,
+     "h": 6,
+     "joinSpec": "ready",
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Depart",
+     "x": 173.22674999999998,
+     "y": 304,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 173.22674999999998,
+     "y": 376,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "initial",
+     "label": "",
+     "x": 173.22674999999998,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n1",
+     "points": [
+      [
+       93.48674999999999,
+       118
+      ],
+      [
+       93.48674999999999,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n2",
+     "points": [
+      [
+       252.96675,
+       118
+      ],
+      [
+       252.96675,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n5",
+     "target": "n6",
+     "points": [
+      [
+       173.22674999999998,
+       324
+      ],
+      [
+       173.22674999999998,
+       364
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       93.48674999999999,
+       198
+      ],
+      [
+       93.48674999999999,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n2",
+     "target": "n4",
+     "points": [
+      [
+       252.96675,
+       198
+      ],
+      [
+       252.96675,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       173.22674999999998,
+       244
+      ],
+      [
+       173.22674999999998,
+       284
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n7",
+     "target": "n3",
+     "points": [
+      [
+       173.22674999999998,
+       72
+      ],
+      [
+       173.22674999999998,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Warm Up Engine",
+   "Load Cargo",
+   "{joinSpec = ready}",
+   "Depart"
+  ]
+ },
+ {
+  "name": "T13 Nested expressions",
+  "pa": "i1 . (\n  ((i2 . C) alt (i3 . C))\n  >>\n  ((i4 . C) par (i5 . C))\n  >>\n  (i6 . ◉)\n)",
+  "category": "3 · Concurrency",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Receive Order",
+     "x": 156.77925000000002,
+     "y": 132,
+     "w": 111.798,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Pay by Card",
+     "x": 79.763,
+     "y": 292,
+     "w": 99.526,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Pay by Invoice",
+     "x": 233.7955,
+     "y": 292,
+     "w": 112.539,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "decision",
+     "label": "",
+     "x": 156.77925000000002,
+     "y": 206,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "merge",
+     "label": "",
+     "x": 156.77925000000002,
+     "y": 366,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "action",
+     "label": "Pack Items",
+     "x": 84.77925000000002,
+     "y": 486,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "action",
+     "label": "Print Label",
+     "x": 228.77925000000002,
+     "y": 486,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "fork",
+     "label": "",
+     "x": 156.77925000000002,
+     "y": 423,
+     "w": 192,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n9",
+     "kind": "join",
+     "label": "",
+     "x": 156.77925000000002,
+     "y": 549,
+     "w": 192,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n10",
+     "kind": "action",
+     "label": "Ship Parcel",
+     "x": 156.77925000000002,
+     "y": 612,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n11",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 156.77925000000002,
+     "y": 684,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n12",
+     "kind": "initial",
+     "label": "",
+     "x": 156.77925000000002,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n4",
+     "target": "n2",
+     "points": [
+      [
+       142.77925000000002,
+       206
+      ],
+      [
+       79.75925000000001,
+       206
+      ],
+      [
+       79.75925000000001,
+       272
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n4",
+     "target": "n3",
+     "points": [
+      [
+       170.77925000000002,
+       206
+      ],
+      [
+       233.79925000000003,
+       206
+      ],
+      [
+       233.79925000000003,
+       272
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n5",
+     "points": [
+      [
+       79.75925000000001,
+       312
+      ],
+      [
+       79.75925000000001,
+       366
+      ],
+      [
+       142.77925000000002,
+       366
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       233.79925000000003,
+       312
+      ],
+      [
+       233.79925000000003,
+       366
+      ],
+      [
+       170.77925000000002,
+       366
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n8",
+     "target": "n6",
+     "points": [
+      [
+       84.77925000000002,
+       426
+      ],
+      [
+       84.77925000000002,
+       466
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n8",
+     "target": "n7",
+     "points": [
+      [
+       228.77925000000002,
+       426
+      ],
+      [
+       228.77925000000002,
+       466
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n6",
+     "target": "n9",
+     "points": [
+      [
+       84.77925000000002,
+       506
+      ],
+      [
+       84.77925000000002,
+       546
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n7",
+     "target": "n9",
+     "points": [
+      [
+       228.77925000000002,
+       506
+      ],
+      [
+       228.77925000000002,
+       546
+      ]
+     ]
+    },
+    {
+     "id": "e9",
+     "kind": "control",
+     "source": "n10",
+     "target": "n11",
+     "points": [
+      [
+       156.77925000000002,
+       632
+      ],
+      [
+       156.77925000000002,
+       672
+      ]
+     ]
+    },
+    {
+     "id": "e10",
+     "kind": "control",
+     "source": "n5",
+     "target": "n8",
+     "points": [
+      [
+       156.77925000000002,
+       380
+      ],
+      [
+       156.77925000000002,
+       420
+      ]
+     ]
+    },
+    {
+     "id": "e11",
+     "kind": "control",
+     "source": "n9",
+     "target": "n10",
+     "points": [
+      [
+       156.77925000000002,
+       552
+      ],
+      [
+       156.77925000000002,
+       592
+      ]
+     ]
+    },
+    {
+     "id": "e12",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       156.77925000000002,
+       152
+      ],
+      [
+       156.77925000000002,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e13",
+     "kind": "control",
+     "source": "n12",
+     "target": "n1",
+     "points": [
+      [
+       156.77925000000002,
+       72
+      ],
+      [
+       156.77925000000002,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Receive Order",
+   "Pay by Card",
+   "Pay by Invoice",
+   "Pack Items",
+   "Print Label",
+   "Ship Parcel"
+  ]
+ },
+ {
+  "name": "Flow final vs activity final",
+  "pa": "fork(i1 . 0, i2 . ◉, ([activityFinal]: i3 . ◉))",
+  "category": "3 · Concurrency",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Log Event",
+     "x": 78,
+     "y": 178,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 78,
+     "y": 250,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Notify Monitor",
+     "x": 228.09199999999998,
+     "y": 178,
+     "w": 108.184,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 228.09199999999998,
+     "y": 250,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Shut Down System",
+     "x": 399.45349999999996,
+     "y": 178,
+     "w": 138.539,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "activityFinal",
+     "label": "",
+     "x": 399.45349999999996,
+     "y": 250,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "fork",
+     "label": "",
+     "x": 238.72674999999998,
+     "y": 115,
+     "w": 369.45349999999996,
+     "h": 6,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "initial",
+     "label": "",
+     "x": 238.72674999999998,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       77.99674999999999,
+       198
+      ],
+      [
+       78,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       228.09675,
+       198
+      ],
+      [
+       228.09199999999998,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n5",
+     "target": "n6",
+     "points": [
+      [
+       399.45674999999994,
+       198
+      ],
+      [
+       399.45349999999996,
+       238
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n7",
+     "target": "n1",
+     "points": [
+      [
+       77.99674999999999,
+       118
+      ],
+      [
+       77.99674999999999,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n7",
+     "target": "n3",
+     "points": [
+      [
+       228.09675,
+       118
+      ],
+      [
+       228.09675,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n7",
+     "target": "n5",
+     "points": [
+      [
+       399.45674999999994,
+       118
+      ],
+      [
+       399.45674999999994,
+       158
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n8",
+     "target": "n7",
+     "points": [
+      [
+       238.72674999999998,
+       72
+      ],
+      [
+       238.72674999999998,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Log Event",
+   "Notify Monitor",
+   "Shut Down System"
+  ]
+ },
+ {
+  "name": "T7 Swimlanes",
+  "pa": "([swimlanes[\"Customer\", \"System\"]]:\n  ([inlane[\"Customer\"]]: i1 . C)\n  >>\n  ([inlane[\"System\"]]: i2 . C)\n  >>\n  ([inlane[\"Customer\"]]: i3 . ◉)\n)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Enter Credentials",
+     "x": 110,
+     "y": 200,
+     "w": 129,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Verify Credentials",
+     "x": 330,
+     "y": 296,
+     "w": 131,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Open Dashboard",
+     "x": 110,
+     "y": 392,
+     "w": 127,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n4",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 110,
+     "y": 480,
+     "w": 24,
+     "h": 24,
+     "lane": "p1"
+    },
+    {
+     "id": "n5",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 93,
+     "w": 18,
+     "h": 18,
+     "lane": "p1"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       110,
+       412
+      ],
+      [
+       110,
+       468
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       220
+      ],
+      [
+       110,
+       234
+      ],
+      [
+       330,
+       234
+      ],
+      [
+       330,
+       276
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       330,
+       316
+      ],
+      [
+       330,
+       330
+      ],
+      [
+       110,
+       330
+      ],
+      [
+       110,
+       372
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n5",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       102
+      ],
+      [
+       110,
+       180
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Activity",
+     "fullLabel": "Activity",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·p1",
+     "label": "Customer",
+     "fullLabel": "Customer",
+     "x": 0,
+     "y": 30,
+     "w": 220,
+     "h": 502,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p2",
+     "label": "System",
+     "fullLabel": "System",
+     "x": 220,
+     "y": 30,
+     "w": 220,
+     "h": 502,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Activity",
+   "Customer",
+   "System",
+   "Enter Credentials",
+   "Verify Credentials",
+   "Open Dashboard"
+  ]
+ },
+ {
+  "name": "Lanes with decision and parallel work",
+  "pa": "([swimlanes[\"Customer\", \"Sales\", \"Warehouse\"]]:\n  ([inlane[\"Customer\"]]: i1 . C)\n  >> ([inlane[\"Sales\"]]: i2 . ((i3 . C) alt [approved, rejected] (i4 . ◉)))\n  >> ((([inlane[\"Warehouse\"]]: i5 . C)) par (([inlane[\"Sales\"]]: i6 . C)))\n  >> ([inlane[\"Customer\"]]: i7 . C)\n)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Place Order",
+     "x": 110,
+     "y": 200,
+     "w": 98,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Check Credit",
+     "x": 374,
+     "y": 296,
+     "w": 104,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Approve Order",
+     "x": 374,
+     "y": 488,
+     "w": 114,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n4",
+     "kind": "action",
+     "label": "Reject Order",
+     "x": 374,
+     "y": 570,
+     "w": 102,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n5",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 374,
+     "y": 644,
+     "w": 24,
+     "h": 24,
+     "lane": "p2"
+    },
+    {
+     "id": "n6",
+     "kind": "decision",
+     "label": "",
+     "x": 374,
+     "y": 386,
+     "w": 28,
+     "h": 28,
+     "lane": "p2"
+    },
+    {
+     "id": "n7",
+     "kind": "action",
+     "label": "Pick and Pack",
+     "x": 638,
+     "y": 680,
+     "w": 111,
+     "h": 40,
+     "lane": "p3"
+    },
+    {
+     "id": "n8",
+     "kind": "action",
+     "label": "Issue Invoice",
+     "x": 374,
+     "y": 718,
+     "w": 104,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n9",
+     "kind": "fork",
+     "label": "",
+     "x": 638,
+     "y": 567,
+     "w": 100,
+     "h": 6,
+     "lane": "p3"
+    },
+    {
+     "id": "n10",
+     "kind": "join",
+     "label": "",
+     "x": 638,
+     "y": 759,
+     "w": 100,
+     "h": 6,
+     "lane": "p3"
+    },
+    {
+     "id": "n11",
+     "kind": "action",
+     "label": "Receive Goods",
+     "x": 110,
+     "y": 872,
+     "w": 117,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n12",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 93,
+     "w": 18,
+     "h": 18,
+     "lane": "p1"
+    },
+    {
+     "id": "n13",
+     "kind": "connector",
+     "label": "C",
+     "x": 110,
+     "y": 960,
+     "w": 24,
+     "h": 24,
+     "lane": "p1"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       374,
+       590
+      ],
+      [
+       374,
+       632
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n6",
+     "target": "n3",
+     "points": [
+      [
+       374,
+       400
+      ],
+      [
+       374,
+       468
+      ]
+     ],
+     "guard": "[approved]"
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n6",
+     "target": "n4",
+     "points": [
+      [
+       374,
+       400
+      ],
+      [
+       374,
+       454
+      ],
+      [
+       445,
+       454
+      ],
+      [
+       445,
+       522
+      ],
+      [
+       374,
+       522
+      ],
+      [
+       374,
+       550
+      ]
+     ],
+     "guard": "[rejected]"
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n2",
+     "target": "n6",
+     "points": [
+      [
+       374,
+       316
+      ],
+      [
+       374,
+       372
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n9",
+     "target": "n7",
+     "points": [
+      [
+       638,
+       570
+      ],
+      [
+       638,
+       660
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n9",
+     "target": "n8",
+     "points": [
+      [
+       638,
+       570
+      ],
+      [
+       638,
+       646
+      ],
+      [
+       400,
+       646
+      ],
+      [
+       400,
+       684
+      ],
+      [
+       374,
+       684
+      ],
+      [
+       374,
+       698
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n7",
+     "target": "n10",
+     "points": [
+      [
+       638,
+       700
+      ],
+      [
+       638,
+       756
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n8",
+     "target": "n10",
+     "points": [
+      [
+       374,
+       738
+      ],
+      [
+       374,
+       752
+      ],
+      [
+       574,
+       752
+      ],
+      [
+       574,
+       742
+      ],
+      [
+       638,
+       742
+      ],
+      [
+       638,
+       756
+      ]
+     ]
+    },
+    {
+     "id": "e9",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       220
+      ],
+      [
+       110,
+       234
+      ],
+      [
+       374,
+       234
+      ],
+      [
+       374,
+       276
+      ]
+     ]
+    },
+    {
+     "id": "e10",
+     "kind": "control",
+     "source": "n3",
+     "target": "n9",
+     "points": [
+      [
+       374,
+       508
+      ],
+      [
+       374,
+       536
+      ],
+      [
+       638,
+       536
+      ],
+      [
+       638,
+       564
+      ]
+     ]
+    },
+    {
+     "id": "e11",
+     "kind": "control",
+     "source": "n10",
+     "target": "n11",
+     "points": [
+      [
+       638,
+       762
+      ],
+      [
+       638,
+       807
+      ],
+      [
+       110,
+       807
+      ],
+      [
+       110,
+       852
+      ]
+     ]
+    },
+    {
+     "id": "e12",
+     "kind": "control",
+     "source": "n12",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       102
+      ],
+      [
+       110,
+       180
+      ]
+     ]
+    },
+    {
+     "id": "e13",
+     "kind": "control",
+     "source": "n11",
+     "target": "n13",
+     "points": [
+      [
+       110,
+       892
+      ],
+      [
+       110,
+       948
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Activity",
+     "fullLabel": "Activity",
+     "x": 0,
+     "y": 0,
+     "w": 748,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·p1",
+     "label": "Customer",
+     "fullLabel": "Customer",
+     "x": 0,
+     "y": 30,
+     "w": 220,
+     "h": 982,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p2",
+     "label": "Sales",
+     "fullLabel": "Sales",
+     "x": 220,
+     "y": 30,
+     "w": 308,
+     "h": 982,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p3",
+     "label": "Warehouse",
+     "fullLabel": "Warehouse",
+     "x": 528,
+     "y": 30,
+     "w": 220,
+     "h": 982,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [
+   [
+    "[approved]",
+    "[rejected]"
+   ]
+  ],
+  "text": [
+   "Activity",
+   "Customer",
+   "Sales",
+   "Warehouse",
+   "Place Order",
+   "Check Credit",
+   "Approve Order",
+   "Reject Order",
+   "Pick and Pack",
+   "Issue Invoice",
+   "Receive Goods",
+   "C",
+   "[approved]",
+   "[rejected]"
+  ]
+ },
+ {
+  "name": "Nested partitions (named group)",
+  "pa": "([swimlanes[\"Customer\", \"Shop\"]]:\n  ([inlane[\"Customer\"]]: i1 . C)\n  >> ([inlane[\"Shop\"]]: ([swimlanes[\"Sales\", \"Warehouse\"]]:\n        ([inlane[\"Sales\"]]: i2 . C) >> ([inlane[\"Warehouse\"]]: i3 . C)))\n  >> ([inlane[\"Customer\"]]: i4 . C)\n)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Order Online",
+     "x": 110,
+     "y": 230,
+     "w": 103,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Confirm Order",
+     "x": 330,
+     "y": 326,
+     "w": 111,
+     "h": 40,
+     "lane": "p3"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Ship Order",
+     "x": 550,
+     "y": 422,
+     "w": 96,
+     "h": 40,
+     "lane": "p4"
+    },
+    {
+     "id": "n4",
+     "kind": "action",
+     "label": "Receive Parcel",
+     "x": 110,
+     "y": 518,
+     "w": 116,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n5",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 123,
+     "w": 18,
+     "h": 18,
+     "lane": "p1"
+    },
+    {
+     "id": "n6",
+     "kind": "connector",
+     "label": "C",
+     "x": 110,
+     "y": 606,
+     "w": 24,
+     "h": 24,
+     "lane": "p1"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       330,
+       346
+      ],
+      [
+       330,
+       360
+      ],
+      [
+       550,
+       360
+      ],
+      [
+       550,
+       402
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       250
+      ],
+      [
+       110,
+       264
+      ],
+      [
+       330,
+       264
+      ],
+      [
+       330,
+       306
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       550,
+       442
+      ],
+      [
+       550,
+       456
+      ],
+      [
+       110,
+       456
+      ],
+      [
+       110,
+       498
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n5",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       132
+      ],
+      [
+       110,
+       210
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n4",
+     "target": "n6",
+     "points": [
+      [
+       110,
+       538
+      ],
+      [
+       110,
+       594
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Activity",
+     "fullLabel": "Activity",
+     "x": 0,
+     "y": 0,
+     "w": 660,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·p1",
+     "label": "Customer",
+     "fullLabel": "Customer",
+     "x": 0,
+     "y": 60,
+     "w": 220,
+     "h": 598,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p3",
+     "label": "Sales",
+     "fullLabel": "Sales",
+     "x": 220,
+     "y": 60,
+     "w": 220,
+     "h": 598,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p4",
+     "label": "Warehouse",
+     "fullLabel": "Warehouse",
+     "x": 440,
+     "y": 60,
+     "w": 220,
+     "h": 598,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p2",
+     "label": "Shop",
+     "fullLabel": "Shop",
+     "x": 220,
+     "y": 30,
+     "w": 440,
+     "h": 30,
+     "headerH": 30,
+     "kind": "group",
+     "target": null
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Activity",
+   "Customer",
+   "Sales",
+   "Warehouse",
+   "Shop",
+   "Order Online",
+   "Confirm Order",
+   "Ship Order",
+   "Receive Parcel",
+   "C"
+  ]
+ },
+ {
+  "name": "Object partitions: swimlanes[object]",
+  "pa": "([swimlanes[\"Company\": object]]: i1 . i2 . i3 . C)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Request Quote",
+     "x": 110,
+     "y": 230,
+     "w": 116,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Prepare Quote",
+     "x": 330,
+     "y": 326,
+     "w": 114,
+     "h": 40,
+     "lane": "p3"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Accept Quote",
+     "x": 110,
+     "y": 422,
+     "w": 107,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n4",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 123,
+     "w": 18,
+     "h": 18,
+     "lane": "p2"
+    },
+    {
+     "id": "n5",
+     "kind": "connector",
+     "label": "C",
+     "x": 110,
+     "y": 510,
+     "w": 24,
+     "h": 24,
+     "lane": "p2"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       330,
+       346
+      ],
+      [
+       330,
+       360
+      ],
+      [
+       110,
+       360
+      ],
+      [
+       110,
+       402
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       250
+      ],
+      [
+       110,
+       264
+      ],
+      [
+       330,
+       264
+      ],
+      [
+       330,
+       306
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       132
+      ],
+      [
+       110,
+       210
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       110,
+       442
+      ],
+      [
+       110,
+       498
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Activity",
+     "fullLabel": "Activity",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·p2",
+     "label": "Buyer",
+     "fullLabel": "Buyer",
+     "x": 0,
+     "y": 60,
+     "w": 220,
+     "h": 502,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p3",
+     "label": "Supplier",
+     "fullLabel": "Supplier",
+     "x": 220,
+     "y": 60,
+     "w": 220,
+     "h": 502,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p1",
+     "label": "Company",
+     "fullLabel": "Company",
+     "x": 0,
+     "y": 30,
+     "w": 440,
+     "h": 30,
+     "headerH": 30,
+     "kind": "group",
+     "target": null
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Activity",
+   "Buyer",
+   "Supplier",
+   "Company",
+   "Request Quote",
+   "Prepare Quote",
+   "Accept Quote",
+   "C"
+  ]
+ },
+ {
+  "name": "notinlane restriction",
+  "pa": "([swimlanes[\"Clerk\", \"Manager\"]]:\n  ([inlane[\"Clerk\"]]: i1 . C) >> ([notinlane[\"Clerk\"]]: i2 . C)\n)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Fill in Expense Form",
+     "x": 110,
+     "y": 200,
+     "w": 147,
+     "h": 40,
+     "lane": "p1"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Approve Expense",
+     "x": 330,
+     "y": 296,
+     "w": 131,
+     "h": 40,
+     "lane": "p2"
+    },
+    {
+     "id": "n3",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 93,
+     "w": 18,
+     "h": 18,
+     "lane": "p1"
+    },
+    {
+     "id": "n4",
+     "kind": "connector",
+     "label": "C",
+     "x": 330,
+     "y": 384,
+     "w": 24,
+     "h": 24,
+     "lane": "p2"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       220
+      ],
+      [
+       110,
+       234
+      ],
+      [
+       330,
+       234
+      ],
+      [
+       330,
+       276
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       102
+      ],
+      [
+       110,
+       180
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n4",
+     "points": [
+      [
+       330,
+       316
+      ],
+      [
+       330,
+       372
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Activity",
+     "fullLabel": "Activity",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·p1",
+     "label": "Clerk",
+     "fullLabel": "Clerk",
+     "x": 0,
+     "y": 30,
+     "w": 220,
+     "h": 406,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·p2",
+     "label": "Manager",
+     "fullLabel": "Manager",
+     "x": 220,
+     "y": 30,
+     "w": 220,
+     "h": 406,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Activity",
+   "Clerk",
+   "Manager",
+   "Fill in Expense Form",
+   "Approve Expense",
+   "C"
+  ]
+ },
+ {
+  "name": "Partition dimensions (Role × Phase)",
+  "pa": "([swimlanes[\"Role\": \"Customer\", \"Warehouse\"], swimlanes[\"Phase\": \"Planning\", \"Delivery\"]]:\n  ([inlane[\"Role\": \"Customer\"], inlane[\"Phase\": \"Planning\"]]: i1 . C)\n  >> ([inlane[\"Role\": \"Warehouse\"], inlane[\"Phase\": \"Planning\"]]: i2 . C)\n  >> ([inlane[\"Role\": \"Warehouse\"], inlane[\"Phase\": \"Delivery\"]]: i3 . ((i4 . C) alt [paid, unpaid] (i5 . C)))\n  >> ([inlane[\"Role\": \"Customer\"], inlane[\"Phase\": \"Delivery\"]]: i6 . C)\n)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Submit Order",
+     "x": 110,
+     "y": 224,
+     "w": 106,
+     "h": 40,
+     "lane": "d1-p1"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Reserve Stock",
+     "x": 362,
+     "y": 320,
+     "w": 113,
+     "h": 40,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Check Payment",
+     "x": 362,
+     "y": 444,
+     "w": 120,
+     "h": 40,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n4",
+     "kind": "action",
+     "label": "Ship Parcel",
+     "x": 362,
+     "y": 636,
+     "w": 96,
+     "h": 40,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Hold Parcel",
+     "x": 362,
+     "y": 718,
+     "w": 96,
+     "h": 40,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n6",
+     "kind": "decision",
+     "label": "",
+     "x": 362,
+     "y": 534,
+     "w": 28,
+     "h": 28,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n7",
+     "kind": "merge",
+     "label": "",
+     "x": 362,
+     "y": 794,
+     "w": 28,
+     "h": 28,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n8",
+     "kind": "action",
+     "label": "Receive Parcel",
+     "x": 110,
+     "y": 828,
+     "w": 116,
+     "h": 40,
+     "lane": "d1-p1"
+    },
+    {
+     "id": "n9",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 117,
+     "w": 18,
+     "h": 18,
+     "lane": "d1-p1"
+    },
+    {
+     "id": "n10",
+     "kind": "connector",
+     "label": "C",
+     "x": 110,
+     "y": 916,
+     "w": 24,
+     "h": 24,
+     "lane": "d1-p1"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n6",
+     "target": "n4",
+     "points": [
+      [
+       362,
+       548
+      ],
+      [
+       362,
+       616
+      ]
+     ],
+     "guard": "[paid]"
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n6",
+     "target": "n5",
+     "points": [
+      [
+       362,
+       548
+      ],
+      [
+       362,
+       602
+      ],
+      [
+       300,
+       602
+      ],
+      [
+       300,
+       670
+      ],
+      [
+       362,
+       670
+      ],
+      [
+       362,
+       698
+      ]
+     ],
+     "guard": "[unpaid]"
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n7",
+     "points": [
+      [
+       362,
+       656
+      ],
+      [
+       362,
+       684
+      ],
+      [
+       424,
+       684
+      ],
+      [
+       424,
+       752
+      ],
+      [
+       362,
+       752
+      ],
+      [
+       362,
+       780
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n5",
+     "target": "n7",
+     "points": [
+      [
+       362,
+       738
+      ],
+      [
+       362,
+       780
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n3",
+     "target": "n6",
+     "points": [
+      [
+       362,
+       464
+      ],
+      [
+       362,
+       520
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       244
+      ],
+      [
+       110,
+       258
+      ],
+      [
+       362,
+       258
+      ],
+      [
+       362,
+       300
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       362,
+       340
+      ],
+      [
+       362,
+       424
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n7",
+     "target": "n8",
+     "points": [
+      [
+       348,
+       794
+      ],
+      [
+       182,
+       794
+      ],
+      [
+       182,
+       828
+      ],
+      [
+       168,
+       828
+      ]
+     ]
+    },
+    {
+     "id": "e9",
+     "kind": "control",
+     "source": "n9",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       126
+      ],
+      [
+       110,
+       204
+      ]
+     ]
+    },
+    {
+     "id": "e10",
+     "kind": "control",
+     "source": "n8",
+     "target": "n10",
+     "points": [
+      [
+       110,
+       848
+      ],
+      [
+       110,
+       904
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Role",
+     "fullLabel": "Role",
+     "x": 0,
+     "y": 0,
+     "w": 504,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·d1-p1",
+     "label": "Customer",
+     "fullLabel": "Customer",
+     "x": 0,
+     "y": 30,
+     "w": 220,
+     "h": 938,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·d1-p2",
+     "label": "Warehouse",
+     "fullLabel": "Warehouse",
+     "x": 220,
+     "y": 30,
+     "w": 284,
+     "h": 938,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·d2-p1",
+     "label": "Phase · Planning",
+     "fullLabel": "Phase · Planning",
+     "x": 0,
+     "y": 60,
+     "w": 504,
+     "h": 316,
+     "headerH": 30,
+     "kind": "row",
+     "target": null,
+     "labelX": 10
+    },
+    {
+     "id": "partition·d2-p2",
+     "label": "Phase · Delivery",
+     "fullLabel": "Phase · Delivery",
+     "x": 0,
+     "y": 376,
+     "w": 504,
+     "h": 588,
+     "headerH": 30,
+     "kind": "row",
+     "target": null,
+     "labelX": 10
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [
+   [
+    "[paid]",
+    "[unpaid]"
+   ]
+  ],
+  "text": [
+   "Role",
+   "Customer",
+   "Warehouse",
+   "Phase · Planning",
+   "Phase · Delivery",
+   "Submit Order",
+   "Reserve Stock",
+   "Check Payment",
+   "Ship Parcel",
+   "Hold Parcel",
+   "Receive Parcel",
+   "C",
+   "[paid]",
+   "[unpaid]"
+  ]
+ },
+ {
+  "name": "Partition dimensions with notinlane",
+  "pa": "([swimlanes[\"Role\": \"Customer\", \"Warehouse\"], swimlanes[\"Phase\": \"Planning\", \"Delivery\"]]:\n  ([inlane[\"Customer\"], inlane[\"Planning\"]]: i1 . C)\n  >> ([notinlane[\"Role\": \"Customer\"], inlane[\"Phase\": \"Delivery\"]]: i2 . i3 . C)\n)",
+  "category": "4 · Swimlanes",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Submit Request",
+     "x": 110,
+     "y": 224,
+     "w": 121,
+     "h": 40,
+     "lane": "d1-p1"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Process Request",
+     "x": 330,
+     "y": 348,
+     "w": 127,
+     "h": 40,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Send Confirmation",
+     "x": 330,
+     "y": 444,
+     "w": 136,
+     "h": 40,
+     "lane": "d1-p2"
+    },
+    {
+     "id": "n4",
+     "kind": "initial",
+     "label": "",
+     "x": 110,
+     "y": 117,
+     "w": 18,
+     "h": 18,
+     "lane": "d1-p1"
+    },
+    {
+     "id": "n5",
+     "kind": "connector",
+     "label": "C",
+     "x": 330,
+     "y": 532,
+     "w": 24,
+     "h": 24,
+     "lane": "d1-p2"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       330,
+       368
+      ],
+      [
+       330,
+       424
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       110,
+       244
+      ],
+      [
+       110,
+       286
+      ],
+      [
+       330,
+       286
+      ],
+      [
+       330,
+       328
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       110,
+       126
+      ],
+      [
+       110,
+       204
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       330,
+       464
+      ],
+      [
+       330,
+       520
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [
+    {
+     "id": "partition·d1",
+     "label": "Role",
+     "fullLabel": "Role",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 30,
+     "headerH": 30,
+     "kind": "dimension",
+     "target": null
+    },
+    {
+     "id": "partition·d1-p1",
+     "label": "Customer",
+     "fullLabel": "Customer",
+     "x": 0,
+     "y": 30,
+     "w": 220,
+     "h": 554,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·d1-p2",
+     "label": "Warehouse",
+     "fullLabel": "Warehouse",
+     "x": 220,
+     "y": 30,
+     "w": 220,
+     "h": 554,
+     "headerH": 30,
+     "kind": "lane",
+     "target": null
+    },
+    {
+     "id": "partition·d2-p1",
+     "label": "Phase · Planning",
+     "fullLabel": "Phase · Planning",
+     "x": 0,
+     "y": 60,
+     "w": 440,
+     "h": 220,
+     "headerH": 30,
+     "kind": "row",
+     "target": null,
+     "labelX": 10
+    },
+    {
+     "id": "partition·d2-p2",
+     "label": "Phase · Delivery",
+     "fullLabel": "Phase · Delivery",
+     "x": 0,
+     "y": 280,
+     "w": 440,
+     "h": 300,
+     "headerH": 30,
+     "kind": "row",
+     "target": null,
+     "labelX": 120
+    }
+   ],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Role",
+   "Customer",
+   "Warehouse",
+   "Phase · Planning",
+   "Phase · Delivery",
+   "Submit Request",
+   "Process Request",
+   "Send Confirmation",
+   "C"
+  ]
+ },
+ {
+  "name": "Object node between pins",
+  "pa": "i1 . o1 . i2 . C",
+  "category": "5 · Object flows",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Write Report",
+     "x": 89.4585,
+     "y": 132,
+     "w": 118.917,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n1.out.report",
+       "name": "report",
+       "dir": "out",
+       "type": "Report",
+       "side": "bottom",
+       "offset": 0
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "kind": "object",
+     "label": "report",
+     "x": 89.4585,
+     "y": 229,
+     "w": 109.811,
+     "h": 50,
+     "type": "Report",
+     "state": "draft",
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Review Report",
+     "x": 89.4585,
+     "y": 326,
+     "w": 118.917,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n3.in.report",
+       "name": "report",
+       "dir": "in",
+       "type": "Report",
+       "side": "top",
+       "offset": 0
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "kind": "initial",
+     "label": "",
+     "x": 89.4585,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "connector",
+     "label": "C",
+     "x": 89.4585,
+     "y": 398,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "object",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       89.4585,
+       254
+      ],
+      [
+       89.4585,
+       296
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "object",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       89.4585,
+       162
+      ],
+      [
+       89.4585,
+       204
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       89.4585,
+       72
+      ],
+      [
+       89.4585,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       89.4585,
+       346
+      ],
+      [
+       89.4585,
+       386
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Write Report",
+   "report : Report",
+   "report : Report",
+   "[draft]",
+   "Review Report",
+   "report : Report",
+   "C"
+  ]
+ },
+ {
+  "name": "Several pins and object flows",
+  "pa": "i1 . i2 . i3 . C",
+  "category": "5 · Object flows",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Take Order",
+     "x": 91.32,
+     "y": 142,
+     "w": 96,
+     "h": 60,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n1.out.order",
+       "name": "order",
+       "dir": "out",
+       "type": "Order",
+       "side": "right",
+       "offset": -12
+      },
+      {
+       "id": "n1.out.invoice",
+       "name": "invoice",
+       "dir": "out",
+       "type": "Invoice",
+       "side": "right",
+       "offset": 12
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Collect Payment",
+     "x": 91.32,
+     "y": 232,
+     "w": 122.64,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n2.in.invoice",
+       "name": "invoice",
+       "dir": "in",
+       "type": "Invoice",
+       "side": "right",
+       "offset": 0
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Ship Order",
+     "x": 91.32,
+     "y": 312,
+     "w": 96,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n3.in.order",
+       "name": "order",
+       "dir": "in",
+       "type": "Order",
+       "side": "right",
+       "offset": 0
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "kind": "initial",
+     "label": "",
+     "x": 91.32,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "connector",
+     "label": "C",
+     "x": 91.32,
+     "y": 384,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "object",
+     "label": "invoice",
+     "x": 362.135,
+     "y": 187,
+     "w": 118.482,
+     "h": 36,
+     "type": "Invoice",
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "object",
+     "label": "order",
+     "x": 527.582,
+     "y": 227,
+     "w": 100.412,
+     "h": 50,
+     "type": "Order",
+     "state": "paid",
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       91.32,
+       252
+      ],
+      [
+       91.32,
+       292
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       91.32,
+       172
+      ],
+      [
+       91.32,
+       212
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       91.32,
+       72
+      ],
+      [
+       91.32,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n3",
+     "target": "n5",
+     "points": [
+      [
+       91.32,
+       332
+      ],
+      [
+       91.32,
+       372
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "object",
+     "source": "n1",
+     "target": "n6",
+     "points": [
+      [
+       149.32,
+       154
+      ],
+      [
+       362.14,
+       154
+      ],
+      [
+       362.14,
+       169
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "object",
+     "source": "n6",
+     "target": "n2",
+     "points": [
+      [
+       362.14,
+       205
+      ],
+      [
+       362.14,
+       232
+      ],
+      [
+       162.64,
+       232
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "object",
+     "source": "n1",
+     "target": "n7",
+     "points": [
+      [
+       149.32,
+       130
+      ],
+      [
+       527.5799999999999,
+       130
+      ],
+      [
+       527.5799999999999,
+       202
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "object",
+     "source": "n7",
+     "target": "n3",
+     "points": [
+      [
+       527.5799999999999,
+       252
+      ],
+      [
+       527.5799999999999,
+       312
+      ],
+      [
+       149.32,
+       312
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Take Order",
+   "order : Order",
+   "invoice : Invoice",
+   "Collect Payment",
+   "invoice : Invoice",
+   "Ship Order",
+   "order : Order",
+   "C",
+   "invoice : Invoice",
+   "order : Order",
+   "[paid]"
+  ]
+ },
+ {
+  "name": "Data store and central buffer",
+  "pa": "i1 . o1 . i2 . o2 . i3 . C",
+  "category": "5 · Object flows",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Register Patient",
+     "x": 90.241,
+     "y": 132,
+     "w": 120.482,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "dataStore",
+     "label": "Patient Records",
+     "x": 90.241,
+     "y": 216,
+     "w": 118.482,
+     "h": 48,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Schedule Visit",
+     "x": 90.241,
+     "y": 300,
+     "w": 110.368,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "centralBuffer",
+     "label": "Appointment",
+     "x": 90.241,
+     "y": 384,
+     "w": 100.591,
+     "h": 48,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Notify Doctor",
+     "x": 90.241,
+     "y": 468,
+     "w": 103.127,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "initial",
+     "label": "",
+     "x": 90.241,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "connector",
+     "label": "C",
+     "x": 90.241,
+     "y": 540,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "object",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       90.241,
+       408
+      ],
+      [
+       90.241,
+       448
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "object",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       90.241,
+       320
+      ],
+      [
+       90.241,
+       360
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "object",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       90.241,
+       240
+      ],
+      [
+       90.241,
+       280
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "object",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       90.241,
+       152
+      ],
+      [
+       90.241,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n6",
+     "target": "n1",
+     "points": [
+      [
+       90.241,
+       72
+      ],
+      [
+       90.241,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n5",
+     "target": "n7",
+     "points": [
+      [
+       90.241,
+       488
+      ],
+      [
+       90.241,
+       528
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Register Patient",
+   "«datastore»",
+   "Patient Records",
+   "Schedule Visit",
+   "«centralBuffer»",
+   "Appointment",
+   "Notify Doctor",
+   "C"
+  ]
+ },
+ {
+  "name": "T11 Process reference",
+  "pa": "ref PaymentProcess >> (i1 . ◉)",
+  "category": "6 · Special actions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "call",
+     "label": "PaymentProcess",
+     "x": 102.12700000000001,
+     "y": 134,
+     "w": 144.25400000000002,
+     "h": 44,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Print Receipt",
+     "x": 102.12700000000001,
+     "y": 216,
+     "w": 102.412,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "flowFinal",
+     "label": "",
+     "x": 102.12700000000001,
+     "y": 288,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "initial",
+     "label": "",
+     "x": 102.12700000000001,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       102.12700000000001,
+       236
+      ],
+      [
+       102.12700000000001,
+       276
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       102.12700000000001,
+       156
+      ],
+      [
+       102.12700000000001,
+       196
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n1",
+     "points": [
+      [
+       102.12700000000001,
+       72
+      ],
+      [
+       102.12700000000001,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "PaymentProcess",
+   "Print Receipt"
+  ]
+ },
+ {
+  "name": "Accept, send, call, time event",
+  "pa": "i1 . C >> ref VerifyOrder >> i2 . i3 . i4 . C",
+  "category": "6 · Special actions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "accept",
+     "label": "Order Received",
+     "x": 98.592,
+     "y": 132,
+     "w": 135.026,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "call",
+     "label": "Verify Order",
+     "x": 98.592,
+     "y": 214,
+     "w": 116.07,
+     "h": 44,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "send",
+     "label": "Notify Customer",
+     "x": 98.592,
+     "y": 296,
+     "w": 137.184,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "acceptTime",
+     "label": "after 24 h",
+     "x": 98.592,
+     "y": 369,
+     "w": 18,
+     "h": 26,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Archive Order",
+     "x": 98.592,
+     "y": 442,
+     "w": 108.184,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "initial",
+     "label": "",
+     "x": 98.592,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "connector",
+     "label": "C",
+     "x": 98.592,
+     "y": 514,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       98.592,
+       382
+      ],
+      [
+       98.592,
+       422
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       98.592,
+       316
+      ],
+      [
+       98.592,
+       356
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       98.592,
+       152
+      ],
+      [
+       98.592,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       98.592,
+       236
+      ],
+      [
+       98.592,
+       276
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n6",
+     "target": "n1",
+     "points": [
+      [
+       98.592,
+       72
+      ],
+      [
+       98.592,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n5",
+     "target": "n7",
+     "points": [
+      [
+       98.592,
+       462
+      ],
+      [
+       98.592,
+       502
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Order Received",
+   "Verify Order",
+   "Notify Customer",
+   "after 24 h",
+   "Archive Order",
+   "C"
+  ]
+ },
+ {
+  "name": "T9 Accept event",
+  "pa": "([accept[i2: i3 . C]]:\n  i1 . C\n)",
+  "category": "6 · Special actions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Process Orders",
+     "x": 89.149,
+     "y": 132,
+     "w": 118.298,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "accept",
+     "label": "Shift Ended",
+     "x": 251.903,
+     "y": 132,
+     "w": 111.21,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Print Daily Report",
+     "x": 251.903,
+     "y": 220,
+     "w": 129.85500000000002,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "merge",
+     "label": "",
+     "x": 89.149,
+     "y": 294,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "initial",
+     "label": "",
+     "x": 89.149,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "connector",
+     "label": "C",
+     "x": 89.149,
+     "y": 360,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       251.899,
+       152
+      ],
+      [
+       251.899,
+       200
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n1",
+     "target": "n4",
+     "points": [
+      [
+       89.149,
+       152
+      ],
+      [
+       89.149,
+       280
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       251.899,
+       240
+      ],
+      [
+       251.899,
+       294
+      ],
+      [
+       103.149,
+       294
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n5",
+     "target": "n1",
+     "points": [
+      [
+       89.149,
+       72
+      ],
+      [
+       89.149,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n4",
+     "target": "n6",
+     "points": [
+      [
+       89.149,
+       308
+      ],
+      [
+       89.149,
+       348
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Process Orders",
+   "Shift Ended",
+   "Print Daily Report",
+   "C"
+  ]
+ },
+ {
+  "name": "T8 Interruptible region",
+  "pa": "([interrupt[i3: i4 . C]]:\n  i1 . i2 . C\n)",
+  "category": "7 · Advanced regions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Process Order",
+     "x": 120.2345,
+     "y": 150,
+     "w": 111.798,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Complete Order",
+     "x": 120.2345,
+     "y": 230,
+     "w": 120.469,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "accept",
+     "label": "Cancel Request",
+     "x": 296.71000000000004,
+     "y": 150,
+     "w": 136.482,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "action",
+     "label": "Roll Back Changes",
+     "x": 296.71000000000004,
+     "y": 336,
+     "w": 138.539,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "merge",
+     "label": "",
+     "x": 120.2345,
+     "y": 410,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "initial",
+     "label": "",
+     "x": 120.2345,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "connector",
+     "label": "C",
+     "x": 120.2345,
+     "y": 476,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       120.2345,
+       170
+      ],
+      [
+       120.2345,
+       210
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "interrupt",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       296.7145,
+       170
+      ],
+      [
+       296.7145,
+       316
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n5",
+     "points": [
+      [
+       120.2345,
+       250
+      ],
+      [
+       120.2345,
+       396
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       296.7145,
+       356
+      ],
+      [
+       296.7145,
+       410
+      ],
+      [
+       134.2345,
+       410
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n6",
+     "target": "n1",
+     "points": [
+      [
+       120.2345,
+       72
+      ],
+      [
+       120.2345,
+       130
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n5",
+     "target": "n7",
+     "points": [
+      [
+       120.2345,
+       424
+      ],
+      [
+       120.2345,
+       464
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "r1",
+     "kind": "interruptible",
+     "label": "",
+     "x": 42,
+     "y": 112,
+     "w": 340.951,
+     "h": 156,
+     "members": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "pins": []
+    }
+   ],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Process Order",
+   "Complete Order",
+   "Cancel Request",
+   "Roll Back Changes",
+   "C"
+  ]
+ },
+ {
+  "name": "T10 Exception handling",
+  "pa": "([catch[\"PaymentError\": i2 . C]]:\n  raise[\"PaymentError\"]\n)",
+  "category": "7 · Advanced regions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "raise",
+     "label": "raise PaymentError",
+     "x": 270.0865,
+     "y": 166,
+     "w": 139.969,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n1.in.exception",
+       "name": "exception",
+       "dir": "in",
+       "type": "PaymentError",
+       "side": "left",
+       "offset": 0,
+       "role": "value"
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Refund Customer",
+     "x": 583.0210000000001,
+     "y": 132,
+     "w": 129.868,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n2.exception.PaymentError",
+       "name": "",
+       "dir": "in",
+       "side": "left",
+       "offset": 0,
+       "role": "exception"
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "kind": "initial",
+     "label": "",
+     "x": 270.0865,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "connector",
+     "label": "C",
+     "x": 270.0865,
+     "y": 256,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "exception",
+     "source": "r1",
+     "target": "n2",
+     "points": [
+      [
+       358.071,
+       132
+      ],
+      [
+       508.0870000000001,
+       132
+      ]
+     ],
+     "targetPin": "n2.exception.PaymentError",
+     "label": "PaymentError"
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "r1",
+     "points": [
+      [
+       270.0865,
+       72
+      ],
+      [
+       270.0865,
+       92
+      ],
+      [
+       200.0365,
+       92
+      ],
+      [
+       200.0365,
+       114
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "r1",
+     "target": "n4",
+     "points": [
+      [
+       200.0365,
+       204
+      ],
+      [
+       200.0365,
+       224
+      ],
+      [
+       270.0865,
+       224
+      ],
+      [
+       270.0865,
+       244
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "r1",
+     "kind": "structured",
+     "label": "«structured»",
+     "x": 42,
+     "y": 114,
+     "w": 316.071,
+     "h": 90,
+     "members": [
+      "n1"
+     ],
+     "pins": []
+    }
+   ],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "«structured»",
+   "raise PaymentError",
+   "exception : PaymentError",
+   "Refund Customer",
+   "C",
+   "PaymentError"
+  ]
+ },
+ {
+  "name": "Exception handlers (two exceptions)",
+  "pa": "([catch[\"DataError\": i3 . C, \"Timeout\": i4 . i5 . C]]: i1 . i2 . C) >> i6 . C",
+  "category": "7 · Advanced regions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Load Data",
+     "x": 119.149,
+     "y": 166,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Transform Data",
+     "x": 119.149,
+     "y": 246,
+     "w": 118.298,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "action",
+     "label": "Log Data Error",
+     "x": 390.933,
+     "y": 132,
+     "w": 113.254,
+     "h": 40,
+     "lane": "main",
+     "pins": [
+      {
+       "id": "n3.exception.DataError",
+       "name": "",
+       "dir": "in",
+       "side": "left",
+       "offset": 0,
+       "role": "exception"
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "kind": "action",
+     "label": "Wait 5 Minutes",
+     "x": 404.74,
+     "y": 246,
+     "w": 113.969,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Schedule Retry",
+     "x": 404.74,
+     "y": 326,
+     "w": 116.868,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "action",
+     "label": "Publish Result",
+     "x": 119.149,
+     "y": 424,
+     "w": 111.083,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "initial",
+     "label": "",
+     "x": 119.149,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "connector",
+     "label": "C",
+     "x": 119.149,
+     "y": 496,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       119.149,
+       186
+      ],
+      [
+       119.149,
+       226
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "exception",
+     "source": "r1",
+     "target": "n3",
+     "points": [
+      [
+       196.298,
+       132
+      ],
+      [
+       324.306,
+       132
+      ]
+     ],
+     "targetPin": "n3.exception.DataError",
+     "label": "DataError"
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       404.739,
+       266
+      ],
+      [
+       404.739,
+       306
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "exception",
+     "source": "r1",
+     "target": "r2",
+     "points": [
+      [
+       196.298,
+       236
+      ],
+      [
+       196.298,
+       237
+      ],
+      [
+       318.30600000000004,
+       237
+      ]
+     ],
+     "targetPin": "r2.exception.Timeout",
+     "label": "Timeout"
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "r1",
+     "target": "n6",
+     "points": [
+      [
+       119.149,
+       284
+      ],
+      [
+       119.149,
+       404
+      ]
+     ]
+    },
+    {
+     "id": "e6",
+     "kind": "control",
+     "source": "n7",
+     "target": "r1",
+     "points": [
+      [
+       119.149,
+       72
+      ],
+      [
+       119.149,
+       114
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n6",
+     "target": "n8",
+     "points": [
+      [
+       119.149,
+       444
+      ],
+      [
+       119.149,
+       484
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "r1",
+     "kind": "structured",
+     "label": "«structured»",
+     "x": 42,
+     "y": 114,
+     "w": 154.298,
+     "h": 170,
+     "members": [
+      "n1",
+      "n2"
+     ],
+     "pins": []
+    },
+    {
+     "id": "r2",
+     "kind": "structured",
+     "label": "«structured»",
+     "x": 328.30600000000004,
+     "y": 194,
+     "w": 152.868,
+     "h": 170,
+     "members": [
+      "n4",
+      "n5"
+     ],
+     "pins": [
+      {
+       "id": "r2.exception.Timeout",
+       "name": "",
+       "dir": "in",
+       "side": "left",
+       "offset": -42,
+       "role": "exception"
+      }
+     ]
+    }
+   ],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "«structured»",
+   "«structured»",
+   "Load Data",
+   "Transform Data",
+   "Log Data Error",
+   "Wait 5 Minutes",
+   "Schedule Retry",
+   "Publish Result",
+   "C",
+   "DataError",
+   "Timeout"
+  ]
+ },
+ {
+  "name": "T12 Activity final attribute",
+  "pa": "([activityFinal]: i1 . ◉)",
+  "category": "7 · Advanced regions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Emergency Stop",
+     "x": 92.048,
+     "y": 132,
+     "w": 124.096,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "activityFinal",
+     "label": "",
+     "x": 92.048,
+     "y": 204,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "initial",
+     "label": "",
+     "x": 92.048,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       92.048,
+       152
+      ],
+      [
+       92.048,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n1",
+     "points": [
+      [
+       92.048,
+       72
+      ],
+      [
+       92.048,
+       112
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Emergency Stop"
+  ]
+ },
+ {
+  "name": "Interrupt around a loop",
+  "pa": "([interrupt[i4: i5 . C]]: i1 . C >> (loop[more items]: i2 . C) >> i3 . C)",
+  "category": "7 · Advanced regions",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Start Scan",
+     "x": 134,
+     "y": 150,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Scan Item",
+     "x": 134,
+     "y": 378,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "merge",
+     "label": "",
+     "x": 134,
+     "y": 224,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "decision",
+     "label": "",
+     "x": 134,
+     "y": 292,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n5",
+     "kind": "action",
+     "label": "Total Bill",
+     "x": 134,
+     "y": 476,
+     "w": 96,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n6",
+     "kind": "accept",
+     "label": "Customer Leaves",
+     "x": 338.93399999999997,
+     "y": 150,
+     "w": 145.868,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n7",
+     "kind": "action",
+     "label": "Void Transaction",
+     "x": 338.93399999999997,
+     "y": 582,
+     "w": 125.539,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n8",
+     "kind": "merge",
+     "label": "",
+     "x": 134,
+     "y": 656,
+     "w": 28,
+     "h": 28,
+     "lane": "main"
+    },
+    {
+     "id": "n9",
+     "kind": "initial",
+     "label": "",
+     "x": 134,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n10",
+     "kind": "connector",
+     "label": "C",
+     "x": 134,
+     "y": 722,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n3",
+     "target": "n4",
+     "points": [
+      [
+       134,
+       238
+      ],
+      [
+       134,
+       278
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n4",
+     "target": "n2",
+     "points": [
+      [
+       134,
+       306
+      ],
+      [
+       134,
+       358
+      ]
+     ],
+     "guard": "[more items]"
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n3",
+     "points": [
+      [
+       86,
+       378
+      ],
+      [
+       64,
+       378
+      ],
+      [
+       64,
+       224
+      ],
+      [
+       120,
+       224
+      ]
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "control",
+     "source": "n1",
+     "target": "n3",
+     "points": [
+      [
+       134,
+       170
+      ],
+      [
+       134,
+       210
+      ]
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "control",
+     "source": "n4",
+     "target": "n5",
+     "points": [
+      [
+       148,
+       292
+      ],
+      [
+       204,
+       292
+      ],
+      [
+       204,
+       438
+      ],
+      [
+       134,
+       438
+      ],
+      [
+       134,
+       456
+      ]
+     ],
+     "guard": "[else]"
+    },
+    {
+     "id": "e6",
+     "kind": "interrupt",
+     "source": "n6",
+     "target": "n7",
+     "points": [
+      [
+       338.93,
+       170
+      ],
+      [
+       338.93,
+       562
+      ]
+     ]
+    },
+    {
+     "id": "e7",
+     "kind": "control",
+     "source": "n5",
+     "target": "n8",
+     "points": [
+      [
+       134,
+       496
+      ],
+      [
+       134,
+       642
+      ]
+     ]
+    },
+    {
+     "id": "e8",
+     "kind": "control",
+     "source": "n7",
+     "target": "n8",
+     "points": [
+      [
+       338.93,
+       602
+      ],
+      [
+       338.93,
+       656
+      ],
+      [
+       148,
+       656
+      ]
+     ]
+    },
+    {
+     "id": "e9",
+     "kind": "control",
+     "source": "n9",
+     "target": "n1",
+     "points": [
+      [
+       134,
+       72
+      ],
+      [
+       134,
+       130
+      ]
+     ]
+    },
+    {
+     "id": "e10",
+     "kind": "control",
+     "source": "n8",
+     "target": "n10",
+     "points": [
+      [
+       134,
+       670
+      ],
+      [
+       134,
+       710
+      ]
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "r1",
+     "kind": "interruptible",
+     "label": "",
+     "x": 68,
+     "y": 112,
+     "w": 361.868,
+     "h": 402,
+     "members": [
+      "n1",
+      "n3",
+      "n4",
+      "n2",
+      "n5",
+      "n6"
+     ],
+     "pins": []
+    }
+   ],
+   "partitions": [],
+   "notes": []
+  },
+  "overlaps": [],
+  "text": [
+   "Start Scan",
+   "Scan Item",
+   "Total Bill",
+   "Customer Leaves",
+   "Void Transaction",
+   "C",
+   "[more items]",
+   "[else]"
+  ]
+ },
+ {
+  "name": "Notes attached to actions",
+  "pa": "i1 . i2 . C",
+  "category": "Annotations",
+  "m": {
+   "version": 1,
+   "nodes": [
+    {
+     "id": "n1",
+     "kind": "action",
+     "label": "Validate Input",
+     "x": 83.7475,
+     "y": 132,
+     "w": 107.495,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n2",
+     "kind": "action",
+     "label": "Save Record",
+     "x": 83.7475,
+     "y": 212,
+     "w": 103.14,
+     "h": 40,
+     "lane": "main"
+    },
+    {
+     "id": "n3",
+     "kind": "initial",
+     "label": "",
+     "x": 83.7475,
+     "y": 63,
+     "w": 18,
+     "h": 18,
+     "lane": "main"
+    },
+    {
+     "id": "n4",
+     "kind": "connector",
+     "label": "C",
+     "x": 83.7475,
+     "y": 284,
+     "w": 24,
+     "h": 24,
+     "lane": "main"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "kind": "control",
+     "source": "n1",
+     "target": "n2",
+     "points": [
+      [
+       83.7475,
+       152
+      ],
+      [
+       83.7475,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "control",
+     "source": "n3",
+     "target": "n1",
+     "points": [
+      [
+       83.7475,
+       72
+      ],
+      [
+       83.7475,
+       112
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "kind": "control",
+     "source": "n2",
+     "target": "n4",
+     "points": [
+      [
+       83.7475,
+       232
+      ],
+      [
+       83.7475,
+       272
+      ]
+     ]
+    }
+   ],
+   "regions": [],
+   "partitions": [],
+   "notes": [
+    {
+     "id": "q1",
+     "text": "Rejects empty fields and malformed e-mail addresses.",
+     "x": 271.847,
+     "y": 132,
+     "w": 180.704,
+     "h": 48,
+     "attachTo": "n1"
+    },
+    {
+     "id": "q2",
+     "text": "Data stored for 7 years",
+     "x": 253.3435,
+     "y": 212,
+     "w": 148.05200000000002,
+     "h": 33,
+     "attachTo": "n2"
+    }
+   ]
+  },
+  "overlaps": [],
+  "text": [
+   "Validate Input",
+   "Save Record",
+   "C",
+   "Rejects empty fields and",
+   "malformed e-mail addresses.",
+   "Data stored for 7 years"
+  ]
+ },
+ {
+  "name": "T15 Unclosed fork",
+  "pa": "fork(i1 . C, i2 . C",
+  "category": "Invalid input (expected errors)",
+  "error": "Expected ')' to close the fork branch list. (line 1, column 20)"
+ },
+ {
+  "name": "Mixed operators without parentheses",
+  "pa": "i1 . C >> i2 . C alt i3 . C",
+  "category": "Invalid input (expected errors)",
+  "error": "Mixed chain operators require parentheses. (line 1, column 18)"
+ },
+ {
+  "name": "Sequence-diagram syntax",
+  "pa": "(opt[x > 0]: i1 . C)",
+  "category": "Invalid input (expected errors)",
+  "error": "\"opt\" is not part of activity diagrams. (line 1, column 2)"
+ },
+ {
+  "name": "Fork without join",
+  "pa": "fork(i1 . C, i2 . C) >> i3 . C",
+  "category": "Invalid input (expected errors)",
+  "error": "The branches of fork(...) continue separately; synchronise them with \">> join\" (or end each branch with 0)."
+ }
+]

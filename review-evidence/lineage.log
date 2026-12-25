@@ -1,0 +1,97 @@
+570edd5 overlaps [] ellipses [] tint []
+17 ['Role: Customer', 'Phase: Planning', 'Phase: Delivery', 'Role: Warehouse', 'Phase: Planning']
+SVG differences from personal []
+personal overlaps [] ellipses [] tint []
+17 ['Role: Customer', 'Phase: Planning', 'Phase: Delivery', 'Role: Warehouse', 'Phase: Planning']
+6813f9f overlaps [] ellipses [(17, 3), (18, 2)] tint []
+17 ['Role: Customer / Ph…', 'Role: Customer / Phas…', 'Role: Warehouse / Ph…', 'Role: Warehouse / Phase: Delivery', 'Submit Order']
+3a55fa2 overlaps [] ellipses [(17, 3), (18, 2)] tint []
+17 ['Role: Customer / Ph…', 'Role: Customer / Phas…', 'Role: Warehouse / Ph…', 'Role: Warehouse / Phase: Delivery', 'Submit Order']
+cfeda3d overlaps [13, 17] ellipses [] tint [12, 13, 14, 15, 16, 17, 18]
+17 ['Role', 'Customer', 'Warehouse', 'Phase · Planning', 'Phase · Delivery']
+SVG differences from f748279 [5]
+d49bc5f overlaps [13, 17] ellipses [] tint [12, 13, 14, 15, 16, 17, 18]
+17 ['Role', 'Customer', 'Warehouse', 'Phase · Planning', 'Phase · Delivery']
+SVG differences from f748279 []
+f748279 overlaps [13, 17] ellipses [] tint [12, 13, 14, 15, 16, 17, 18]
+17 ['Role', 'Customer', 'Warehouse', 'Phase · Planning', 'Phase · Delivery']
+570edd5 30 valid, 4 rejected, 14 appendix inputs matched
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+personal 30 valid, 4 rejected, 14 appendix inputs matched
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+6813f9f 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 17 ellipsis
+inspect 18 ellipsis
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+3a55fa2 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 17 ellipsis
+inspect 18 ellipsis
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+cfeda3d 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 13 [['[approved]', '[rejected]']]
+inspect 17 [['[paid]', '[unpaid]']]
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+d49bc5f 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 13 [['[approved]', '[rejected]']]
+inspect 17 [['[paid]', '[unpaid]']]
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
+f748279 30 valid, 4 rejected, 14 appendix inputs matched
+inspect 13 [['[approved]', '[rejected]']]
+inspect 17 [['[paid]', '[unpaid]']]
+19 Write Report out report e2
+19 Review Report in report e1
+20 Take Order out order e7
+20 Take Order out invoice e5
+20 Collect Payment in invoice e6
+20 Ship Order in order e8
+30 n1 Rejects empty fields and malformed e-mail addresses.
+30 n2 Data stored for 7 years
+Focused assertions passed
