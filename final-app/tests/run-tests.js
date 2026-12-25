@@ -23,6 +23,16 @@ function test(name, fn) {
   try { fn(); passed++; } catch (err) { failures.push(`${name}\n    ${err.message}`); }
 }
 function assert(cond, message) { if (!cond) throw new Error(message || 'assertion failed'); }
+test('Long identifiers retain every character and fit the label width', () => {
+  const label = 'W'.repeat(10001);
+  const lines = AD.text.wrapText(label, 100, 10);
+  assert(lines.length === 1001 && lines.join('') === label);
+  assert(lines.every(line => AD.text.textWidth(line, 10) <= 100));
+});
+test('A supplementary CJK character stays intact even in a narrow label', () => {
+  const lines = AD.text.wrapText('𠀀A', 8, 10);
+  assert(lines.length === 2 && lines[0] === '𠀀' && lines[1] === 'A');
+});
 function throwsMatching(fn, pattern) {
   try { fn(); } catch (err) { assert(pattern.test(err.message), `error "${err.message}" does not match ${pattern}`); return err; }
   throw new Error('expected an error');
