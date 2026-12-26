@@ -1,0 +1,32 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261226T072811Z-P01-e282",
+  "event_type": "integration_result",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-26T07:28:11Z",
+  "related_events": [
+    "E-20261226T072701Z-P01-f96b"
+  ],
+  "change_id": "C-6",
+  "target_branch": "main",
+  "result": "success",
+  "merge_commit": "663862667c012a538840d8edea52081c957fe022",
+  "conflicts": [],
+  "conflict_resolution_summary": "",
+  "verification": {
+    "build": "not_applicable",
+    "tests": "pass",
+    "semantic_review": "pass",
+    "test_run": {
+      "commit": "663862667c012a538840d8edea52081c957fe022",
+      "commands": [
+        "python tests/run_all.py",
+        "python review-evidence/post-merge/clearance.py"
+      ],
+      "ran_at": "2026-12-26T07:27:55Z"
+    }
+  },
+  "summary": "No compilation step. Shared width helper aligns layout and automatic routing, existing waypoints and formats preserved. Only 5 and 29 changed among 30, both contacts cleared. 129 Node, 34 browser examples and both candidate suites passed. Report and 10 figures verified.",
+  "verified_commit": "663862667c012a538840d8edea52081c957fe022"
+}
