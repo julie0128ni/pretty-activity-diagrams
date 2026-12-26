@@ -1,0 +1,65 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261226T072701Z-P01-f96b",
+  "event_type": "change_published",
+  "group_id": "I",
+  "person_id": "P01",
+  "created_at": "2026-12-26T07:27:01Z",
+  "related_events": [],
+  "change_id": "C-6",
+  "branch": "people/P01/ghi-loop-report",
+  "commit": "6cce0c6f53ec55558ece01770c49f59006141a5c",
+  "summary": "GHI Assignment 1: fix automatic loop exit clearance in examples 5 and 29 and publish the joint review, response ii and evidence for Stage2 ce7d73b.",
+  "files_changed": [
+    "ASSIGNMENT_1_GHI_FINAL_REVIEW.md",
+    "ASSIGNMENT_1_GHI_FINAL_REVIEW.pdf",
+    "ASSIGNMENT_1_GHI_RESPONSE.txt",
+    "final-app/README.md",
+    "final-app/src/geometry.js",
+    "final-app/src/layout.js",
+    "final-app/tests/run-tests.js",
+    "review-evidence/post-merge/13.svg",
+    "review-evidence/post-merge/17.svg",
+    "review-evidence/post-merge/29.svg",
+    "review-evidence/post-merge/5.svg",
+    "review-evidence/post-merge/README.md",
+    "review-evidence/post-merge/after13.png",
+    "review-evidence/post-merge/after17.png",
+    "review-evidence/post-merge/after29.png",
+    "review-evidence/post-merge/after5.png",
+    "review-evidence/post-merge/afterheader.png",
+    "review-evidence/post-merge/before13.png",
+    "review-evidence/post-merge/before17.png",
+    "review-evidence/post-merge/before29.png",
+    "review-evidence/post-merge/before5.png",
+    "review-evidence/post-merge/beforeheader.png",
+    "review-evidence/post-merge/check.py",
+    "review-evidence/post-merge/clearance.py",
+    "review-evidence/post-merge/expanded.py",
+    "review-evidence/post-merge/integration.json",
+    "review-evidence/post-merge/render.py"
+  ],
+  "interface_changes": [
+    "Adds PrettyAD.geometry.loopLabelRoom(edge) for shared spacing. Existing points and file formats are unchanged."
+  ],
+  "tests_run": [
+    "python tests/run_all.py passed all four steps including 129 Node checks and 34 browser examples",
+    "python review-evidence/post-merge/clearance.py passed, only 5 and 29 changed",
+    "python tests/run_all.py",
+    "python review-evidence/post-merge/clearance.py"
+  ],
+  "known_issues": [
+    "Instructor hidden corpus unavailable. Sampling does not prove every custom layout."
+  ],
+  "proposed_for_integration": true,
+  "base_commit": "3a5131e9bba28877cb1e12d948434bc9ef46d091",
+  "test_run": {
+    "commit": "6cce0c6f53ec55558ece01770c49f59006141a5c",
+    "commands": [
+      "python tests/run_all.py",
+      "python review-evidence/post-merge/clearance.py"
+    ],
+    "automated_result": "pass",
+    "ran_at": "2026-12-26T07:26:45Z"
+  }
+}
