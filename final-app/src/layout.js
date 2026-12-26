@@ -131,10 +131,8 @@
       shift(body, -body.inX, df.b + GAP + GUARD_ROOM + (guardHasConstraint(tree.decision) ? 14 : 0) - body.t);
       const f = union([mf, df, body], 0, 0);
       const guard = edgesFrom(tree.decision).find((e) => e.target !== tree.merge && e.guard);
-      const gw = guard ? textWidth(guard.guard, AD.STYLE.labelSize) + 16 : 0;
-      const cw = guard && guard.constraint ? textWidth(guard.constraint, AD.STYLE.labelSize) + 16 : 0;
       f.l -= LOOP_GUTTER;
-      f.r = Math.max(f.r + LOOP_GUTTER, gw, cw);
+      f.r = Math.max(f.r + LOOP_GUTTER, G.loopLabelRoom(guard));
       f.b += 18;
       return f;
     }
