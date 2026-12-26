@@ -1,0 +1,39 @@
+{
+  "merge": "ce7d73b64ed8fd64f6f97cf74c0a0dcbad238ca6",
+  "merged_by": "ben407481",
+  "time": "2026-12-26T07:06:39Z",
+  "parents": "e9d15ced50c3e5debd718ece2494ffa58ac56e96 90bc4ee2ffd875d28663eef42357397a42debb3b",
+  "commits": [
+    "90bc4ee2ffd875d28663eef42357397a42debb3b Fix Activity guard branch and heading placement",
+    "2c363afa530a837a86f92ce1d234027daed3ef5b Wrap supplementary code points intact and split long words in one pass",
+    "d2f6f3935bdaade5c958342450977bbc769e606d Use white partition headers in static SVG while retaining interactive tints",
+    "cde1b65211539b8745eeef13629be1995f317c03 Reserve guard and constraint width when routing automatic loop exits",
+    "6d604c8fb25ce94a7593db171dbe0228a7478a18 Separate shared branch guards on clear route segments without changing waypoints"
+  ],
+  "unchanged_from_tip": [
+    "public/activity-lib/pad/geometry.js",
+    "public/activity-lib/pad/layout.js",
+    "public/activity-lib/pad/renderer.js",
+    "public/activity-lib/pad/text.js",
+    "public/activity-lib/uml-bridge.js",
+    "tests/activity/staticRendering.test.js",
+    "tests/browser/activity-semantic-integration.cjs"
+  ],
+  "tip_to_main": [
+    "JK-IOD-REVIEW.md",
+    "public/activity-lib/hierarchy.js",
+    "src/App.tsx",
+    "src/sequence/editor/svgEditor.d.ts",
+    "src/sequence/editor/svgEditor.js",
+    "src/shared/interactionOverview.ts",
+    "src/shared/iodAlgebra.ts",
+    "src/shared/iodLayout.ts",
+    "src/ui/InteractionOverviewWorkspace.tsx",
+    "src/ui/IodSequence.tsx",
+    "src/ui/ProcessInspector.tsx",
+    "src/ui/iod.css",
+    "tests/activity/hierarchy.test.js",
+    "tests/browser/iod.mjs",
+    "tests/shared/iodAlgebra.test.ts"
+  ]
+}

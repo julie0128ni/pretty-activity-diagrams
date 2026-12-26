@@ -45,6 +45,22 @@ const count = (m, k) => m.nodes.filter((n) => n.kind === k).length;
 const valid = AD.examples.filter((e) => !e.category.startsWith('Invalid'));
 const invalid = AD.examples.filter((e) => e.category.startsWith('Invalid'));
 
+test('Loop exit clears the body guard, loop bounds and their white outlines', () => {
+  const ex = valid.find(e => e.name === 'Interrupt around a loop');
+  const longer = { ...ex, pa: ex.pa.replace('more items', 'more items awaiting inspection') };
+  for (const example of [ex, longer, valid.find(e => e.name === 'Loop with bounds and guard')]) {
+    const model = draw(example.pa, example.context);
+    const exit = model.edges.find(e => e.route === 'loopExit');
+    const body = model.edges.find(e => e.source === exit.source && e !== exit);
+    const labels = AD.renderer.edgeLabels(body);
+    assert(labels.length === (body.constraint ? 2 : 1));
+    for (const label of labels) {
+      const right = label.x + AD.text.textWidth(label.text, AD.STYLE.labelSize);
+      assert(exit.points[1][0] > right + 2, `exit crosses ${label.text} or its halo`);
+    }
+  }
+});
+
 // ---------------- 1. parser ----------------
 for (const ex of valid) test(`parse: ${ex.name}`, () => AD.parseProcessAlgebra(ex.pa));
 for (const ex of invalid) test(`reject: ${ex.name}`, () => {

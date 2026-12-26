@@ -169,7 +169,7 @@ fork(i1 . C, i2 . C) >> join[ready] >> (i3 . ◉)
 ## Testing
 
 ```
-node final-app/tests/run-tests.js                 # 123 checks, no dependencies
+node final-app/tests/run-tests.js                 # 129 checks, no dependencies
 python final-app/tests/screenshot_examples.py      # real Chrome: every example + gallery, PNGs in tests/screenshots/
 ```
 
@@ -222,7 +222,7 @@ integer font advances as textWidth. A single character wider than the available
 space occupies its own line. Supplementary CJK code points stay intact.
 This does not guarantee that multi-code-point grapheme clusters stay together.
 
-Run node final-app/tests/run-tests.js from the repository root for 128 checks,
+Run node final-app/tests/run-tests.js from the repository root for 129 checks,
 including a 10,001-character identifier and a narrow supplementary CJK label.
 Run python tests/run_all.py with Python Playwright and Chrome for the full suite.
 There is no compilation step. Optional TypeScript 5 checkJs analysis of the
