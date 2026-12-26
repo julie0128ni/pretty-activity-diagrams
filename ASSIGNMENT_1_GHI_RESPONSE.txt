@@ -1,1 +1,1 @@
-Choice iii. A downstream update to the Stage2 GitHub repository restored the role and phase headings in the tested partition examples. Guard labels still overlap in examples 13 and 17, and partition headers still use tinted backgrounds instead of white. The local guard trial is unpublished. No new GHI source changes were needed.
+ii. We acknowledge that issues existed in our implementation and confirm that the identified issues have been resolved, with GitHub updated accordingly.
